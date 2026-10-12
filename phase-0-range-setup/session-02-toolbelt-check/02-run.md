@@ -60,6 +60,8 @@ git commit -m "Session 2: attacker-box toolbelt baseline"
 ```
 > ✅ **You should see:** `toolbelt-baseline.txt` written and committed. Update `PROGRESS.md`: Session 02 → **Done**.
 
+> **No copy needed — the mount does it.** `/work` inside the container *is* your WSL repo (bind-mounted via `..:/work` in the compose). So when you `tee` the file to `/work/phase-0-range-setup/...` from inside Kali, it lands straight in `~/MyWorkSpace/AI_Projects/Cyber-Range/...` on your Ubuntu host — same file, same instant. You don't `docker cp` and you don't cat/paste. You then `git add`/`commit` it **from the host**. (If a file ever *weren't* on the mount, `docker cp cr-attacker:/path ./` copies it out — but here you never need that.)
+
 ---
 
 > **GUI tools, later (noted for when you need them).** Burp Suite (Phase 3) and the Wireshark GUI (Phases 1/6) need a display, so they're deliberately *not* in the CLI container. Two ways to add them when the time comes — we'll wire up whichever you prefer then:

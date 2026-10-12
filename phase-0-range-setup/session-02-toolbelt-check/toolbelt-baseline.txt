@@ -1,0 +1,20 @@
+TOOL           STATUS   VERSION
+----           ------   -------
+nmap           OK       Nmap version 7.991 ( https://nmap.org )
+ffuf           OK       ffuf version: 2.1.0-dev
+gobuster       OK       gobuster version 3.8.2
+whatweb        OK       WhatWeb version 0.6.4 ( https://morningstarsecurity.com/rese
+nikto          OK       Nikto 2.6.1 (LW 2.5)
+nuclei         OK       [[34mINF[0m] Nuclei Engine Version: v3.11.1
+sqlmap         OK       1.10.9#stable
+hydra          OK       Hydra v9.7 (c) 2023 by van Hauser/THC & David Maciejak - Ple
+john           OK       John the Ripper 1.9.0-jumbo-1+bleeding-aec1328d6c 2021-11-02
+hashcat        OK       v7.1.2
+tshark         OK       TShark (Wireshark) 4.6.6.
+msfconsole     OK       Framework Version: 6.5.3-dev
+exiftool       OK       13.55
+curl           OK       curl 8.22.0 (x86_64-pc-linux-gnu) libcurl/8.22.0 OpenSSL/3.6
+seclists       OK       wordlists at /opt/seclists
+
+Missing: 0   (anything missing? add it to labs/attacker/Dockerfile and rebuild — not apt-install here)
+Note: Burp Suite / Wireshark GUI are not in this box by design — they run on the host (see 02-run.md).
