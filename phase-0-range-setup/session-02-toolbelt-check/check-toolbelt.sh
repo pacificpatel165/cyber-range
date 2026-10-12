@@ -28,7 +28,7 @@ for entry in "${tools[@]}"; do
   name="${entry%%|*}"
   vcmd="${entry#*|}"
   if command -v "$name" >/dev/null 2>&1; then
-    ver="$(eval "$vcmd" 2>/dev/null | tr -d '\r')"
+    ver="$(eval "$vcmd" 2>/dev/null | sed -r 's/\x1b\[[0-9;]*m//g' | tr -d '\r')"
     printf "%-14s %-8s %s\n" "$name" "OK" "${ver:0:60}"
   else
     printf "%-14s %-8s\n" "$name" "MISSING"

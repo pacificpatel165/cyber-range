@@ -5,7 +5,7 @@ ffuf           OK       ffuf version: 2.1.0-dev
 gobuster       OK       gobuster version 3.8.2
 whatweb        OK       WhatWeb version 0.6.4 ( https://morningstarsecurity.com/rese
 nikto          OK       Nikto 2.6.1 (LW 2.5)
-nuclei         OK       [[34mINF[0m] Nuclei Engine Version: v3.11.1
+nuclei         OK       [INF] Nuclei Engine Version: v3.11.1
 sqlmap         OK       1.10.9#stable
 hydra          OK       Hydra v9.7 (c) 2023 by van Hauser/THC & David Maciejak - Ple
 john           OK       John the Ripper 1.9.0-jumbo-1+bleeding-aec1328d6c 2021-11-02
