@@ -31,15 +31,15 @@ This is the step most people skip — and it's the one that keeps you safe. You'
 cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
 bash range-check.sh
 ```
-> ✅ **You should see:** both URLs return `HTTP 200` (reachable from host), and then:
-> `OK: a container on range_net could NOT reach the internet. Isolation holds.`
+> ✅ **You should see:** both URLs return `HTTP 200` (reachable from host); then `cr-dvwa` and `cr-juice` each report **`OK: could NOT reach the internet. Caged.`**; and finally that `cr-dvwa` *can* reach `cr-juice` (same segment). The check tests the **real containers**, not a stand-in — so the all-clear is about the actual targets.
 
 ### B2. Understand *why* (~5 min)
 ```bash
-docker network ls | grep range          # list the networks compose created
+docker network ls | grep range          # one network: <project>_range_net
 docker network inspect labs_range_net | grep -i internal   # confirm internal: true
+docker inspect cr-dvwa -f '{{json .NetworkSettings.Networks}}'   # DVWA has ONE network
 ```
-> ✅ **You should see:** `range_net` listed, and `"Internal": true` in the inspect output. That one flag is what removes the default route — the targets physically cannot send a packet to the internet. (If the network name differs, use what `docker network ls` shows.)
+> ✅ **You should see:** a single `range_net`, `"Internal": true`, and DVWA attached to exactly one network. `internal: true` means that bridge has **no gateway and no NAT (Network Address Translation)**, so there is no route out — and because DVWA has only this one interface, there's no second network to leak through. The host still reaches it because the published `127.0.0.1:8080` port is forwarded into the bridge by `docker-proxy`. (If the network name differs, use what `docker network ls` shows.)
 
 ---
 

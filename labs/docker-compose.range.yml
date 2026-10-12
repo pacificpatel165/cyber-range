@@ -2,9 +2,13 @@
 # Stand up:  docker compose -f docker-compose.range.yml up -d
 # Tear down: docker compose -f docker-compose.range.yml down
 #
-# Both targets sit on an ISOLATED bridge network (internal: true) so they
-# cannot route out to the internet. You reach them from the host via the
-# published ports (127.0.0.1 only). This is your Rules-of-Engagement safety net.
+# ONE isolated network (internal: true). Each target has a single NIC on it, so:
+#   - the host reaches a target via its published 127.0.0.1 port (docker-proxy
+#     forwards from the host into the bridge),
+#   - a target CANNOT reach the internet (an internal network has no gateway and
+#     no NAT, and there is no second interface to leak through),
+#   - the two targets CAN talk to each other (same segment) — useful for chaining.
+# This is the Rules-of-Engagement safety net. See range-check.sh to prove it.
 #
 # DVWA        -> http://127.0.0.1:8080   (login admin / password, then "Create/Reset Database")
 # Juice Shop  -> http://127.0.0.1:3000
@@ -12,9 +16,7 @@
 networks:
   range_net:
     driver: bridge
-    internal: true          # no route to the internet for containers on this net
-  range_edge:
-    driver: bridge          # only used to expose ports to the host
+    internal: true          # the ONLY network — no gateway, no NAT, no route out
 
 services:
   dvwa:
@@ -24,7 +26,6 @@ services:
       - "127.0.0.1:8080:80" # bound to localhost only — not exposed on your LAN
     networks:
       - range_net
-      - range_edge
     restart: unless-stopped
 
   juice-shop:
@@ -34,5 +35,4 @@ services:
       - "127.0.0.1:3000:3000"
     networks:
       - range_net
-      - range_edge
     restart: unless-stopped
