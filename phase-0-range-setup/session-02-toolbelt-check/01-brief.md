@@ -1,33 +1,38 @@
-# Session 2 · Toolbelt check — Brief
+# Session 2 · Build your attacker box — Brief
 
 _5-minute read. Then go to `02-run.md`._
 
 ## The idea in one line
-Confirm every tool you'll reach for in the next ten phases is installed and launches — so a missing package never interrupts a real session later.
+Your attacker is a **disposable Kali container** (`cr-attacker`), not your Ubuntu host — build it once, confirm the toolbelt lives inside it, and learn to work *from* it.
 
-## Why do this now
-You already run Kali-style tooling for cyber-forge, so this is a *skill-check*, not a tutorial. The point is a single pass that proves the offensive toolbelt works and fixes any gaps while nothing's on the line. Each tool below earns its place in a specific phase; knowing what each is for means you reach for the right one without thinking.
+## Why a container, not your host
+Your WSL Ubuntu is your daily driver and the Docker host — keep it clean. The attacker box should be:
+- **disposable** — `docker rm` and rebuild in minutes; a polluted host can't be reset;
+- **reproducible** — the `Dockerfile` *is* the record of what's installed, baked in up front (not apt-installed mid-lab);
+- **isolated** — separate from your Cyber-Forge Kali box, so neither project disturbs the other.
 
-## Networking analogy
-Same reason you run a `tcpdump` sanity check before trusting a capture setup: verify the instruments before the experiment, not during it.
+The container joins the same network as the targets, so from inside it the targets resolve **by name** — `nmap cr-dvwa`, not `nmap 172.x.x.x`. That's closer to a real engagement than hitting `127.0.0.1`.
 
-## The toolbelt (what each is for)
+## The toolbelt (baked into the image)
 | Tool | Full name / purpose | First used in |
 | --- | --- | --- |
 | `nmap` | Network Mapper — host/port/service discovery | Phase 1 |
 | `ffuf` / `gobuster` | Fuzz Faster U Fool / directory brute-forcer — content discovery | Phase 1 |
+| `whatweb` | Web tech fingerprinter | Phase 1 |
 | `nikto` | Web server scanner | Phase 4 |
 | `nuclei` | Template-based vulnerability scanner | Phase 4 |
-| `burpsuite` | Intercepting web proxy (PortSwigger) | Phase 3 |
 | `sqlmap` | Automated SQL Injection tool | Phase 5 |
 | `hydra` | Online login brute-forcer | Phases 5–7 |
 | `john` / `hashcat` | Password crackers (offline) | Phase 7 |
-| `wireshark` / `tshark` | Packet analyser | Phases 1, 6 |
-| `metasploit` (`msfconsole`) | Exploitation framework | Phase 6 |
+| `tshark` | Packet analyser (CLI) | Phases 1, 6 |
 | `exiftool` | Metadata extractor | Phase 2 |
+| `metasploit` (`msfconsole`) | Exploitation framework | Phase 6 |
+| `seclists` | Wordlists (at `/opt/seclists`) | Phases 1, 4, 5, 7 |
+
+**GUI tools are not in the box.** Burp Suite and the Wireshark GUI run on the host — see the "GUI tools, later" note in `02-run.md`.
 
 ## What you'll do this session
-Run one check script, read what's missing, install the gaps, re-run until clean. End with a committed record of your toolbelt versions.
+Build the attacker image, start it, drop into it, and run one script to confirm every tool is present — then save a versioned baseline.
 
 ## Scope guard
-No targets. You're only inspecting and installing on your own machine.
+No targets attacked. You're only building and inspecting your own attacker container.

@@ -1,63 +1,74 @@
-# Session 2 · Toolbelt check — Run
+# Session 2 · Build your attacker box — Run
 
-> **No targets.** Inspect + install on your own box. ~30 min. If you're on Kali, most of this is already present — you're just confirming.
+> **No targets attacked.** You're building your Kali attacker container and confirming its toolbelt. ~30 min (plus a one-time image build that pulls Kali + tools — let it run in the background).
 
-## Part A — the quick win: one-shot check (~10 min)
+## Part A — build and enter the attacker box (~15 min)
 
-### A1. Run the checker (~5 min)
-`check-toolbelt.sh` in this folder prints, for each tool, whether it's installed and its version.
+### A1. Build + start it (~10 min, mostly waiting)
+The attacker is defined in `labs/attacker/Dockerfile` and wired into the compose as the `attacker` service. Build and start the whole range:
 
 ```bash
-cd ~/MyWorkSpace/AI_Projects/Cyber-Range/phase-0-range-setup/session-02-toolbelt-check
-bash check-toolbelt.sh
+cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
+bash range-up.sh        # builds cr-attacker on first run, then starts everything
 ```
-> ✅ **You should see:** a table of tools, each marked `OK <version>` or `MISSING`. Most should be `OK` on Kali.
+> ✅ **You should see:** Docker building the `cyber-range/attacker` image (first time only — a few minutes), then `cr-attacker`, `cr-dvwa`, `cr-juice` all started. If the build is slow, that's the one-time tool download; later starts are instant.
 
-### A2. Read the gaps (~5 min)
-Note every `MISSING` line. That's your install list for Part B.
-
-> ✅ **You should see:** a short (ideally empty) list of missing tools.
+### A2. Drop into it (~5 min)
+```bash
+bash attack.sh          # == docker exec -it cr-attacker bash
+```
+> ✅ **You should see:** a root shell *inside Kali* — your prompt changes to something like `root@attacker:/work#`. `/work` is your Cyber-Range repo, mounted in. Type `exit` to leave the box any time (it keeps running).
 
 ---
 
-## Part B — fill the gaps (~15 min)
+## Part B — confirm the toolbelt (inside the box) (~10 min)
 
-### B1. Install from apt (most tools) (~10 min)
-On Kali/Ubuntu, install whatever was missing. Example — trim to only what you need:
-
-```bash
-sudo apt update
-sudo apt install -y nmap ffuf gobuster nikto sqlmap hydra john wireshark tshark exiftool
-```
-> ✅ **You should see:** apt completes without error. Re-run `bash check-toolbelt.sh` — those lines should flip to `OK`.
-
-### B2. Tools that aren't in apt (~5 min)
-`nuclei` and `hashcat` sometimes need a direct install:
+### B1. Run the checker — inside the container
+From the `root@attacker:/work#` shell:
 
 ```bash
-# nuclei (Go-based; if 'go' is present)
-which nuclei || go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
-# hashcat
-which hashcat || sudo apt install -y hashcat
-# Burp Suite Community: run 'burpsuite' once to launch the GUI and confirm it opens.
+bash phase-0-range-setup/session-02-toolbelt-check/check-toolbelt.sh
 ```
-> ✅ **You should see:** `nuclei -version` and `hashcat --version` both print. Launch `burpsuite` once — it should open the GUI (you'll configure it properly in Phase 3).
+> ✅ **You should see:** every tool marked `OK <version>` and `Missing: 0`. Because the toolbelt is baked into the image, nothing should be missing — if something is, it belongs in the `Dockerfile`, not an ad-hoc `apt install` (that's the whole point of a reproducible box).
+
+### B2. If something IS missing — fix the image, not the container
+Don't `apt install` inside the running container (it vanishes on rebuild). Instead add the package to `labs/attacker/Dockerfile`, then rebuild:
+```bash
+# back on the HOST (exit the container first)
+cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
+docker compose -f docker-compose.range.yml up -d --build attacker
+```
+> ✅ **You should see:** the image rebuild and `cr-attacker` recreated with the new tool. Re-run the checker — it should flip to `OK`.
 
 ---
 
-## Part C — record it (~5 min)
+## Part C — record the baseline (~5 min)
 
-### C1. Save your toolbelt baseline
+Inside the box, save a dated record of your toolbelt versions into the repo (it's mounted, so it persists):
+
 ```bash
-bash check-toolbelt.sh | tee toolbelt-baseline.txt
+# inside cr-attacker, at /work
+bash phase-0-range-setup/session-02-toolbelt-check/check-toolbelt.sh \
+  | tee phase-0-range-setup/session-02-toolbelt-check/toolbelt-baseline.txt
+exit
+```
+Then on the host, commit it:
+```bash
+cd ~/MyWorkSpace/AI_Projects/Cyber-Range
 git add phase-0-range-setup/session-02-toolbelt-check/toolbelt-baseline.txt
-git commit -m "Session 2: toolbelt baseline"
+git commit -m "Session 2: attacker-box toolbelt baseline"
 ```
-> ✅ **You should see:** `toolbelt-baseline.txt` written and committed — a dated record of what you had, version numbers included.
+> ✅ **You should see:** `toolbelt-baseline.txt` written and committed. Update `PROGRESS.md`: Session 02 → **Done**.
 
-Update `PROGRESS.md`: Session 02 → **Done**.
+---
+
+> **GUI tools, later (noted for when you need them).** Burp Suite (Phase 3) and the Wireshark GUI (Phases 1/6) need a display, so they're deliberately *not* in the CLI container. Two ways to add them when the time comes — we'll wire up whichever you prefer then:
+> - **WSLg** — WSL2's built-in GUI support can display a container's Burp on your Windows desktop via an `-e DISPLAY` + X11 socket mount. Cleanest "everything in the box" option, a little setup.
+> - **Simpler** — run Burp Suite Community (and Wireshark) natively on the host / Windows, pointed at the same `127.0.0.1:8080/3000`. Zero container changes.
+>
+> This is parked in `PROGRESS.md` → Revisit later, to be done at the start of Phase 3.
 
 ---
 
 ## What "done" looks like
-Every tool in the ten-phase plan launches on command. No future session stalls on "command not found."
+You have a reproducible Kali attacker box you enter with one command, every tool confirmed present inside it, and your Ubuntu host left clean. From here on, "attack from Kali" means `bash attack.sh`.

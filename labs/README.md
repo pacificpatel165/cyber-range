@@ -1,13 +1,18 @@
 # labs/
 
-Reusable targets and helpers. Stand these up once (Phase 0, Session 3) and reuse them across every web phase.
+Reusable targets, the attacker box, and helpers. Stand these up once (Phase 0, Sessions 2–3) and reuse them across every phase.
 
 | File | What it gives you |
 | --- | --- |
-| `docker-compose.range.yml` | DVWA + OWASP Juice Shop on an isolated network, ports bound to `127.0.0.1` only |
-| `range-up.sh` / `range-down.sh` | Start / stop the targets and print the URLs |
-| `range-check.sh` | Prove the targets are reachable from the host **and** isolated (no internet from inside) |
+| `attacker/` | The **Kali attacker container** (`cr-attacker`) — curated CLI toolbelt, built from `attacker/Dockerfile` |
+| `docker-compose.range.yml` | The whole range: attacker + DVWA + OWASP Juice Shop on `cr_range_net` |
+| `range-up.sh` / `range-down.sh` | Start (build) / stop the range and print how to reach everything |
+| `attack.sh` | Drop into the attacker box (`docker exec -it cr-attacker bash`) |
+| `range-check.sh` | Prove the targets are reachable from the host **and** bound to `127.0.0.1` only (not your LAN) |
 
 Targets added in later phases (crAPI, Metasploitable) get their own files here when you reach them.
 
-**Safety:** containers run on `range_net` with `internal: true` — they have no route to the internet. Ports are published on `127.0.0.1` only, so nothing is exposed to your LAN or your employer's network.
+## How it fits together
+One network, `cr_range_net` (a normal bridge). The attacker and both targets sit on it, so from inside `cr-attacker` the targets resolve **by name** — `nmap cr-dvwa`, `curl http://cr-juice:3000`. The targets' web ports are also published to `127.0.0.1` on the host so you can open them in a browser.
+
+**Safety:** target web ports are published on `127.0.0.1` only — nothing on your LAN or your employer's network can reach them. That loopback binding is the Rules-of-Engagement guarantee. (The containers *can* reach the internet on this normal bridge — a minor risk for stock images; see Session 3's `05-deep-dive.md` for a true no-egress reverse-proxy variant.)

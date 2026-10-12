@@ -8,7 +8,7 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 | Session | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |
 | 01 | Scope & rules of engagement | Not started | — | — |
-| 02 | Toolbelt check | Not started | — | — |
+| 02 | Build attacker box (Kali) + toolbelt | Not started | — | — |
 | 03 | Stand up the practice targets | Not started | — | — |
 | 04 | Methodology map (kill-chain / ATT&CK) | Not started | — | — |
 
@@ -23,7 +23,7 @@ Anything you closed early but want a second pass on.
 
 | From | What to revisit | Why | Natural revisit point |
 | --- | --- | --- | --- |
-| | | | |
+| Session 02 | Add a GUI path for Burp Suite / Wireshark — either **WSLg** (display the container's Burp on Windows) or **simpler** (run Burp/Wireshark natively on the host). | CLI toolbelt is in the Kali box; GUI tools were deferred to keep Phase 0 simple. | Start of Phase 3 (Burp Suite mastery) |
 
 ## Sister repo
 Defence/architecture path: **cyber-forge** (its own `PROGRESS.md`). Suggested rhythm each sitting: 20–45 min keyboard reps here first, then the rest of the time on cyber-forge.

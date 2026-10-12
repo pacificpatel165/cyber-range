@@ -20,8 +20,12 @@
 # name 'labs'); the network's explicit 'name: cr_range_net' overrides Compose's
 # '<project>_<network>' prefix, so the network is exactly cr_range_net.
 #
+# The ATTACKER (cr-attacker, a Kali box) also joins cr_range_net, so from inside
+# it reaches the targets BY NAME: `nmap cr-dvwa`, `ffuf -u http://cr-juice/...`.
+#
 # DVWA        -> http://127.0.0.1:8080   (login admin / password, then "Create/Reset Database")
 # Juice Shop  -> http://127.0.0.1:3000
+# Attacker    -> bash attack.sh   (== docker exec -it cr-attacker bash)
 
 name: cyber-range
 
@@ -31,6 +35,24 @@ networks:
     driver: bridge          # normal bridge — host can reach published ports
 
 services:
+  attacker:
+    build: ./attacker       # Kali + curated CLI toolbelt (see attacker/Dockerfile)
+    image: cyber-range/attacker:latest
+    container_name: cr-attacker
+    hostname: attacker
+    networks:
+      - range_net
+    volumes:
+      - ..:/work            # the whole Cyber-Range repo, mounted for scripts + loot
+    working_dir: /work
+    cap_add:
+      - NET_RAW             # lets nmap do SYN scans and ping work
+      - NET_ADMIN
+    command: ["sleep", "infinity"]
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+
   dvwa:
     image: vulnerables/web-dvwa:latest
     container_name: cr-dvwa
