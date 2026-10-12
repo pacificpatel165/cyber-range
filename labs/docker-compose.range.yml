@@ -1,0 +1,38 @@
+# Cyber-Range reusable web targets — DVWA + OWASP Juice Shop
+# Stand up:  docker compose -f docker-compose.range.yml up -d
+# Tear down: docker compose -f docker-compose.range.yml down
+#
+# Both targets sit on an ISOLATED bridge network (internal: true) so they
+# cannot route out to the internet. You reach them from the host via the
+# published ports (127.0.0.1 only). This is your Rules-of-Engagement safety net.
+#
+# DVWA        -> http://127.0.0.1:8080   (login admin / password, then "Create/Reset Database")
+# Juice Shop  -> http://127.0.0.1:3000
+
+networks:
+  range_net:
+    driver: bridge
+    internal: true          # no route to the internet for containers on this net
+  range_edge:
+    driver: bridge          # only used to expose ports to the host
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: cr-dvwa
+    ports:
+      - "127.0.0.1:8080:80" # bound to localhost only — not exposed on your LAN
+    networks:
+      - range_net
+      - range_edge
+    restart: unless-stopped
+
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: cr-juice
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - range_net
+      - range_edge
+    restart: unless-stopped

@@ -1,0 +1,29 @@
+# Local lab artifacts
+*.pcap
+*.log
+*.vdi
+*.ova
+*.qcow2
+loot/
+secrets/
+.env
+*.key
+*.pem
+
+# Captured proof that may contain sensitive output — keep locally, don't commit by default.
+# If you want to commit a specific screenshot, force-add it: git add -f path/to/proof.png
+proof/*
+!proof/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+
+# Windows mark-of-the-web ADS files (created when copying from NTFS)
+*:Zone.Identifier
+
+# Sync helper (Windows side) and the delivery dropbox
+sync-from-windows.sh
+Claude outputs/

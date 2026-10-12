@@ -1,0 +1,23 @@
+# Session 4 · Methodology map — Brief
+
+_5-minute read. Then go to `02-run.md`._
+
+## The idea in one line
+Learn the **map every attacker follows** — recon → weaponise → deliver → exploit → install → command-and-control → actions — so every later session has a place to hang itself, and you always know *which phase you're in*.
+
+## Why a map matters
+Random tool use is how beginners stay beginners. Professionals work to a methodology: a known sequence of phases, each with a goal. Two standard maps:
+- **The Cyber Kill Chain** (Lockheed Martin) — 7 linear stages of an intrusion. Good for the big-picture story.
+- **MITRE ATT&CK** (Adversarial Tactics, Techniques and Common Knowledge, by the MITRE Corporation) — a matrix of **tactics** (the attacker's goal at a step, e.g. *Initial Access*, *Privilege Escalation*) and **techniques** (how they achieve it, each with an ID like `T1190`). This is the lingua franca of modern blue and red teams.
+
+You'll use ATT&CK tactics as the spine: every Cyber-Range phase maps to one or more of them.
+
+## Networking analogy
+It's a **protocol state machine**. A TCP connection moves SYN → SYN/ACK → ESTABLISHED → … and you always know which state you're in and what transitions are legal. An intrusion has states too; the methodology is the state diagram, and ATT&CK is the field guide to the transitions.
+
+## What you'll do this session
+- Map the ten Cyber-Range phases onto ATT&CK tactics (a table you keep).
+- Do a tiny, real recon pass on your own DVWA target and label each action with its tactic — so the abstraction becomes concrete immediately.
+
+## Scope guard
+Target: your own `DVWA` (from Session 3), localhost only. Recon only — nothing exploited this session.
