@@ -2,28 +2,40 @@
 # Stand up:  docker compose -f docker-compose.range.yml up -d
 # Tear down: docker compose -f docker-compose.range.yml down
 #
-# ONE isolated network (internal: true). Each target has a single NIC on it, so:
-#   - the host reaches a target via its published 127.0.0.1 port (docker-proxy
-#     forwards from the host into the bridge),
-#   - a target CANNOT reach the internet (an internal network has no gateway and
-#     no NAT, and there is no second interface to leak through),
-#   - the two targets CAN talk to each other (same segment) — useful for chaining.
-# This is the Rules-of-Engagement safety net. See range-check.sh to prove it.
+# ONE normal bridge network. Ports are published on 127.0.0.1 (loopback) ONLY:
+#   - your host (and your browser, incl. Windows via WSL2 localhost forwarding)
+#     can reach the targets,
+#   - NOTHING else on your LAN / your employer's network can reach them — that is
+#     the Rules-of-Engagement guarantee that actually matters,
+#   - the two targets can also talk to each other (same bridge) for chaining.
+#
+# Why not 'internal: true'? An internal network blocks outbound traffic, but it
+# also blocks the inbound published-port path from the host, so the app becomes
+# unreachable (HTTP 000). A normal bridge keeps the app reachable; the loopback
+# binding is what keeps it private. (The targets CAN reach the internet on this
+# design — a minor risk for stock images. For true no-egress, see the optional
+# reverse-proxy pattern in 05-deep-dive.)
+#
+# Naming: 'name:' below fixes the project name (else Compose uses the folder
+# name 'labs'); the network's explicit 'name: cr_range_net' overrides Compose's
+# '<project>_<network>' prefix, so the network is exactly cr_range_net.
 #
 # DVWA        -> http://127.0.0.1:8080   (login admin / password, then "Create/Reset Database")
 # Juice Shop  -> http://127.0.0.1:3000
 
+name: cyber-range
+
 networks:
   range_net:
-    driver: bridge
-    internal: true          # the ONLY network — no gateway, no NAT, no route out
+    name: cr_range_net      # exact Docker network name (no project prefix)
+    driver: bridge          # normal bridge — host can reach published ports
 
 services:
   dvwa:
     image: vulnerables/web-dvwa:latest
     container_name: cr-dvwa
     ports:
-      - "127.0.0.1:8080:80" # bound to localhost only — not exposed on your LAN
+      - "127.0.0.1:8080:80" # loopback only — private to your machine, not your LAN
     networks:
       - range_net
     restart: unless-stopped

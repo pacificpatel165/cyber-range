@@ -1,39 +1,39 @@
 #!/usr/bin/env bash
-# Prove two things: (1) the targets are reachable from your host,
-# (2) the ACTUAL targets are isolated — they cannot reach the internet.
+# Prove the two things that actually keep this lab safe:
+#   (1) the targets are reachable from YOUR host,
+#   (2) they are bound to loopback (127.0.0.1) only — NOT exposed to your LAN.
 set -uo pipefail
 
 echo "== (1) Reachable from host =="
 for url in "http://127.0.0.1:8080/" "http://127.0.0.1:3000/"; do
-  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$url" || echo "000")
-  printf "  %-30s HTTP %s\n" "$url" "$code"
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$url" || true)
+  printf "  %-30s HTTP %s\n" "$url" "${code:-000}"
 done
 
 echo
-echo "== (2) Isolated — the targets themselves CANNOT reach the internet =="
-# Test the REAL containers (cr-dvwa, cr-juice), not a stand-in. Each tries to
-# reach out; on an internal-only network this must FAIL. Failure here = good.
+echo "== (2) Bound to loopback only (private to this machine, not your LAN) =="
+fail=0
 for c in cr-dvwa cr-juice; do
   if ! docker ps --format '{{.Names}}' | grep -qx "$c"; then
-    printf "  %-10s not running — start it with range-up.sh\n" "$c"
-    continue
+    printf "  %-10s not running — start it with range-up.sh\n" "$c"; continue
   fi
-  # try curl, fall back to wget, fall back to a raw /dev/tcp probe — whatever the image has
-  if docker exec "$c" sh -c '
-        (command -v curl >/dev/null && curl -s -m 5 https://example.com >/dev/null) ||
-        (command -v wget >/dev/null && wget -q -T 5 -O /dev/null https://example.com) ||
-        (timeout 5 sh -c ": </dev/tcp/example.com/443")
-     ' 2>/dev/null; then
-    printf "  %-10s WARNING: reached the internet — isolation is NOT working.\n" "$c"
+  # docker port prints the host binding, e.g. '80/tcp -> 127.0.0.1:8080'
+  binding=$(docker port "$c" 2>/dev/null | awk '{print $3}' | paste -sd' ' -)
+  if echo "$binding" | grep -q '0.0.0.0\|\[::\]'; then
+    printf "  %-10s WARNING: bound to %s — reachable from your LAN! fix the ports: line.\n" "$c" "$binding"
+    fail=1
   else
-    printf "  %-10s OK: could NOT reach the internet. Caged.\n" "$c"
+    printf "  %-10s OK: bound to %s — loopback only.\n" "$c" "$binding"
   fi
 done
 
 echo
-echo "They should still reach EACH OTHER (same segment):"
-if docker exec cr-dvwa sh -c 'timeout 5 sh -c ": </dev/tcp/cr-juice/3000"' 2>/dev/null; then
-  echo "  OK: cr-dvwa can reach cr-juice:3000 — intra-range traffic works."
+echo "== Host listeners (confirm 127.0.0.1, not 0.0.0.0) =="
+ss -tlnp 2>/dev/null | grep -E ':8080|:3000' || echo "  (ss not available — check 'docker port' output above)"
+
+echo
+if [ "$fail" -eq 0 ]; then
+  echo "Result: targets are private to this machine. Safe to attack."
 else
-  echo "  note: intra-range probe failed (fine if cr-juice is still booting)."
+  echo "Result: a target is exposed beyond loopback — DO NOT attack until fixed."
 fi

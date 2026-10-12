@@ -22,24 +22,27 @@ Visit both URLs.
 
 ---
 
-## Part B — prove it's caged (~10 min)
+## Part B — prove it's private (~10 min)
 
-This is the step most people skip — and it's the one that keeps you safe. You'll confirm the targets are reachable from your host but **cannot** reach the internet.
+This is the step most people skip — and it's the one that keeps you safe. The guarantee that matters for a vulnerable app is: **only you can reach it.** You'll confirm it's reachable from your own machine and bound to loopback (`127.0.0.1`), so nothing on your LAN or your employer's network can touch it.
 
-### B1. Run the isolation check (~5 min)
+### B1. Run the safety check (~5 min)
 ```bash
 cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
 bash range-check.sh
 ```
-> ✅ **You should see:** both URLs return `HTTP 200` (reachable from host); then `cr-dvwa` and `cr-juice` each report **`OK: could NOT reach the internet. Caged.`**; and finally that `cr-dvwa` *can* reach `cr-juice` (same segment). The check tests the **real containers**, not a stand-in — so the all-clear is about the actual targets.
+> ✅ **You should see:** both URLs return `HTTP 200`; `cr-dvwa` and `cr-juice` each report **`OK: bound to 127.0.0.1:... — loopback only`**; and the final line `Result: targets are private to this machine. Safe to attack.` A `0.0.0.0` binding anywhere is a red flag — it means the app is on your LAN.
 
-### B2. Understand *why* (~5 min)
+### B2. Understand *why loopback, not `internal`* (~5 min)
 ```bash
-docker network ls | grep range          # one network: <project>_range_net
-docker network inspect labs_range_net | grep -i internal   # confirm internal: true
-docker inspect cr-dvwa -f '{{json .NetworkSettings.Networks}}'   # DVWA has ONE network
+docker port cr-dvwa                       # host binding: expect 127.0.0.1:8080, NOT 0.0.0.0
+docker network inspect labs_range_net | grep -i internal   # expect "Internal": false
 ```
-> ✅ **You should see:** a single `range_net`, `"Internal": true`, and DVWA attached to exactly one network. `internal: true` means that bridge has **no gateway and no NAT (Network Address Translation)**, so there is no route out — and because DVWA has only this one interface, there's no second network to leak through. The host still reaches it because the published `127.0.0.1:8080` port is forwarded into the bridge by `docker-proxy`. (If the network name differs, use what `docker network ls` shows.)
+> ✅ **You should see:** DVWA bound to `127.0.0.1:8080`, and the network is a **normal bridge** (`"Internal": false`). Two things to hold onto:
+> - **Why not `internal: true`?** An internal network blocks outbound traffic — but it *also* blocks the inbound published-port path, so the app becomes unreachable (`HTTP 000`). The privacy you want comes from the **`127.0.0.1` binding**, not from `internal`.
+> - **The one accepted trade-off:** on a normal bridge the containers *can* reach the internet. For stock DVWA/Juice Shop images that's a minor risk. If you want true no-egress *and* host access, that needs a small reverse-proxy in front — see `05-deep-dive.md` (optional).
+
+> **Windows browser note:** you run Docker in WSL2, but `http://127.0.0.1:8080` works in your Windows browser too — WSL2 forwards localhost to Windows automatically. If it ever doesn't, reach it from WSL first (`curl 127.0.0.1:8080`) to confirm the container is up.
 
 ---
 

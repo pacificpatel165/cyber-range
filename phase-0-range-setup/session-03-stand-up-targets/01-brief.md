@@ -13,11 +13,13 @@ Every web phase (3, 4, 5) attacks these two apps. Standing them up once, correct
 - **OWASP Juice Shop** — a modern JavaScript single-page application riddled with realistic bugs and a built-in **scoreboard** that tracks which challenges you've solved. Closer to a real app; great for *hunting*.
 
 ## Networking analogy
-`internal: true` on the Docker network is a **data-diode / air-gap for the control plane**: the targets live on a segment with no default route out. You reach them only through a port you explicitly publish on `127.0.0.1` — an allow-listed management interface, nothing more. Exactly the segmentation discipline you'd design into a management network.
+Binding the published port to `127.0.0.1` is a **loopback-only management interface**: the service is reachable from the box itself but advertised on no other interface, so nothing on the LAN can route to it — exactly the "management plane on a dedicated, non-routed address" discipline you'd design into a network element. (Tempting as it looks, `internal: true` is the wrong tool here — it would wall off the *inbound* path too and make the app unreachable; see the diagram and `05-deep-dive.md`.)
+
+![Three network designs and what each does to reachability vs egress](img/range-networks.svg)
 
 ## What you'll do this session
 - Bring both targets up with one command.
-- Prove (1) you can reach them from the host and (2) a container on their network **cannot** reach the internet.
+- Prove (1) you can reach them from the host and (2) they're bound to `127.0.0.1` only, so your LAN / employer network **cannot** reach them.
 - Initialise DVWA's database and log in; open Juice Shop's scoreboard.
 - Take your first look around (that's `03-hunt.md`).
 
