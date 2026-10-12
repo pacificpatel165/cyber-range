@@ -1,0 +1,119 @@
+# Session 3 · Stand up the targets — Deep dive (optional · revisit later)
+
+_Only when you want to go further. The Panel A default (normal bridge + `127.0.0.1` ports) is fine for this lab — this is the "how would I truly cage it" version._
+
+![Three network designs: normal bridge, internal:true, and the reverse-proxy pattern](img/range-networks.svg)
+
+## The mechanism underneath — why `internal: true` blocks *both* directions
+
+When Docker marks a network `internal: true` it does two things in the host's `iptables` (the Linux packet filter):
+
+1. **No NAT (Network Address Translation) masquerade rule** for the subnet → packets from a container have no translated source address to return to, so **outbound** dies.
+2. **A `DROP` in the `FORWARD` chain** for traffic entering or leaving that bridge whose other end isn't on the same subnet → this also kills the **inbound** published-port path, because a published port DNATs (Destination NAT) the host's packet to the container and then tries to *forward* it onto the bridge from "outside" the subnet. That forward is dropped.
+
+So the single property "nothing crosses the boundary" cuts **ingress and egress together** — there's no "block out but allow in" switch on an internal network. That's the whole reason Panel B's app is unreachable. The privacy you actually want (not exposed to the LAN) comes from binding the published port to `127.0.0.1`, which is independent of `internal`.
+
+## The reverse-proxy pattern — usable *and* truly no-egress (Panel C)
+
+The trick: put the vulnerable apps on an internal-only network, and add **one** small, trusted container (nginx) that has a foot in both networks. The proxy is the only thing that can be reached from the host and the only thing that could egress; the apps can do neither.
+
+### Files (drop both in `labs/`)
+
+`docker-compose.proxy.yml`:
+```yaml
+name: cyber-range
+
+networks:
+  edge:
+    name: cr_edge_net
+    driver: bridge          # normal bridge — host reaches the proxy here
+  internal:
+    name: cr_internal_net
+    driver: bridge
+    internal: true          # apps live here — no way in or out except via the proxy
+
+services:
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: cr-proxy
+    ports:
+      - "127.0.0.1:8080:8080"   # loopback only
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./nginx.range.conf:/etc/nginx/nginx.conf:ro
+    networks: [edge, internal]
+    depends_on: [dvwa, juice-shop]
+    restart: unless-stopped
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: cr-dvwa
+    networks: [internal]        # internal ONLY: no published port, no egress
+    restart: unless-stopped
+
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: cr-juice
+    networks: [internal]
+    restart: unless-stopped
+```
+
+`nginx.range.conf`:
+```nginx
+events {}
+http {
+  # Docker's embedded DNS resolves the service names on cr_internal_net
+  server {
+    listen 8080;
+    location / {
+      proxy_pass http://dvwa:80;
+      proxy_set_header Host $host;
+      proxy_set_header X-Forwarded-For $remote_addr;
+    }
+  }
+  server {
+    listen 3000;
+    location / {
+      proxy_pass http://juice-shop:3000;
+      proxy_set_header Host $host;
+      proxy_set_header X-Forwarded-For $remote_addr;
+    }
+  }
+}
+```
+
+### Run it
+```bash
+cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
+docker compose -f docker-compose.proxy.yml up -d
+```
+
+### Prove it (the payoff)
+```bash
+# reachable through the proxy:
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/     # 200/302
+
+# the APP itself cannot egress (it's internal-only):
+docker exec cr-dvwa sh -c 'timeout 5 sh -c ": </dev/tcp/example.com/443" && echo LEAK || echo caged'
+# -> caged
+
+# the proxy CAN reach the apps (that's its job):
+docker exec cr-proxy sh -c 'wget -qO- -T3 http://dvwa:80/ >/dev/null && echo "proxy->dvwa OK"'
+```
+> You should see: `200/302`, `caged`, `proxy->dvwa OK`. Now you have both properties the single-network designs can't give you at once.
+
+### Why it works
+`internal` kills the boundary for the apps, so they can't egress. The proxy sits on *both* nets, so it can take your request on the `edge` leg and forward it to the apps over the `internal` leg — a controlled doorway. Only the proxy (trusted nginx, not a vulnerable app) has any path out. This is the smallest real example of **broker / bastion** isolation.
+
+## The architect angle (ties to your world)
+
+This is **egress control / default-deny** at the pod level — exactly what you'll meet again as:
+- **Kubernetes NetworkPolicy** (and Cilium) default-deny egress, allowing only a named sidecar/egress gateway out — the same shape as this proxy.
+- **Zero-trust segmentation** on a management plane: the vulnerable/unmanaged thing never talks north; a broker does, and it's the only audited path. Maps straight onto NetMind's "least-privilege write-back gate" idea — the device-facing workers are caged, the gate is the one authorised egress.
+- **AI/agent sandboxing:** when you run an untrusted model or tool-using agent, you put it on an internal net and front it with a proxy that allow-lists exactly what it may call. Same pattern, different payload.
+
+So the humble two-network + proxy lab is the toy version of a control you'll design for real.
+
+## Go further (optional)
+- Add an nginx `location` allow-list so the proxy only forwards specific paths — turn the doorway into a filter.
+- Later (Phase 6 / your cloud work): rebuild this isolation with a Kubernetes NetworkPolicy instead of Docker networks and compare the two.
