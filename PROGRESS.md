@@ -12,8 +12,18 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 | 03 | Stand up the practice targets | Done | Yes (isolation + by-name nmap) | 2026-10-13 |
 | 04 | Methodology map (kill-chain / ATT&CK) | Done | Yes (methodology-map.md) | 2026-10-13 |
 
-## Phase 1 — Recon & enumeration  _(coming next)_
-_Generated when Phase 0 is done._
+## Phase 1 — Recon & enumeration
+| Session | Topic | Status | Win logged? | Date |
+| --- | --- | --- | --- | --- |
+| 05 | Nmap scan types & timing (SYN/connect/UDP, on the wire) | Not started | — | — |
+| 06 | Nmap Scripting Engine (NSE) | _(generated after S5)_ | — | — |
+| 07 | Service enumeration drill | _(generated after S6)_ | — | — |
+| 08 | Web content discovery (ffuf/gobuster + SecLists) | _(later)_ | — | — |
+| 09 | Passive recon / DNS / subdomains | _(later)_ | — | — |
+| 10 | Automate the recon (your automation spine) | _(later)_ | — | — |
+| 11 | Catch-up / TryHackMe room | _(later)_ | — | — |
+
+_Deliverable: `recon-toolkit/` (your automated recon script + a sample report)._
 
 ## The phase map
 Full plan: `docs/phase-map.md` (and the "Ethical Hacking — Daily Practical Track" doc in the Cyber-Security project). Ten phases, ~80 sessions, foundations → placement-ready capstone.
