@@ -31,12 +31,13 @@ This is the step most people skip — and it's the one that keeps you safe. The 
 cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
 bash range-check.sh
 ```
-> ✅ **You should see:** both URLs return `HTTP 200`; `cr-dvwa` and `cr-juice` each report **`OK: bound to 127.0.0.1:... — loopback only`**; and the final line `Result: targets are private to this machine. Safe to attack.` A `0.0.0.0` binding anywhere is a red flag — it means the app is on your LAN.
+> ✅ **You should see:** DVWA return **`HTTP 302`** (an unauthenticated request to `/` redirects to `login.php` — normal, not an error) and Juice Shop **`HTTP 200`**; then `cr-dvwa` and `cr-juice` each report **`OK: bound to 127.0.0.1:... — loopback only`**; and the final line `Result: targets are private to this machine. Safe to attack.` A `0.0.0.0` binding anywhere is a red flag — it means the app is on your LAN. (Any of `200/301/302` means "reachable"; only `000` means it's not up.)
 
 ### B2. Understand *why loopback, not `internal`* (~5 min)
 ```bash
 docker port cr-dvwa                       # host binding: expect 127.0.0.1:8080, NOT 0.0.0.0
-docker network inspect labs_range_net | grep -i internal   # expect "Internal": false
+docker network ls | grep range           # the network is named cr_range_net (not labs_range_net)
+docker network inspect cr_range_net | grep -i internal   # expect "Internal": false
 ```
 > ✅ **You should see:** DVWA bound to `127.0.0.1:8080`, and the network is a **normal bridge** (`"Internal": false`). Two things to hold onto:
 > - **Why not `internal: true`?** An internal network blocks outbound traffic — but it *also* blocks the inbound published-port path, so the app becomes unreachable (`HTTP 000`). The privacy you want comes from the **`127.0.0.1` binding**, not from `internal`.

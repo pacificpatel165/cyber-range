@@ -90,17 +90,28 @@ docker compose -f docker-compose.proxy.yml up -d
 
 ### Prove it (the payoff)
 ```bash
-# reachable through the proxy:
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/     # 200/302
+# 1) Reachable THROUGH the proxy (host → proxy → app). This end-to-end hit alone
+#    proves the proxy reaches the apps:
+curl -s -o /dev/null -w 'dvwa via proxy:  %{http_code}\n' http://127.0.0.1:8080/   # 302 (redirect to login.php = reached)
+curl -s -o /dev/null -w 'juice via proxy: %{http_code}\n' http://127.0.0.1:3000/   # 200
 
-# the APP itself cannot egress (it's internal-only):
-docker exec cr-dvwa sh -c 'timeout 5 sh -c ": </dev/tcp/example.com/443" && echo LEAK || echo caged'
-# -> caged
+# 2) The app itself CANNOT egress. Use BASH + an IP — not sh, not a hostname:
+#    /dev/tcp is a bash feature (dash/sh doesn't have it), and an IP needs no DNS.
+docker exec cr-dvwa bash -c 'timeout 5 bash -c ": </dev/tcp/1.1.1.1/53" && echo LEAK || echo caged'
+# -> caged   (on cr_internal_net there is no route out)
 
-# the proxy CAN reach the apps (that's its job):
-docker exec cr-proxy sh -c 'wget -qO- -T3 http://dvwa:80/ >/dev/null && echo "proxy->dvwa OK"'
+# 3) The proxy CAN reach the app directly, by name. Fetch login.php (a 200 page) so
+#    wget doesn't try to follow DVWA's 302 to a *relative* Location: header:
+docker exec cr-proxy sh -c 'wget -q -O /dev/null -T3 http://dvwa/login.php && echo "proxy->dvwa OK"'
+# -> proxy->dvwa OK
 ```
-> You should see: `200/302`, `caged`, `proxy->dvwa OK`. Now you have both properties the single-network designs can't give you at once.
+> You should see: `302` + `200`, `caged`, `proxy->dvwa OK`.
+
+> **Two gotchas these commands were written to avoid** (you'll hit them if you use the naive versions):
+> - **`sh ... </dev/tcp/...` lies.** `/dev/tcp/HOST/PORT` is a **bash-only** feature. DVWA's `sh` is **dash**, which has no such thing — so `: </dev/tcp/example.com/443` fails with *"cannot open … No such file"* and prints `caged` **even on a box that has full internet**. It gives the right answer here for the wrong reason. Using `bash -c` (DVWA ships bash) makes the socket attempt real; using an **IP** (`1.1.1.1:53`) tests raw TCP egress without depending on DNS.
+> - **`wget http://dvwa/` on a redirecting app lies the other way.** DVWA answers `/` with `302 Location: login.php` (a *relative* URL). BusyBox `wget` auto-follows and chokes — *"bad address 'login.php'"* — so it prints **nothing** even though the proxy reached DVWA fine (the 302 came back!). Hitting `/login.php` (a `200`) sidesteps the redirect, so success means success.
+
+If you want a target that doesn't ship bash, test its egress from a box that has `curl`/`wget` instead (e.g. `docker exec cr-proxy sh -c 'wget -q -O /dev/null -T3 https://1.1.1.1/ && echo UP || echo blocked'` — but run that against the *app's* network position, not the proxy's).
 
 ### Why it works
 `internal` kills the boundary for the apps, so they can't egress. The proxy sits on *both* nets, so it can take your request on the `edge` leg and forward it to the apps over the `internal` leg — a controlled doorway. Only the proxy (trusted nginx, not a vulnerable app) has any path out. This is the smallest real example of **broker / bastion** isolation.
