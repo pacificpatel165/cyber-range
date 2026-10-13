@@ -1,6 +1,6 @@
 # Rules of Engagement — Cyber-Range
 
-_My standing authorisation for this practice range. Read it before every session. Last reviewed: <date>._
+_My standing authorisation for this practice range. Read it before every session. Last reviewed: 2026-10-13._
 
 ## Who is authorised
 Me (Prashant), on equipment I own, for the purpose of learning offensive security on my own systems and on platforms that publicly grant permission.
