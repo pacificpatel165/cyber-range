@@ -8,7 +8,7 @@ Learn the **map every attacker follows** — recon → weaponise → deliver →
 ## Why a map matters
 Random tool use is how beginners stay beginners. Professionals work to a methodology: a known sequence of phases, each with a goal. Two standard maps:
 - **The Cyber Kill Chain** (Lockheed Martin) — 7 linear stages of an intrusion. Good for the big-picture story.
-- **MITRE ATT&CK** (Adversarial Tactics, Techniques and Common Knowledge, by the MITRE Corporation) — a matrix of **tactics** (the attacker's goal at a step, e.g. *Initial Access*, *Privilege Escalation*) and **techniques** (how they achieve it, each with an ID like `T1190`). This is the lingua franca of modern blue and red teams.
+- **MITRE ATT&CK** (Adversarial Tactics, Techniques and Common Knowledge, by the MITRE Corporation) — a matrix of **tactics** (the attacker's goal at a step, e.g. *Initial Access*, *Privilege Escalation*) and **techniques** (how they achieve it, each with an ID like [`T1190`](https://attack.mitre.org/techniques/T1190/) Exploit Public-Facing Application). This is the lingua franca of modern blue and red teams. Explore the live matrix: **[attack.mitre.org](https://attack.mitre.org/)**.
 
 You'll use ATT&CK tactics as the spine: every Cyber-Range phase maps to one or more of them.
 

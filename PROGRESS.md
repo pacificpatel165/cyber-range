@@ -8,9 +8,9 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 | Session | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |
 | 01 | Scope & rules of engagement | Not started | — | — |
-| 02 | Build attacker box (Kali) + toolbelt | Not started | — | — |
-| 03 | Stand up the practice targets | Not started | — | — |
-| 04 | Methodology map (kill-chain / ATT&CK) | Not started | — | — |
+| 02 | Build attacker box (Kali) + toolbelt | Done | Yes (toolbelt-baseline.txt) | 2026-10-12 |
+| 03 | Stand up the practice targets | Done | Yes (isolation + by-name nmap) | 2026-10-13 |
+| 04 | Methodology map (kill-chain / ATT&CK) | Done | Yes (methodology-map.md) | 2026-10-13 |
 
 ## Phase 1 — Recon & enumeration  _(coming next)_
 _Generated when Phase 0 is done._
