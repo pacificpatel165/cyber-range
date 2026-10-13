@@ -87,6 +87,16 @@ http {
 cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
 docker compose -f docker-compose.proxy.yml up -d
 ```
+> **Run only ONE stack at a time.** This proxy file and the default `docker-compose.range.yml` both define `cr-dvwa`/`cr-juice` and share the project name `cyber-range`, so bring the proxy **down** before using the normal range (and vice-versa) — otherwise Compose fights over the same container names.
+
+### Tear it down (uninstall the proxy, back to normal)
+```bash
+cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
+docker compose -f docker-compose.proxy.yml down   # removes cr-proxy/cr-dvwa/cr-juice + cr_edge_net + cr_internal_net
+bash range-up.sh                                   # normal single-network range again
+```
+
+> **Heads-up on egress once you're back on the normal range:** DVWA's base image is Debian 9 "stretch" (end-of-life). Its apt repos were moved to `archive.debian.org`, so `apt-get update` inside DVWA returns **404** even though the network works — the repo is gone, not the internet. Don't install tools into the target anyway; use the attacker box (`bash attack.sh` → `ip`, `ping`, `nmap`). Under this proxy design, apt fails *earlier* — at DNS — because the app has no egress at all (that's the cage, working).
 
 ### Prove it (the payoff)
 ```bash
