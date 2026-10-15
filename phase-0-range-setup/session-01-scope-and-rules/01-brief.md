@@ -2,6 +2,8 @@
 
 _5-minute read. Then go to `02-run.md`._
 
+**In this file:** The idea · Why scope matters (the mechanism) · Networking analogy · What you'll do · Scope guard
+
 ## The idea in one line
 Before you touch a single tool, you decide **what you're allowed to attack** and write it down — because the only difference between a penetration tester and a criminal is authorisation.
 

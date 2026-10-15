@@ -2,6 +2,8 @@
 
 _5-minute read. Then go to `02-run.md`._
 
+**In this file:** The idea · Why this setup matters most · The two targets (DVWA + Juice Shop) · Networking analogy · What you'll do · Scope guard
+
 ## The idea in one line
 Deploy the two web targets you'll attack for the next several phases — **DVWA** and **OWASP Juice Shop** — on an isolated network, and *prove* they're both reachable and caged.
 

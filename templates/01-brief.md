@@ -2,6 +2,9 @@
 
 _5-minute read. Why this attack works and what you'll do about it. Then go to `02-run.md`._
 
+**In this file:** The idea · Why it works (the mechanism) · Networking analogy · What you'll do · Scope guard
+<!-- Topic index: keep to the substantive sections; rename to match this brief. Skip only if the brief is one tiny Part. -->
+
 ## The idea in one line
 <What the vulnerability/technique is, plainly.>
 

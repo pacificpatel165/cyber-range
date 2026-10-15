@@ -2,6 +2,8 @@
 
 _5-minute read. Then go to `02-run.md`._
 
+**In this file:** The idea · Why it works (the mechanism) · The scan types & the trade-off · Networking analogy · What you'll do · Scope guard
+
 ## The idea in one line
 A port scan is just **the start of a TCP handshake, done deliberately and read for its answer** — the target's own reply (SYN-ACK, RST, or silence) tells you whether a port is open, closed, or filtered.
 
