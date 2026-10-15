@@ -15,9 +15,10 @@
   - [A1. Default scan + version (recap, but look harder) (~5 min)](#a1-default-scan--version-recap-but-look-harder-5-min)
   - [A2. Why did it say "reset"? (~5 min)](#a2-why-did-it-say-reset-5-min)
 - [Part B — see it on the wire, then compare scan types (~20 min)](#part-b--see-it-on-the-wire-then-compare-scan-types-20-min)
-  - [B1. Capture the handshake while you scan (~8 min)](#b1-capture-the-handshake-while-you-scan-8-min)
-  - [B2. Now a full connect scan — spot the difference (~6 min)](#b2-now-a-full-connect-scan--spot-the-difference-6-min)
+  - [B1. SYN scan — watch open *and* closed on the wire (~8 min)](#b1-syn-scan--watch-open-and-closed-on-the-wire-8-min)
+  - [B2. Connect scan — same two ports, spot the difference (~6 min)](#b2-connect-scan--same-two-ports-spot-the-difference-6-min)
   - [B3. UDP — why it's slow and ambiguous (~6 min)](#b3-udp--why-its-slow-and-ambiguous-6-min)
+  - [B4. Verify the one-to-one mapping (attacker view ↔ wire view) (~2 min)](#b4-verify-the-one-to-one-mapping-attacker-view--wire-view-2-min)
 - [Part C — timing, output, and the defender's view (~15 min)](#part-c--timing-output-and-the-defenders-view-15-min)
   - [C1. What `-T` actually changes (~5 min)](#c1-what--t-actually-changes-5-min)
   - [C2. Machine-readable output (you'll automate this in S10) (~5 min)](#c2-machine-readable-output-youll-automate-this-in-s10-5-min)
@@ -48,35 +49,77 @@ nmap -p 80,81 cr-dvwa
 
 This is the heart of the session: don't just run the scan — **watch the packets** so the scan types stop being flags and become mechanisms.
 
-### B1. Capture the handshake while you scan (~8 min)
-Open **two shells into the attacker box** (`bash attack.sh` in a second terminal). In shell 1, start a capture; in shell 2, scan.
+### B1. SYN scan — watch open *and* closed on the wire (~8 min)
+Open **two shells into the attacker box** (`bash attack.sh` in a second terminal): shell 1 captures, shell 2 scans. Scan **two ports on purpose** — `80` (open) and `81` (closed) — so you see both outcomes, and widen the capture filter (`portrange 80-81`) so port 81's packets aren't filtered out.
 
-Shell 1 (capture):
+Shell 1 (capture — `portrange 80-81`, not just port 80):
 ```bash
-tshark -i eth0 -f "host cr-dvwa and tcp port 80" -c 10 2>/dev/null
+tshark -i eth0 -f "host cr-dvwa and tcp portrange 80-81" -c 20 2>/dev/null
 ```
 Shell 2 (the SYN / half-open scan):
 ```bash
-nmap -sS -p 80 cr-dvwa
+nmap -sS -p 80,81 cr-dvwa
 ```
-> ✅ **You should see (in shell 1):** three packets for the open port — `… → 80 [SYN]`, `80 → … [SYN, ACK]`, then **`… → 80 [RST]`** sent by *your* box. That RST is the "half-open": nmap got its answer (SYN-ACK = open) and **tore the connection down before completing it** — it never sent the final ACK. You just watched `-sS` do exactly what the brief described.
+> ✅ **You should see** two different packet patterns — and the tell is **who sends the RST**:
 
-### B2. Now a full connect scan — spot the difference (~6 min)
-Shell 1:
+| Port | nmap verdict | On the wire (shell 1) | Who sends the RST |
+| --- | --- | --- | --- |
+| `80` | `open` | `… → 80 [SYN]` · `80 → … [SYN, ACK]` · `… → 80 [RST]` | **you** — half-open teardown |
+| `81` | `closed` | `… → 81 [SYN]` · `81 → … [RST, ACK]` | **the target** — nothing listening |
+
+Both show a RST, but the sender is the whole story: on the **open** port *you* send a bare `RST` to tear down the half-open connection (you never sent the final `ACK`); on the **closed** port the *target* answers your `SYN` with `RST, ACK` to refuse it. That's `-sS` doing exactly what the brief described.
+
+### B2. Connect scan — same two ports, spot the difference (~6 min)
+Same capture; only the scan type changes.
+
+Shell 1 (capture):
 ```bash
-tshark -i eth0 -f "host cr-dvwa and tcp port 80" -c 10 2>/dev/null
+tshark -i eth0 -f "host cr-dvwa and tcp portrange 80-81" -c 20 2>/dev/null
 ```
-Shell 2:
+Shell 2 (full `connect()` scan):
 ```bash
-nmap -sT -p 80 cr-dvwa
+nmap -sT -p 80,81 cr-dvwa
 ```
-> ✅ **You should see:** this time the handshake **completes** — `SYN`, `SYN/ACK`, **`ACK`** (not RST) — and then a teardown (`FIN`/`RST`). `-sT` asked the OS to fully `connect()`, so the session was really established. **That's why `-sT` is more likely to be logged by the application** (the connection reached the app), while `-sS` often didn't. (Note: as root, nmap defaults to `-sS`; `-sT` is the fallback when you lack raw-socket privilege.)
+> ✅ **You should see** the *open* port behave differently from B1, while the *closed* port looks identical:
+
+| Port | nmap verdict | On the wire (shell 1) | vs. `-sS` (B1) |
+| --- | --- | --- | --- |
+| `80` | `open` | `SYN` · `SYN, ACK` · **`ACK`** · then teardown (`FIN`/`RST`) | handshake **completes** (not half-open) |
+| `81` | `closed` | `SYN` · `RST, ACK` from target | **identical** to `-sS` |
+
+The insight: a **closed** port looks the same under `-sS` and `-sT` — only the **open** port differs. `-sT` asks the OS to fully `connect()`, so the handshake completes and the app is more likely to **log** it; `-sS` never finishes, so older logging often missed it. (As root, nmap defaults to `-sS`; `-sT` is the fallback when you lack raw-socket privilege.)
 
 ### B3. UDP — why it's slow and ambiguous (~6 min)
+Same two-shell setup as B1/B2 — **but the capture filter changes, and that change *is* the lesson.** A UDP port's "closed" answer doesn't come back as UDP; it comes back as an **ICMP** *port-unreachable*. So you capture `udp or icmp` — filter on `udp` alone (or reuse B1's `tcp` filter) and you'd see your probes leave but miss every reply that explains the result.
+
+Shell 1 (capture — note `udp or icmp`, and a time limit instead of `-c`, since UDP is slow and bursty):
+```bash
+tshark -i eth0 -f "host cr-juice and (udp or icmp)" -a duration:20 2>/dev/null
+```
+Shell 2 (the UDP scan):
 ```bash
 nmap -sU --top-ports 10 cr-juice
 ```
-> ✅ **You should see:** it takes noticeably longer, and ports come back `open|filtered` (that bar means "nmap can't tell"). **Why:** UDP has no handshake. Silence could mean "open and didn't reply" *or* "a firewall dropped it" — nmap can't distinguish, so it waits and retransmits, which is slow. Closed UDP ports are only known when the target sends an ICMP *port-unreachable*, and OSes rate-limit those. This is why UDP scanning is painful but unavoidable (DNS/SNMP/DHCP live there).
+> ✅ **You should see** your probes leave, and only a rate-limited trickle come back:
+
+| What | On the wire (shell 1) | nmap verdict |
+| --- | --- | --- |
+| probes out | `… → 53 Len=…`, `… → 123 …`, `… → 161 …` (the top-10 UDP ports) | — |
+| closed-port reply | `ICMP … Destination unreachable (Port unreachable)` — **far fewer than you sent** (kernel rate-limits ICMP) | `closed` *only if* the ICMP arrives |
+| no reply | silence | `open\|filtered` — can't tell |
+
+**Read the asymmetry against B1/B2:** TCP told you "closed" instantly, with a `RST` on the very same connection; UDP makes you *infer* "closed" from a **separate, rate-limited ICMP packet** — and when that ICMP is dropped, delayed, or never sent (a firewall ate it), nmap genuinely can't tell "closed" from "filtered," so it retransmits and waits. That waiting is the **slowness**; the missing/ambiguous ICMP is why ports read `open|filtered`. That's also why the filter needed `icmp`: the decisive packet isn't UDP at all. UDP scanning is painful but unavoidable — DNS, SNMP, DHCP all live here.
+
+### B4. Verify the one-to-one mapping (attacker view ↔ wire view) (~2 min)
+Put the scanner's conclusion next to the packets you captured. Every nmap verdict is just its reading of **one** packet exchange:
+
+| nmap says (attacker / scanner view) | …because on the wire (capture view) |
+| --- | --- |
+| `open` (TCP) | target replied `SYN, ACK` |
+| `closed` (TCP) | target replied `RST, ACK` |
+| `open\|filtered` (UDP) | no reply, or only rate-limited ICMP — not enough to decide |
+
+That 1:1 correspondence is the point of Part B: a port "state" isn't magic — it's nmap labelling a reply. If the table and your capture ever disagree, trust the **capture**: it's ground truth, and nmap's verdict is an interpretation layered on top of it.
 
 ---
 
