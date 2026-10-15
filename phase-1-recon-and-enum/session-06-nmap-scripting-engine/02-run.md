@@ -23,6 +23,11 @@
   - [C1. The one-to-one mapping: finding ↔ request (~5 min)](#c1-the-one-to-one-mapping-finding--request-5-min)
   - [C2. How loud is it? — the defender's view (~5 min)](#c2-how-loud-is-it--the-defenders-view-5-min)
   - [C3. Fix & detect (~5 min)](#c3-fix--detect-5-min)
+- [Part D — the aggressive categories, on your own target (~15 min, optional)](#part-d--the-aggressive-categories-on-your-own-target-15-min-optional)
+  - [D1. `vuln` — the one aggressive tier you can just run on your lab (~6 min)](#d1-vuln--the-one-aggressive-tier-you-can-just-run-on-your-lab-6-min)
+  - [D2. `brute` — read it, understand it, **defer** it (~4 min)](#d2-brute--read-it-understand-it-defer-it-4-min)
+  - [D3. `dos` and `exploit` — the "read-only in this range" tier (~5 min)](#d3-dos-and-exploit--the-read-only-in-this-range-tier-5-min)
+  - [D4. The blast-radius ladder (the takeaway)](#d4-the-blast-radius-ladder-the-takeaway)
 - [What "done" looks like](#what-done-looks-like)
 
 ---
@@ -121,5 +126,43 @@ nmap -p 80 --script http-security-headers cr-dvwa
 
 ---
 
+## Part D — the aggressive categories, on your own target (~15 min, optional)
+
+Everything so far was `safe`/`discovery`. Now the loud end of the ladder — `vuln`, `intrusive`, `brute`, `exploit`, `dos`. **These are legal here only because `cr-dvwa`/`cr-juice` are yours and isolated** (your Session 1 ROE). The professional habit you're drilling: the *higher* the category, the more you **read before you run**, and some you don't run at all. Each sub-part below is a rung up that ladder.
+
+### D1. `vuln` — the one aggressive tier you can just run on your lab (~6 min)
+`vuln` scripts actively check for *known* weaknesses. They're read-oriented (they don't change the target), but they send a large, abnormal burst — which is why they're not in `-sC`. On your own DVWA, run the whole category:
+```bash
+nmap -sV --script vuln -p 80 cr-dvwa        # slow + very noisy — this is expected
+```
+> ✅ **You should see** it take noticeably longer than `-sC`, then print a block of `vuln`-script results. Content is build-dependent — read what *you* get — but you'll typically see checks like `http-csrf`, `http-dombased-xss`, `http-stored-xss`, or `http-slowloris-check`, each reporting either a finding or "couldn't confirm." **Key point:** a finding here is a *lead*, not proof — NSE flags a candidate; you confirm it by hand in a later phase. And notice the cost: one command just sent dozens of probes the server logged.
+
+### D2. `brute` — read it, understand it, **defer** it (~4 min)
+`brute` scripts guess credentials against a login. The risk isn't reading — it's **account lockouts, log floods, and (on real targets) a clear line crossed**. So the drill here is to *inspect*, not fire:
+```bash
+nmap --script-help http-form-brute        # read what it needs and does — don't run it yet
+```
+> ✅ **You should see** it describe a script that needs a **form, a userlist, and a passlist** (from SecLists) and hammers the login. We **don't** run it this session because: (1) DVWA's login needs a session + CSRF token, so a naive run just fails noisily, and (2) brute-forcing deserves its own focused session. You'll do real credential attacks in **Phase 7 (hydra/john)** and against **DVWA's own Brute Force module in Phase 5** — with the right setup, not a blind swing here.
+
+### D3. `dos` and `exploit` — the "read-only in this range" tier (~5 min)
+The top of the ladder actually *breaks* or *changes* the target:
+```bash
+nmap --script-help "dos"                   # list the dos scripts + what each does — reading only
+```
+> ✅ **You should see** descriptions of scripts designed to **exhaust or crash** a service. **Do not run `dos` against the range** — a crashed `cr-dvwa` ends your session, and on anything you don't own it's an attack, full stop. `exploit` scripts go further and *change state* by firing a specific CVE; almost none match our two apps, and real exploitation is **Phase 6 (Metasploit + Metasploitable)** where the target exists for it. Reading the description *is* the exercise here.
+
+### D4. The blast-radius ladder (the takeaway)
+| Category | What running it actually costs | On your own `cr-*` lab? | You'll do it for real in |
+| --- | --- | --- | --- |
+| `safe` / `default` / `discovery` | log noise only | yes, freely | now (Parts A–C) |
+| `vuln` | heavy noise; produces *leads* to verify | yes — ran it in D1 | now + confirm later |
+| `brute` | lockouts, log floods | **read-only here** | Phase 7 (hydra) / Phase 5 |
+| `exploit` | changes target state (fires a CVE) | **read-only here** | Phase 6 (Metasploit) |
+| `dos` | crashes/degrades the service | **never run in the range** | studied, not fired |
+
+> The rule you're internalising: **authorisation (your ROE) says *may I*, category says *how big is the blast* — and you run the smallest thing that answers the question.** That judgment is what separates a tester from someone who just ran `--script vuln` at a client and took their site down.
+
+---
+
 ## What "done" looks like
-You can turn an open port into a described service: run default and targeted scripts, pick scripts by category safely, read a script before trusting it, and — the key insight — you've **watched an NSE script complete a real connection and speak HTTP on the wire**, so you understand both why it's powerful and why it's loud. Next session turns these findings into a repeatable enumeration drill.
+You can turn an open port into a described service: run default and targeted scripts, pick scripts by category safely, read a script before trusting it, and — the key insight — you've **watched an NSE script complete a real connection and speak HTTP on the wire**, so you understand both why it's powerful and why it's loud. You've also climbed the **blast-radius ladder** — run `vuln` on your own target, and learned which categories you *read* rather than fire, and where you'll use each for real. Next session turns these findings into a repeatable enumeration drill.

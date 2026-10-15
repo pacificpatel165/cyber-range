@@ -42,6 +42,7 @@ It's the jump from a **reachability check** to a **capability query**. You alrea
 - Run the **default scripts** (`-sC`) against `cr-dvwa` and read what they reveal.
 - Run **targeted** scripts and **category** selections (`--script http-enum`, `--script "http-* and safe"`), and **watch on the wire** that a script makes a *real* HTTP request — the S5 half-open is gone.
 - Learn to **inspect a script before running it** (`--script-help`), see how **loud** NSE is from the defender's side (the `Nmap Scripting Engine` user-agent in the access log), and map each finding back to the request that produced it. ATT&CK: [T1595.002 Active Scanning: Vulnerability Scanning](https://attack.mitre.org/techniques/T1595/002/).
+- **Climb the blast-radius ladder** (Part D): run the `vuln` category on your own DVWA, and learn which aggressive categories (`brute`/`exploit`/`dos`) you *read first and defer* to their proper phases instead of firing in a recon session.
 
 ## Scope guard
 Targets: your own `cr-dvwa` / `cr-juice` on `cr_range_net`, scripted from `cr-attacker`. All yours. No `intrusive`/`exploit` scripts against anything you don't own.
