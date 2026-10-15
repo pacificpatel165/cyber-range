@@ -1,9 +1,22 @@
 # Session 4 · Methodology map — Run
 
-**In this file:** A. Name the phases (fill the tactic map) · B. Make it concrete on a real target (labelled recon walk) · C. Lock in Phase 0 (send inputs → commit)
-
 > **Scope:** your own DVWA, `127.0.0.1` only. Recon actions only. ~30 min.
 > Start the targets first: `bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/range-up.sh`
+
+---
+
+## Contents
+
+- [Part A — the quick win: name the phases (~10 min)](#part-a--the-quick-win-name-the-phases-10-min)
+  - [A1. Fill in the mapping (~10 min)](#a1-fill-in-the-mapping-10-min)
+- [Part B — make it concrete on a real target (~15 min)](#part-b--make-it-concrete-on-a-real-target-15-min)
+  - [B1. Reconnaissance (~5 min)](#b1-reconnaissance-5-min)
+  - [B2. Discovery (~5 min)](#b2-discovery-5-min)
+  - [B3. Credential Access (~5 min)](#b3-credential-access-5-min)
+- [Part C — lock in Phase 0 (~5 min)](#part-c--lock-in-phase-0-5-min)
+- [What "done" looks like](#what-done-looks-like)
+
+---
 
 ## Part A — the quick win: name the phases (~10 min)
 

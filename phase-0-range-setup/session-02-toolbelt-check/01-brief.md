@@ -2,7 +2,17 @@
 
 _5-minute read. Then go to `02-run.md`._
 
-**In this file:** The idea · Why a container, not your host · The toolbelt (baked into the image) · What you'll do · Scope guard
+---
+
+## Contents
+
+- [The idea in one line](#the-idea-in-one-line)
+- [Why a container, not your host](#why-a-container-not-your-host)
+- [The toolbelt (baked into the image)](#the-toolbelt-baked-into-the-image)
+- [What you'll do this session](#what-youll-do-this-session)
+- [Scope guard](#scope-guard)
+
+---
 
 ## The idea in one line
 Your attacker is a **disposable Kali container** (`cr-attacker`), not your Ubuntu host — build it once, confirm the toolbelt lives inside it, and learn to work *from* it.

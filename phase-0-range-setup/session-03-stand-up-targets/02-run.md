@@ -1,9 +1,26 @@
 # Session 3 · Stand up the practice targets — Run
 
-**In this file:** A. Bring both targets up · B. Prove it's private (loopback-bound, not on your LAN) · C. Make them usable (init DVWA, open the scoreboard)
-
 > **Scope:** DVWA + Juice Shop on your own host, bound to `127.0.0.1`. Both yours.
 > ~35–45 min. The compose file and helper scripts live in `labs/`.
+
+---
+
+## Contents
+
+- [Part A — the quick win: both targets up (~10 min)](#part-a--the-quick-win-both-targets-up-10-min)
+  - [A1. Start them (~5 min)](#a1-start-them-5-min)
+  - [A2. Open them in a browser (~5 min)](#a2-open-them-in-a-browser-5-min)
+- [Part B — prove it's private (~10 min)](#part-b--prove-its-private-10-min)
+  - [B1. Run the safety check (~5 min)](#b1-run-the-safety-check-5-min)
+  - [B2. Understand *why loopback, not `internal`* (~5 min)](#b2-understand-why-loopback-not-internal-5-min)
+- [Part C — make them usable (~15 min)](#part-c--make-them-usable-15-min)
+  - [C1. Initialise DVWA (~5 min)](#c1-initialise-dvwa-5-min)
+  - [C2. Open the Juice Shop scoreboard (~5 min)](#c2-open-the-juice-shop-scoreboard-5-min)
+  - [C3. Snapshot your starting state (~5 min)](#c3-snapshot-your-starting-state-5-min)
+  - [Tear down when done](#tear-down-when-done)
+- [What "done" looks like](#what-done-looks-like)
+
+---
 
 ## Part A — the quick win: both targets up (~10 min)
 

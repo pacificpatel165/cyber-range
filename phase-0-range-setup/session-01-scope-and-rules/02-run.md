@@ -1,8 +1,22 @@
 # Session 1 · Scope & rules of engagement — Run
 
-**In this file:** A. Make the repo real (sync, git init, push) · B. Write your Rules of Engagement · C. Lock it in (commit)
-
 > **No targets this session.** You're bootstrapping the repo and writing the rules that keep every later session legal. ~30–40 min, all keyboard.
+
+---
+
+## Contents
+
+- [Part A — make the repo real (~15 min)](#part-a--make-the-repo-real-15-min)
+  - [A1. Sync the staging content into WSL (~5 min)](#a1-sync-the-staging-content-into-wsl-5-min)
+  - [A2. Initialise git and make the first commit (~5 min)](#a2-initialise-git-and-make-the-first-commit-5-min)
+  - [A3. Create the private GitHub repo and push (~5 min)](#a3-create-the-private-github-repo-and-push-5-min)
+- [Part B — write your Rules of Engagement (~15 min)](#part-b--write-your-rules-of-engagement-15-min)
+  - [B1. Fill in the ROE (~10 min)](#b1-fill-in-the-roe-10-min)
+  - [B2. The scope-guard habit (~5 min)](#b2-the-scope-guard-habit-5-min)
+- [Part C — lock it in (~5 min)](#part-c--lock-it-in-5-min)
+- [What "done" looks like](#what-done-looks-like)
+
+---
 
 ## Part A — make the repo real (~15 min)
 

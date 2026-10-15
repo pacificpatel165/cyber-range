@@ -2,7 +2,17 @@
 
 _5-minute read. Then go to `02-run.md`._
 
-**In this file:** The idea · Why a map matters · Networking analogy · What you'll do · Scope guard
+---
+
+## Contents
+
+- [The idea in one line](#the-idea-in-one-line)
+- [Why a map matters](#why-a-map-matters)
+- [Networking analogy](#networking-analogy)
+- [What you'll do this session](#what-youll-do-this-session)
+- [Scope guard](#scope-guard)
+
+---
 
 ## The idea in one line
 Learn the **map every attacker follows** — recon → weaponise → deliver → exploit → install → command-and-control → actions — so every later session has a place to hang itself, and you always know *which phase you're in*.

@@ -1,13 +1,30 @@
 # Session 5 · Nmap scan types & timing — Run (the mission)
 
-**In this file:** A. The basic scan, re-read properly · B. See it on the wire + compare scan types (`-sS`/`-sT`/`-sU`) · C. Timing, output formats & the defender's view
-
 > **Scope:** your own `cr-dvwa` / `cr-juice`, from inside `cr-attacker`. Start the range + enter the box first:
 > ```bash
 > bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/range-up.sh
 > bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/attack.sh      # now you're root@attacker
 > ```
 > Every step runs **inside the attacker box**, where targets resolve by name.
+
+---
+
+## Contents
+
+- [Part A — the quick win: the basic scan, re-read properly (~10 min)](#part-a--the-quick-win-the-basic-scan-re-read-properly-10-min)
+  - [A1. Default scan + version (recap, but look harder) (~5 min)](#a1-default-scan--version-recap-but-look-harder-5-min)
+  - [A2. Why did it say "reset"? (~5 min)](#a2-why-did-it-say-reset-5-min)
+- [Part B — see it on the wire, then compare scan types (~20 min)](#part-b--see-it-on-the-wire-then-compare-scan-types-20-min)
+  - [B1. Capture the handshake while you scan (~8 min)](#b1-capture-the-handshake-while-you-scan-8-min)
+  - [B2. Now a full connect scan — spot the difference (~6 min)](#b2-now-a-full-connect-scan--spot-the-difference-6-min)
+  - [B3. UDP — why it's slow and ambiguous (~6 min)](#b3-udp--why-its-slow-and-ambiguous-6-min)
+- [Part C — timing, output, and the defender's view (~15 min)](#part-c--timing-output-and-the-defenders-view-15-min)
+  - [C1. What `-T` actually changes (~5 min)](#c1-what--t-actually-changes-5-min)
+  - [C2. Machine-readable output (you'll automate this in S10) (~5 min)](#c2-machine-readable-output-youll-automate-this-in-s10-5-min)
+  - [C3. The defender's view — how a scan looks from the target (~5 min)](#c3-the-defenders-view--how-a-scan-looks-from-the-target-5-min)
+- [What "done" looks like](#what-done-looks-like)
+
+---
 
 ## Part A — the quick win: the basic scan, re-read properly (~10 min)
 

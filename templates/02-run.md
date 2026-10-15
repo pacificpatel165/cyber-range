@@ -1,11 +1,24 @@
 # <Session> — Run (the mission)
 
-<!-- Topic index: one line listing the Parts, so the reader knows what's inside.
-     Skip it only if the file is tiny (one short Part). -->
-**In this file:** A. <quick win> · B. <do it for real> · C. <own it → fix it → detect it>
-
 > **Scope:** `<target>` only — yours / permission granted. Snapshot first if it's a VM.
 > Each step is a 5–15 min block with a **✅ you should see** result. Do Part A first for the quick win, then move down.
+
+---
+
+## Contents
+
+- [Setup (one time, ~5 min)](#setup-one-time-5-min)
+- [Part A — the quick win (~10–15 min)](#part-a--the-quick-win-1015-min)
+  - [A1. <step> (~X min)](#a1-step-x-min)
+- [Part B — do it for real (~15–20 min)](#part-b--do-it-for-real-1520-min)
+  - [B1. <step>](#b1-step)
+- [Part C — own it, then fix it (~10–15 min)](#part-c--own-it-then-fix-it-1015-min)
+  - [C1. The win](#c1-the-win)
+  - [C2. The fix](#c2-the-fix)
+  - [C3. Detect it](#c3-detect-it)
+- [What "done" looks like](#what-done-looks-like)
+
+---
 
 ## Setup (one time, ~5 min)
 ```bash
