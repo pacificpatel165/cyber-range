@@ -47,6 +47,31 @@ That one line is the target **leaking its own posture**. Every `RST` is the targ
 - **Detection is behavioural, not per-packet.** No single SYN is malicious; the *pattern* (fan-out of SYNs, one source, mostly RST, short window) is. This is the same shift you'll meet in Level 3 detection engineering — you alert on the shape of traffic, not one packet.
 - **AI/ML angle:** port-scan detection is a classic **anomaly-detection** problem on flow data (NetFlow/Zeek conn logs) — exactly the kind of feature (connections-per-source-per-minute, unique-dports) a model on NetMind's telemetry would learn. When you organise your captures (`loot/*.gnmap`, pcaps) now, you're also collecting the labelled "this is a scan" data such a model would train on.
 
-## Go further (optional)
-- Read one SYN packet in Wireshark/tshark with `-V` (verbose) and find the SYN flag bit set in the TCP header — see the mechanism as bytes.
-- Compare `-sS` vs `-sA` (ACK scan): the ACK scan can't tell open from closed, but it *can* map whether a firewall is stateful — a different question entirely. [nmap scan-type reference](https://nmap.org/book/man-port-scanning-techniques.html).
+## Go further — read the half-open on the wire, byte by byte (`-V`)
+
+`tshark -V` prints the **full dissection** of every packet instead of the one-line summary. Run it while you fire a SYN scan and you can watch the half-open happen field by field:
+```bash
+# shell 1 — verbose dissection, stop after the handshake packets
+tshark -V -i eth0 -f "host cr-dvwa and tcp port 80" -c 10 2>/dev/null
+# shell 2
+nmap -sS -p 80 cr-dvwa
+```
+You'll get three TCP frames. **Don't read all 300 lines — jump to these fields**, which tell the whole story:
+
+| Frame | Who → who (`Source/Destination Address`) | The flag line to find | Reads as |
+| --- | --- | --- | --- |
+| **1** | `172.19.0.2` (you) → `172.19.0.3` (dvwa) | `Flags: 0x002 (SYN)` → `.... .... ..1. = Syn: Set`; compact `[TCP Flags: ··········S·]` | "open a connection to port 80" (Expert Info: *Connection establish request (SYN)*) |
+| **2** | `172.19.0.3` (dvwa) → `172.19.0.2` (you) | `Flags: 0x012 (SYN, ACK)` → both `Acknowledgment: Set` **and** `Syn: Set` | the target says **OPEN** (Expert Info: *Connection establish acknowledge (SYN+ACK)*) |
+| **3** | `172.19.0.2` (**you**) → `172.19.0.3` (dvwa) | `Flags: 0x004 (RST)` → `.... .... .1.. = Reset: Set`; `Window: 0` | **your** half-open abort — you never send the final ACK (Expert Info: *Connection reset (RST)*) |
+
+**What to look for, and why it matters:**
+- **The `Flags: 0x0XX` line + its bit breakdown.** This is the mechanism as bytes: `0x002` = SYN only, `0x012` = SYN+ACK, `0x004` = RST. Every scan type is just a choice of which of these you send and which you get back.
+- **`Source Address` / `Destination Address` on each frame — read the *direction*.** It proves *who* sends the RST: on an **open** port the RST comes **from you** (frame 3, `.2 → .3`) as the teardown; on a **closed** port the RST would come **from the target** (`.3 → .2`) as a refusal. Same flag, opposite sender — exactly the B1 lesson, now visible in the header.
+- **The `[Expert Info ...]` chat lines** — tshark narrates the state machine for you (*SYN* → *SYN+ACK* → *RST*). Handy sanity check that you're reading the right packet.
+- **`Window: 0` on the RST** (frame 3): a reset carries no real window because there's no connection to advance — a small tell that this isn't a normal close.
+- **Two MAC addresses swap each frame** (`Ethernet II, Src/Dst`): the same direction flip at Layer 2 — useful when you later filter captures by host.
+
+> Tip: `-V` is for reading *one or a few* packets deeply. For many packets, stay on the one-line summary (no `-V`); add `-V` only when you want to prove a single packet's flags to yourself.
+
+## Even further (optional)
+- Compare `-sS` vs `-sA` (ACK scan): the ACK scan can't tell open from closed, but it *can* map whether a firewall is **stateful** — a different question entirely. [nmap scan-type reference](https://nmap.org/book/man-port-scanning-techniques.html).

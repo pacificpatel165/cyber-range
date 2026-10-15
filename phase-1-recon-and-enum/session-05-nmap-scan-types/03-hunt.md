@@ -13,11 +13,12 @@ From `cr-attacker`, characterise **`cr-juice`** the way you just did `cr-dvwa`, 
 
 <details><summary>Hint 1 — find the port</summary>
 
+**Juice Shop's web app listens on `3000`** (not `80` like DVWA) — a non-standard, high port. So throughout this hunt, use **`-p 3000`** when you want to target it directly. Confirm it for yourself first:
 ```bash
-nmap -sV cr-juice            # default 1000 ports
-nmap -sV -p- cr-juice        # all 65535 — slower, but complete
+nmap -sV cr-juice            # default top-1000 — DOES include 3000, so it'll show up
+nmap -sV -p- cr-juice        # all 65535 — slower, but proves nothing hides elsewhere
 ```
-Juice Shop listens on a non-standard port — the default top-1000 may still catch it, but `-p-` guarantees it.
+The default top-1000 happens to include 3000, so `nmap -sV cr-juice` catches it; `-p-` is how you'd *prove* there's nothing on an odd high port the top-1000 missed. Lesson: the default scan is a convenience, not a guarantee.
 
 </details>
 

@@ -15,8 +15,8 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 ## Phase 1 — Recon & enumeration
 | Session | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |
-| 05 | Nmap scan types & timing (SYN/connect/UDP, on the wire) | Not started | — | — |
-| 06 | Nmap Scripting Engine (NSE) | _(generated after S5)_ | — | — |
+| 05 | Nmap scan types & timing (SYN/connect/UDP, on the wire) | Done | Yes (`tshark -V` capture of SYN/SYN-ACK/RST) | 2026-10-15 |
+| 06 | Nmap Scripting Engine (NSE) | Not started | — | — |
 | 07 | Service enumeration drill | _(generated after S6)_ | — | — |
 | 08 | Web content discovery (ffuf/gobuster + SecLists) | _(later)_ | — | — |
 | 09 | Passive recon / DNS / subdomains | _(later)_ | — | — |
