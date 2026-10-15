@@ -1,5 +1,7 @@
 # Session 5 · Nmap scan types & timing — Run (the mission)
 
+**In this file:** A. The basic scan, re-read properly · B. See it on the wire + compare scan types (`-sS`/`-sT`/`-sU`) · C. Timing, output formats & the defender's view
+
 > **Scope:** your own `cr-dvwa` / `cr-juice`, from inside `cr-attacker`. Start the range + enter the box first:
 > ```bash
 > bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/range-up.sh

@@ -21,5 +21,19 @@ To avoid sync collisions, **Claude is the single writer of every tracked repo fi
 
 You never hand-edit a tracked repo file, and Claude never asks you to — that one-writer rule is what keeps the Windows and WSL copies from diverging. (Your personal scratch under a `proof/` folder or a `## My capture` heading is yours alone; Claude leaves those untouched.) You create the GitHub repo and do all check-ins.
 
+## Container namespaces (no mixup in Docker Desktop)
+Every lab is its **own Docker Compose project** so containers group cleanly and never collide:
+
+| Lab | Compose project (`name:`) | Container names | Networks |
+| --- | --- | --- | --- |
+| **Core range** (shared, used every phase) | `cyber-range` | `cr-attacker`, `cr-dvwa`, `cr-juice` | `cr_range_net` |
+| Phase-0 proxy deep-dive | `cr-phase0-proxy` | `cr-p0-proxy`, `cr-p0-dvwa`, `cr-p0-juice` | `cr_p0_edge_net`, `cr_p0_internal_net` |
+| **Future phase-specific targets** | `cr-phaseNN-<thing>` (e.g. `cr-phase05-crapi`) | `cr-pNN-<thing>` | `cr_pNN_<thing>_net` |
+
+Rules of the convention:
+- The **core range is cross-phase** — it is *not* owned by one phase, so it stays the `cyber-range` project (that's why it shows as one group, separate from `cyber-forge`). Phases 1–4 and most of 5 just reuse it; they add **no** new containers.
+- A phase that introduces its **own** vulnerable target (e.g. crAPI in Phase 5, Metasploitable in Phase 6) gets its **own** project `cr-phaseNN-*` and `cr-pNN-*` names — so it's a distinct Docker Desktop group and can't orphan or rename-clash with the core range.
+- Two labs can share **host ports** (e.g. 8080/3000). Different project ≠ no port clash — bring one **down** before `up`-ing another that publishes the same port.
+
 ## Rules of engagement
 See `phase-0-range-setup/session-01-scope-and-rules/`. One line, always true: **only targets you own or are given permission to test.**

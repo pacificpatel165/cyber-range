@@ -1,5 +1,7 @@
 # Session 1 · Scope & rules of engagement — Run
 
+**In this file:** A. Make the repo real (sync, git init, push) · B. Write your Rules of Engagement · C. Lock it in (commit)
+
 > **No targets this session.** You're bootstrapping the repo and writing the rules that keep every later session legal. ~30–40 min, all keyboard.
 
 ## Part A — make the repo real (~15 min)

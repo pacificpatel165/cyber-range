@@ -1,5 +1,7 @@
 # Session 2 · Build your attacker box — Run
 
+**In this file:** A. Build & enter the attacker box · B. Confirm the toolbelt (inside the box) · C. Record the baseline
+
 > **No targets attacked.** You're building your Kali attacker container and confirming its toolbelt. ~30 min (plus a one-time image build that pulls Kali + tools — let it run in the background).
 
 ## Part A — build and enter the attacker box (~15 min)

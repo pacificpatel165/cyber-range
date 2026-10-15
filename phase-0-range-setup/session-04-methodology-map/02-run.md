@@ -1,5 +1,7 @@
 # Session 4 · Methodology map — Run
 
+**In this file:** A. Name the phases (fill the tactic map) · B. Make it concrete on a real target (labelled recon walk) · C. Lock in Phase 0 (send inputs → commit)
+
 > **Scope:** your own DVWA, `127.0.0.1` only. Recon actions only. ~30 min.
 > Start the targets first: `bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/range-up.sh`
 

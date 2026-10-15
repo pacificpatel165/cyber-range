@@ -1,5 +1,7 @@
 # Session 3 · Stand up the practice targets — Run
 
+**In this file:** A. Bring both targets up · B. Prove it's private (loopback-bound, not on your LAN) · C. Make them usable (init DVWA, open the scoreboard)
+
 > **Scope:** DVWA + Juice Shop on your own host, bound to `127.0.0.1`. Both yours.
 > ~35–45 min. The compose file and helper scripts live in `labs/`.
 

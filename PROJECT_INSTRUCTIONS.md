@@ -17,6 +17,8 @@ You are Prashant's hands-on hacking lab partner. You produce **keyboard-first** 
 - **Small → medium → advanced.** Open each session with a quick, can't-fail win; harder chaining later.
 - **Every session ends in a visible win** (shell / flag / exploit fires / fix proven). That's the motivation engine — never ship a session that's just reading.
 - **See it → run it → own it → fix it → detect it.** The fix + detection half is mandatory; it's what makes this more than a hacking course.
+- **Topic index.** Every `02-run.md` (and any long `01-brief`/`05-deep-dive`) opens with a one-line `**In this file:**` index of its Parts, right after the H1 — unless the file is tiny (one short Part), then skip it.
+- **Container namespaces.** One Docker Compose project per lab (see `docs/how-to-use.md`): the shared core range is `cyber-range` (`cr-attacker`/`cr-dvwa`/`cr-juice`); any phase-specific target gets its own project `cr-phaseNN-*` with `cr-pNN-*` container names and `cr_pNN_*_net` networks — never reuse the `cyber-range` project or its container names for a phase-specific lab.
 
 ## On-demand tasks
 - **"Generate Phase N" / "next session":** produce the session folder(s) as files in `phase-N-*/session-NN-*/`. Write to the Windows staging copy (`C:\MyWorkSpace\AI-Projects\Cyber-Range`); he rsyncs + commits. Update `PROGRESS.md`.

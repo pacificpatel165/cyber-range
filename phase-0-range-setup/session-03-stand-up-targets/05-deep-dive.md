@@ -21,21 +21,25 @@ The trick: put the vulnerable apps on an internal-only network, and add **one** 
 
 `docker-compose.proxy.yml`:
 ```yaml
-name: cyber-range
+# OWN namespace (project 'cr-phase0-proxy') and OWN container names (cr-p0-*),
+# so this experiment groups separately in Docker Desktop and never collides with
+# or orphans the core 'cyber-range' range. (It still publishes host ports
+# 8080/3000, so bring the core range DOWN first — see "Run it".)
+name: cr-phase0-proxy
 
 networks:
   edge:
-    name: cr_edge_net
+    name: cr_p0_edge_net
     driver: bridge          # normal bridge — host reaches the proxy here
   internal:
-    name: cr_internal_net
+    name: cr_p0_internal_net
     driver: bridge
     internal: true          # apps live here — no way in or out except via the proxy
 
 services:
   proxy:
     image: nginx:1.27-alpine
-    container_name: cr-proxy
+    container_name: cr-p0-proxy
     ports:
       - "127.0.0.1:8080:8080"   # loopback only
       - "127.0.0.1:3000:3000"
@@ -45,15 +49,15 @@ services:
     depends_on: [dvwa, juice-shop]
     restart: unless-stopped
 
-  dvwa:
+  dvwa:                         # service name stays 'dvwa' so nginx proxy_pass works
     image: vulnerables/web-dvwa:latest
-    container_name: cr-dvwa
+    container_name: cr-p0-dvwa
     networks: [internal]        # internal ONLY: no published port, no egress
     restart: unless-stopped
 
   juice-shop:
     image: bkimminich/juice-shop:latest
-    container_name: cr-juice
+    container_name: cr-p0-juice
     networks: [internal]
     restart: unless-stopped
 ```
@@ -87,13 +91,13 @@ http {
 cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
 docker compose -f docker-compose.proxy.yml up -d
 ```
-> **Run only ONE stack at a time.** This proxy file and the default `docker-compose.range.yml` both define `cr-dvwa`/`cr-juice` and share the project name `cyber-range`, so bring the proxy **down** before using the normal range (and vice-versa) — otherwise Compose fights over the same container names.
+> **Separate namespace, but still one-at-a-time on ports.** This lab is its own Compose project (`cr-phase0-proxy`) with its own container names (`cr-p0-*`), so in Docker Desktop it's a distinct group and it will **not** orphan `cr-attacker` or clash names with the core `cyber-range` range. It does still publish host ports `8080`/`3000`, so bring the **core range down first** (`bash range-down.sh`) before `up`-ing this, or the ports collide.
 
 ### Tear it down (uninstall the proxy, back to normal)
 ```bash
 cd ~/MyWorkSpace/AI_Projects/Cyber-Range/labs
-docker compose -f docker-compose.proxy.yml down   # removes cr-proxy/cr-dvwa/cr-juice + cr_edge_net + cr_internal_net
-bash range-up.sh                                   # normal single-network range again
+docker compose -f docker-compose.proxy.yml down   # removes cr-p0-proxy/cr-p0-dvwa/cr-p0-juice + cr_p0_*_net
+bash range-up.sh                                   # normal single-network core range again
 ```
 
 > **Heads-up on egress once you're back on the normal range:** DVWA's base image is Debian 9 "stretch" (end-of-life). Its apt repos were moved to `archive.debian.org`, so `apt-get update` inside DVWA returns **404** even though the network works — the repo is gone, not the internet. Don't install tools into the target anyway; use the attacker box (`bash attack.sh` → `ip`, `ping`, `nmap`). Under this proxy design, apt fails *earlier* — at DNS — because the app has no egress at all (that's the cage, working).
@@ -107,12 +111,12 @@ curl -s -o /dev/null -w 'juice via proxy: %{http_code}\n' http://127.0.0.1:3000/
 
 # 2) The app itself CANNOT egress. Use BASH + an IP — not sh, not a hostname:
 #    /dev/tcp is a bash feature (dash/sh doesn't have it), and an IP needs no DNS.
-docker exec cr-dvwa bash -c 'timeout 5 bash -c ": </dev/tcp/1.1.1.1/53" && echo LEAK || echo caged'
-# -> caged   (on cr_internal_net there is no route out)
+docker exec cr-p0-dvwa bash -c 'timeout 5 bash -c ": </dev/tcp/1.1.1.1/53" && echo LEAK || echo caged'
+# -> caged   (on cr_p0_internal_net there is no route out)
 
 # 3) The proxy CAN reach the app directly, by name. Fetch login.php (a 200 page) so
 #    wget doesn't try to follow DVWA's 302 to a *relative* Location: header:
-docker exec cr-proxy sh -c 'wget -q -O /dev/null -T3 http://dvwa/login.php && echo "proxy->dvwa OK"'
+docker exec cr-p0-proxy sh -c 'wget -q -O /dev/null -T3 http://dvwa/login.php && echo "proxy->dvwa OK"'
 # -> proxy->dvwa OK
 ```
 > You should see: `302` + `200`, `caged`, `proxy->dvwa OK`.
@@ -121,7 +125,7 @@ docker exec cr-proxy sh -c 'wget -q -O /dev/null -T3 http://dvwa/login.php && ec
 > - **`sh ... </dev/tcp/...` lies.** `/dev/tcp/HOST/PORT` is a **bash-only** feature. DVWA's `sh` is **dash**, which has no such thing — so `: </dev/tcp/example.com/443` fails with *"cannot open … No such file"* and prints `caged` **even on a box that has full internet**. It gives the right answer here for the wrong reason. Using `bash -c` (DVWA ships bash) makes the socket attempt real; using an **IP** (`1.1.1.1:53`) tests raw TCP egress without depending on DNS.
 > - **`wget http://dvwa/` on a redirecting app lies the other way.** DVWA answers `/` with `302 Location: login.php` (a *relative* URL). BusyBox `wget` auto-follows and chokes — *"bad address 'login.php'"* — so it prints **nothing** even though the proxy reached DVWA fine (the 302 came back!). Hitting `/login.php` (a `200`) sidesteps the redirect, so success means success.
 
-If you want a target that doesn't ship bash, test its egress from a box that has `curl`/`wget` instead (e.g. `docker exec cr-proxy sh -c 'wget -q -O /dev/null -T3 https://1.1.1.1/ && echo UP || echo blocked'` — but run that against the *app's* network position, not the proxy's).
+If you want a target that doesn't ship bash, test its egress from a box that has `curl`/`wget` instead (e.g. `docker exec cr-p0-proxy sh -c 'wget -q -O /dev/null -T3 https://1.1.1.1/ && echo UP || echo blocked'` — but run that against the *app's* network position, not the proxy's).
 
 ### Why it works
 `internal` kills the boundary for the apps, so they can't egress. The proxy sits on *both* nets, so it can take your request on the `edge` leg and forward it to the apps over the `internal` leg — a controlled doorway. Only the proxy (trusted nginx, not a vulnerable app) has any path out. This is the smallest real example of **broker / bastion** isolation.

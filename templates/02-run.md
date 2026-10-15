@@ -1,5 +1,9 @@
 # <Session> — Run (the mission)
 
+<!-- Topic index: one line listing the Parts, so the reader knows what's inside.
+     Skip it only if the file is tiny (one short Part). -->
+**In this file:** A. <quick win> · B. <do it for real> · C. <own it → fix it → detect it>
+
 > **Scope:** `<target>` only — yours / permission granted. Snapshot first if it's a VM.
 > Each step is a 5–15 min block with a **✅ you should see** result. Do Part A first for the quick win, then move down.
 
