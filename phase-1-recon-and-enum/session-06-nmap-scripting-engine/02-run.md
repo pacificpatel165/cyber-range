@@ -21,8 +21,8 @@
   - [B4. See it on the wire — a script makes a *real* request (~7 min)](#b4-see-it-on-the-wire--a-script-makes-a-real-request-7-min)
 - [Part C — safety, noise, and the defender's view (~15 min)](#part-c--safety-noise-and-the-defenders-view-15-min)
   - [C1. The one-to-one mapping: finding ↔ request (~5 min)](#c1-the-one-to-one-mapping-finding--request-5-min)
-  - [C2. How loud is it? — the defender's view (~5 min)](#c2-how-loud-is-it--the-defenders-view-5-min)
-  - [C3. Fix & detect (~5 min)](#c3-fix--detect-5-min)
+  - [C2. How loud is it? — the defender's view (~6 min)](#c2-how-loud-is-it--the-defenders-view-6-min)
+  - [C3. Detect & fix — the defender's two jobs (~6 min)](#c3-detect--fix--the-defenders-two-jobs-6-min)
 - [Part D — the aggressive categories, on your own target (~15 min, optional)](#part-d--the-aggressive-categories-on-your-own-target-15-min-optional)
   - [D1. `vuln` — the one aggressive tier you can just run on your lab (~6 min)](#d1-vuln--the-one-aggressive-tier-you-can-just-run-on-your-lab-6-min)
   - [D2. `brute` — read it, understand it, **defer** it (~4 min)](#d2-brute--read-it-understand-it-defer-it-4-min)
@@ -142,15 +142,26 @@ docker exec cr-dvwa grep -i "Nmap Scripting Engine" /var/log/apache2/access.log
 ```
 > ✅ **You should see** your scan's log lines matched by the user-agent — that one `grep` *is* a detection rule in miniature. In production this lives in a **WAF** (Web Application Firewall — a request filter in front of the app, e.g. ModSecurity/Cloudflare): *"if User-Agent contains 'Nmap' → block + alert,"* plus rate rules (too many requests/sec from one IP) and 404-spray rules.
 
-**3. Fix (defender chair — reduce what a scan can learn):** these are Apache/PHP **config** settings a server owner sets (not run from the attacker box):
-```apache
-ServerTokens Prod                                    # "Server: Apache" only — drop the version
-Header unset X-Powered-By                              # stop advertising the PHP version
-Header always set Content-Security-Policy "default-src 'self'"
-Header always set X-Frame-Options "DENY"
-Header always set X-Content-Type-Options "nosniff"
+**3. Fix (defender chair — _concept only_ in this repo; you'll DO it later):** applying the fix is **defence work**, so here we only *name each fix and explain why it works* — the hands-on hardening is a separate lab (see the 🎓 note). These are **web-server/PHP settings**, *not* DVWA's GUI (its Security page only sets the training modules' difficulty — it can't touch HTTP headers). A defender hardens at the layer that *emits* each thing:
+
+| What the scan saw | The fix | Why it works | Layer that emits it |
+| --- | --- | --- | --- |
+| `Server: Apache/2.4.25 (Debian)` | `ServerTokens Prod` | Apache reports just "Apache" — no version/OS to fingerprint | Apache |
+| `X-Powered-By: PHP/…` | `expose_php = Off` | PHP stops advertising its version | PHP |
+| no `Content-Security-Policy` | `Header set Content-Security-Policy "default-src 'self'"` | browser runs scripts only from your own origin → blunts XSS | Apache `mod_headers` |
+| no `X-Frame-Options` | `Header set X-Frame-Options "DENY"` | page can't be put in an `<iframe>` → blocks clickjacking | Apache `mod_headers` |
+| no `X-Content-Type-Options` | `Header set X-Content-Type-Options "nosniff"` | browser won't guess content types → blocks MIME-sniffing tricks | Apache `mod_headers` |
+
+Why we *don't* run it here: actually applying these means editing Apache/PHP config files **inside** the container, enabling `mod_headers`, reloading Apache, and making it survive `range-down` — enough moving parts (EOL image, module off by default, reload-vs-restart) that it deserves a focused lab, not a side-quest in a recon session.
+
+> 🎓 **Where you'll actually DO this (real practice, later):** hardening is **defence**, so it belongs in **cyber-forge** (your defence repo) as a proper before/after lab — edit the config, reload, re-scan, and persist it via a `Dockerfile`. When you reach that week, ping me and we'll build it as a fully runnable session (same targets, maybe the same nmap checks, plus `curl -I` to read headers directly). In **Cyber-Range**, the runnable half is reading the posture — that's below.
+
+**Verify / read the posture (attacker chair — this part you _can_ run now):**
+```bash
+nmap -sV -p 80 cr-dvwa                               # the Server: banner — your baseline
+nmap -p 80 --script http-security-headers cr-dvwa    # which protective headers are present vs missing
 ```
-> ✅ **Verify with the same tools (attacker chair again):** after hardening, re-run `nmap -sV -p 80 cr-dvwa` (the `Server:` banner no longer leaks a version) and `--script http-security-headers` (your added headers now appear). **The scan that found the holes is the scan that proves they're closed** — attacker tooling doubles as the defender's test. (On the throwaway DVWA container these reset on `range-down`; the goal is to *see* the before/after, not to permanently harden a deliberately-vulnerable app.)
+> ✅ **You should see** the version-leaking `Server:` banner and the missing-headers list — the **"before" picture**, and that list *is* the defender's to-do list. You'll capture the **"after" picture** in the cyber-forge hardening lab by re-running these exact two commands once the fixes are applied. (Here, reading posture is the attacker's job; applying the fix is cyber-forge's.)
 
 ---
 
