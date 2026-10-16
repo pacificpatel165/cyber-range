@@ -107,22 +107,50 @@ Every NSE finding traces to a request the target saw. Put them side by side:
 
 > ✅ **You should note:** NSE's power *is* its noise — every answer is a logged request. A script that finds 10 paths sent ~10 requests the server recorded.
 
-### C2. How loud is it? — the defender's view (~5 min)
-You attacked; now flip to the target. An NSE run looks like **many requests from one source in seconds, several to paths a real user never visits, all carrying the `Nmap Scripting Engine` user-agent.** That is trivially detectable:
-```bash
-# from the attacker box, show the fingerprint a defender would grep for:
-nmap -p 80 --script http-title cr-dvwa 2>/dev/null >/dev/null   # (run it)
-```
-> ✅ **You should see / note:** write one line in `notes.md` — "NSE = completed connections + a self-identifying `Nmap Scripting Engine` user-agent + a burst of odd paths from one IP; a defender detects it by user-agent, request rate, and 404-to-odd-paths. Attackers evade with `--script-args http.useragent='Mozilla/5.0'` and slower timing — which is itself the tell that someone's hiding."
+### C2. How loud is it? — the defender's view (~6 min)
+You attacked from `cr-attacker` and read nmap's tidy summary. Now sit in the **target's** chair: every script request reached DVWA and landed in its access log. See it from both sides.
 
-### C3. Fix & detect (~5 min)
-The detect-and-fix half, as always:
-- **Detect:** a WAF / access-log rule on the `Nmap Scripting Engine` user-agent, on request-rate per source, or on a spray of 404s to scanner-known paths.
-- **Fix (reduce what a script can learn):** DVWA leaks `Server: Apache/2.4.25 (Debian)` and version banners — a hardened server sets `ServerTokens Prod` (drop the version), removes `X-Powered-By`, and adds the security headers `http-security-headers` looks for. You can *see* the before-state now:
+**Attacker side — fire one request (silenced on *your* screen only):**
+```bash
+# from cr-attacker. The redirections just hush nmap's own output — see the note below.
+nmap -p 80 --script http-title cr-dvwa 2>/dev/null >/dev/null
+```
+
+**Defender side — read what the target recorded.** Run this on the **WSL host** (where Docker runs), *not* inside `cr-attacker`:
+```bash
+docker exec cr-dvwa tail -n 20 /var/log/apache2/access.log
+# (alternative, if that file is empty on your build:)   docker logs --tail 20 cr-dvwa
+```
+> ✅ **You should see** your scan's `GET /` lines from the attacker's IP, and — in Apache's default "combined" log format — the give-away user-agent `Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)`. **That string is the fingerprint.** (If your log format omits the user-agent, it's still in the raw request — the exact header you captured on the wire in B4.)
+
+> ⚠️ **The redirections do _not_ make you stealthy — a common beginner trap.** `>/dev/null` discards nmap's **stdout** (fd 1); `2>/dev/null` discards its **stderr** (fd 2); together they silence *your own terminal on the attacker box*. The target still received and logged every request — hiding your screen is not hiding from the target. (`2>/dev/null` **alone** would hush only errors and still print results.) Real evasion changes **behaviour**, not your screen: `--script-args http.useragent='Mozilla/5.0 …'` (drop the Nmap name), `-T2` (slower), fewer scripts — and even that only *shrinks* the fingerprint, it never un-sends the requests.
+
+> ✅ **Note for `notes.md`:** "NSE = completed connections + a self-identifying `Nmap Scripting Engine` user-agent + a burst of odd paths from one IP, all in the target's access log. Silencing nmap's own output (`2>/dev/null >/dev/null`) changes nothing the target sees — real evasion = change behaviour (UA, timing), not redirect your screen."
+
+### C3. Detect & fix — the defender's two jobs (~6 min)
+Important framing: **Detect and Fix are *defender-side* — neither is an nmap command.** nmap is what *you* (attacker) use to **read the posture** and later to **verify** the defender's work. Three chairs, in order:
+
+**1. Read the posture (attacker chair — this is recon, not a fix):**
 ```bash
 nmap -p 80 --script http-security-headers cr-dvwa
 ```
-> ✅ **You should see** the script flag missing headers (e.g. no `Content-Security-Policy`, no `X-Frame-Options`). That list *is* the fix list — each missing header is a hardening task a defender would close.
+> How to read your output: the script sent **one normal request**, got **all** the response headers back, and **reports only the security-relevant ones** — it strips nothing on the wire, it just focuses its *report*. **Listed = present; not listed = missing.** Your run showed only caching headers (`Cache-Control`, `Pragma`, `Expires` — the 2009 date is a "never cache this page" trick), and **none** of the protective ones — so the fix list is everything absent: `Content-Security-Policy` (anti-XSS), `X-Frame-Options` (anti-clickjacking), `Strict-Transport-Security` (force HTTPS), `X-Content-Type-Options` (anti-MIME-sniff), `Referrer-Policy`.
+
+**2. Detect (defender chair — catch the scan):** the C2 fingerprints become rules. On the lab you can literally catch your own scan — run on the **WSL host**:
+```bash
+docker exec cr-dvwa grep -i "Nmap Scripting Engine" /var/log/apache2/access.log
+```
+> ✅ **You should see** your scan's log lines matched by the user-agent — that one `grep` *is* a detection rule in miniature. In production this lives in a **WAF** (Web Application Firewall — a request filter in front of the app, e.g. ModSecurity/Cloudflare): *"if User-Agent contains 'Nmap' → block + alert,"* plus rate rules (too many requests/sec from one IP) and 404-spray rules.
+
+**3. Fix (defender chair — reduce what a scan can learn):** these are Apache/PHP **config** settings a server owner sets (not run from the attacker box):
+```apache
+ServerTokens Prod                                    # "Server: Apache" only — drop the version
+Header unset X-Powered-By                              # stop advertising the PHP version
+Header always set Content-Security-Policy "default-src 'self'"
+Header always set X-Frame-Options "DENY"
+Header always set X-Content-Type-Options "nosniff"
+```
+> ✅ **Verify with the same tools (attacker chair again):** after hardening, re-run `nmap -sV -p 80 cr-dvwa` (the `Server:` banner no longer leaks a version) and `--script http-security-headers` (your added headers now appear). **The scan that found the holes is the scan that proves they're closed** — attacker tooling doubles as the defender's test. (On the throwaway DVWA container these reset on `range-down`; the goal is to *see* the before/after, not to permanently harden a deliberately-vulnerable app.)
 
 ---
 
