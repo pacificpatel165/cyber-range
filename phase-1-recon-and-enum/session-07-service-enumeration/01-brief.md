@@ -1,0 +1,52 @@
+# Session 7 · Service enumeration drill — Brief
+
+_5-minute read. Then go to `02-run.md`._
+
+---
+
+## Contents
+
+- [The idea in one line](#the-idea-in-one-line)
+- [The terrain: the enumeration funnel](#the-terrain-the-enumeration-funnel)
+- [Scanning vs enumeration (the distinction that matters)](#scanning-vs-enumeration-the-distinction-that-matters)
+- [The one habit this session drills: `-sV` on *every* non-standard port](#the-one-habit-this-session-drills--sv-on-every-non-standard-port)
+- [Networking analogy](#networking-analogy)
+- [What you'll do this session](#what-youll-do-this-session)
+- [Scope guard](#scope-guard)
+
+---
+
+## The idea in one line
+Scanning told you **which doors are open** (S5) and a script can **ask one question** (S6); **enumeration** is the disciplined habit of turning *every* open port into a **full profile** — exact software, version, methods, hidden paths, tech stack — so you know precisely what you're facing before you touch it.
+
+## The terrain: the enumeration funnel
+Enumeration is a funnel — each stage narrows "something is there" into "here is exactly what it is." Know which stage you're in:
+
+```
+IP is up                    ← host discovery         (S4/S5)
+  └─ which PORTS are open?   ← port scan   -p-        (S5)
+       └─ what SERVICE + VERSION?  ← -sV               (S5/S7)   ← the stage most people skip
+            └─ what does that service REVEAL?  ← NSE, whatweb, curl   (S6/S7)
+                 └─ a written PROFILE you can act on   ← this session's output
+```
+
+Every step down the funnel = less guessing, more fact. The deliverable isn't a scan, it's a **profile**.
+
+## Scanning vs enumeration (the distinction that matters)
+- **Scanning** answers *"what's there?"* — a list of open ports.
+- **Enumeration** answers *"what exactly is it, and what does it expose?"* — versions, HTTP methods, directories, tech stack, banners, usernames.
+Enumeration is where an engagement's real findings come from; scanning just points you at what to enumerate.
+
+## The one habit this session drills: `-sV` on *every* non-standard port
+You saw it yourself in S6: `nmap -p 3000 --script http-* cr-juice` returned **nothing**, because without `-sV` nmap guessed port 3000 was `ppp` (its default name), so the HTTP scripts' `portrule` never matched. **A port is only "HTTP" to nmap once `-sV` proves it.** On anything but 80/443, enumeration starts with `-sV` — or you'll "enumerate" a service nmap doesn't even know is there.
+
+## Networking analogy
+This is **inventory before change** — exactly your discipline on a managed network. You never push a NETCONF edit without first doing a `<get>` of the device's capabilities, model, and running config. Enumeration is that `<get>`: build the accurate inventory of what the target *is and supports* before you act on it.
+
+## What you'll do this session
+- Sweep **all** ports (`-p-`), then **`-sV`** them — and watch `-sV` turn `3000/ppp` into `3000/http Node.js`.
+- Enumerate the HTTP services with layered tools — `whatweb` (tech fingerprint), targeted NSE, `curl -I`, `robots.txt` — and see each tool add a different fact.
+- Assemble a **structured service profile** per target (the raw material S10 will automate), and note how loud enumeration is from the defender's side. ATT&CK: [T1046 Network Service Discovery](https://attack.mitre.org/techniques/T1046/).
+
+## Scope guard
+Targets: your own `cr-dvwa` / `cr-juice` on `cr_range_net`, enumerated from `cr-attacker`. All yours. Nothing else.

@@ -5,7 +5,7 @@ Same tooling, new target, less hand-holding. Work it out, then check against the
 ## The task
 From `cr-attacker`, use NSE to turn `cr-juice` from "a port is open" into a **described service** — and notice how a modern Node app answers differently from DVWA's Apache.
 
-> **Reminder from S5:** Juice Shop's web app listens on **`3000`**, not `80`. Use **`-p 3000`** throughout.
+> **Reminder (S5 + S7):** Juice Shop's web app listens on **`3000`**, not `80` — use **`-p 3000`** throughout. **And on `3000` you must add `-sV`:** without it, nmap guesses the port is `ppp` (from its port table), so the `http-*` scripts' `portrule` says "not HTTP" and they **silently skip** (empty output). `-sV` probes the port, relabels it `http`, and *then* the scripts fire. On `80` this isn't needed (80 is `http` by default).
 
 ## Success criteria
 - [ ] Run the **default** scripts (`-sC`) against `cr-juice:3000`. What does `http-title` say, and how does `http-server-header` differ from DVWA's Apache banner?
@@ -18,8 +18,8 @@ From `cr-attacker`, use NSE to turn `cr-juice` from "a port is open" into a **de
 <details><summary>Hint 1 — point NSE at the right port</summary>
 
 ```bash
-nmap -sV -sC -p 3000 cr-juice            # version + default scripts on the app port
-nmap -p 3000 --script http-headers,http-methods,http-title cr-juice
+nmap -sV -sC -p 3000 cr-juice                               # version + default scripts on the app port
+nmap -sV -p 3000 --script http-headers,http-methods,http-title cr-juice   # -sV REQUIRED on 3000, or scripts skip
 ```
 If you forget `-p 3000` and let it default, the top-1000 still includes 3000 — but naming the port keeps the scripts focused and fast.
 
@@ -28,10 +28,10 @@ If you forget `-p 3000` and let it default, the top-1000 still includes 3000 —
 <details><summary>Hint 2 — compare the two servers</summary>
 
 ```bash
-nmap -p 80   --script http-server-header,http-security-headers cr-dvwa
-nmap -p 3000 --script http-server-header,http-security-headers cr-juice
+nmap -p 80       --script http-server-header,http-security-headers cr-dvwa    # 80 = 'http' by default → scripts run
+nmap -sV -p 3000 --script http-server-header,http-security-headers cr-juice   # 3000 needs -sV or the scripts SKIP
 ```
-Apache advertises a version string by default; a Node/Express app often returns a different (sometimes custom) `X-...` header set. The *shape* of the headers is a fingerprint of the stack.
+**Why `-sV` on 3000 but not 80:** nmap names a port from its table (`80→http`, `3000→ppp`); `http-*` scripts only run on a port known as HTTP, so on `3000` they skip until `-sV` probes and relabels it. (That's the S7 headline — a port is only "HTTP" once `-sV` proves it.) Apache advertises a version string by default; a Node/Express app often returns a leaner, sometimes custom header set — the *shape* of the headers fingerprints the stack.
 
 </details>
 
