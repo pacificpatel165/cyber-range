@@ -13,10 +13,10 @@
 
 - [Part A — find everything, then identify it (~12 min)](#part-a--find-everything-then-identify-it-12-min)
   - [A1. Sweep *all* ports, not just the top 1000 (~5 min)](#a1-sweep-all-ports-not-just-the-top-1000-5-min)
-  - [A2. The habit: `-sV` turns a guess into a fact (~7 min)](#a2-the-habit--sv-turns-a-guess-into-a-fact-7-min)
+  - [A2. The habit: always `-sV` first — and read the `?` (~7 min)](#a2-the-habit-always--sv-first--and-read-the--7-min)
 - [Part B — enumerate the HTTP services (layer the tools) (~20 min)](#part-b--enumerate-the-http-services-layer-the-tools-20-min)
   - [B1. `whatweb` — the tech-stack fingerprint (~6 min)](#b1-whatweb--the-tech-stack-fingerprint-6-min)
-  - [B2. Targeted NSE — now that versions are known (~7 min)](#b2-targeted-nse--now-that-versions-are-known-7-min)
+  - [B2. Targeted NSE — fires only where nmap IDs the service (~7 min)](#b2-targeted-nse--fires-only-where-nmap-ids-the-service-7-min)
   - [B3. `curl` — read the raw truth yourself (~7 min)](#b3-curl--read-the-raw-truth-yourself-7-min)
 - [Part C — turn findings into a profile + the defender's view (~13 min)](#part-c--turn-findings-into-a-profile--the-defenders-view-13-min)
   - [C1. Assemble the service profile (~7 min)](#c1-assemble-the-service-profile-7-min)
@@ -36,18 +36,19 @@ nmap -p- cr-juice
 ```
 > ✅ **You should see** `cr-dvwa` → `80/tcp open http`, and `cr-juice` → `3000/tcp open ppp`. Stop on that **`ppp`** — nmap is *guessing* from the port number, and **it's wrong**. That wrong guess is the whole reason for step A2.
 
-### A2. The habit: `-sV` turns a guess into a fact (~7 min)
+### A2. The habit: always `-sV` first — and read the `?` (~7 min)
 ```bash
 nmap -sV -p 3000 cr-juice
 ```
-> ✅ **You should see** `3000/tcp open http` now — often `Node.js Express framework` — **not** `ppp`. Compare the two:
+> ✅ **What actually happens — read this carefully.** `-sV` *probes* the port: it connects, gets the full response, and even prints it (you'll see `HTTP/1.1 200 OK … OWASP Juice Shop …` and *"1 service unrecognized despite returning data"*). But nmap matches that reply against its **signature database**, and a modern app like this Juice Shop build **matches nothing** — so nmap keeps the port-table name with a question mark: **`3000/tcp open ppp?`**, not a clean `http`. Learn the three states:
 
-| Without `-sV` | With `-sV` |
+| What you see | What it means |
 | --- | --- |
-| `3000/tcp open ppp` (guessed from the port table) | `3000/tcp open http Node.js Express framework` (probed and confirmed) |
-| HTTP scripts' `portrule` says "not http" → **skip** | portrule says "http" → **scripts run** |
+| `3000/tcp open ppp` (no `?`) | **pure guess** from the port table — nmap never probed (the no-`-sV` case) |
+| `3000/tcp open ppp?` (with `?`) | nmap **probed and got data**, but couldn't match a signature → unconfirmed |
+| `80/tcp open http` (cr-dvwa) | probed **and** matched → a confirmed fact |
 
-**This is why your S6 scripts returned nothing for cr-juice.** Rule for the rest of this session: on any non-standard port, **`-sV` first** — enumeration of a service nmap hasn't identified is enumeration of nothing.
+**The catch that bites in B2:** because nmap never labelled 3000 as `http`, the NSE `http-*` scripts (whose `portrule` needs that `http` label) **still won't fire — even with `-sV`.** So the rule is: **always run `-sV`**, but when nmap *can't* identify a service, **stop relying on its service-specific scripts and switch to tools that speak the protocol directly** — `whatweb`, `curl`, `nikto` (B1/B3). They don't care what nmap called the port; they just make an HTTP request and read the answer. (`-sV` isn't useless here — the fingerprint it dumped *is* the raw HTTP response, proving the service is plainly OWASP Juice Shop. nmap just couldn't put a name to it.)
 
 ---
 
@@ -69,13 +70,19 @@ whatweb http://cr-juice:3000/
 
 The *shape* of the stack is a fingerprint: Apache/PHP vs Node/JS tells you which vulnerability classes to expect before you probe further.
 
-### B2. Targeted NSE — now that versions are known (~7 min)
-With `-sV` establishing the service, the HTTP scripts fire on both:
+### B2. Targeted NSE — fires only where nmap IDs the service (~7 min)
 ```bash
 nmap -sV -p 80   --script http-title,http-headers,http-methods,http-enum cr-dvwa
 nmap -sV -p 3000 --script http-title,http-headers,http-methods,http-enum cr-juice
 ```
-> ✅ **You should see** per target: the page title, the full response headers, the allowed methods, and any paths `http-enum` recognises. **Note the contrast:** DVWA exposes classic folders (`/config/`, `/docs/`); Juice Shop, being a JS app served dynamically, reveals far fewer filesystem-style paths — a real difference in attack surface, not a tool error.
+> ✅ **You should see a split result — and that split *is* the lesson:**
+
+| Target | What fires | Why |
+| --- | --- | --- |
+| `cr-dvwa` (80 = `http`) | **all four scripts run** — title, headers, methods (`GET HEAD POST OPTIONS`), `http-enum` paths (`/config/`, `/docs/`, `/robots.txt`…) | nmap confirmed `http`, so each `portrule` matched |
+| `cr-juice` (3000 = `ppp?`) | **nothing but the `-sV` fingerprint** — no `http-title`/`http-methods` output at all | nmap couldn't label it `http`, so the `http-*` portrules returned false and skipped |
+
+So on cr-juice the NSE path is a **dead end** — which is exactly *why you layer tools*: `whatweb` (B1) and `curl` (B3) already profiled Juice Shop completely without needing nmap's label. **When nmap can't see a service, another tool can.** (For the record, Juice Shop *is* enumerable with NSE on versions nmap recognises — this 2026 build just isn't in its signature DB.)
 
 ### B3. `curl` — read the raw truth yourself (~7 min)
 Tools summarise; `curl` shows you the actual bytes, so you can confirm what a script reported:
@@ -84,7 +91,7 @@ curl -I http://cr-dvwa/            # headers only (HEAD)
 curl -I http://cr-juice:3000/
 curl -s http://cr-dvwa/robots.txt  # what the site itself says to avoid
 ```
-> ✅ **You should see** the raw `Server:`, `X-Powered-By:`, `Set-Cookie:` lines for DVWA, and a noticeably **leaner** header set for Juice Shop (often no `Server:` — Express doesn't advertise one by default). `robots.txt`, if present, *hands you* paths the owner wanted hidden — ironically a recon gift.
+> ✅ **You should see** DVWA's raw `Server: Apache/2.4.25` and `Set-Cookie:` lines, versus Juice Shop with **no `Server:`** (Express doesn't advertise) but headers of its own — note **`Access-Control-Allow-Origin: *`** (wide-open CORS — a real finding), plus `X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, and the joke `X-Recruiting: /#/jobs`. `robots.txt` can *hand you* hidden paths — though DVWA's just says `Disallow: /` (block everything), which leaks nothing specific. This is the ground truth that confirms what `whatweb` summarised — and, for cr-juice, everything nmap's NSE couldn't.
 
 ---
 

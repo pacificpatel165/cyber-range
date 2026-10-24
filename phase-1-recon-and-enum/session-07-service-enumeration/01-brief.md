@@ -38,7 +38,9 @@ Every step down the funnel = less guessing, more fact. The deliverable isn't a s
 Enumeration is where an engagement's real findings come from; scanning just points you at what to enumerate.
 
 ## The one habit this session drills: `-sV` on *every* non-standard port
-You saw it yourself in S6: `nmap -p 3000 --script http-* cr-juice` returned **nothing**, because without `-sV` nmap guessed port 3000 was `ppp` (its default name), so the HTTP scripts' `portrule` never matched. **A port is only "HTTP" to nmap once `-sV` proves it.** On anything but 80/443, enumeration starts with `-sV` — or you'll "enumerate" a service nmap doesn't even know is there.
+You saw it yourself in S6: `nmap -p 3000 --script http-* cr-juice` returned **nothing**, because without `-sV` nmap guessed port 3000 was `ppp` (its default name), so the HTTP scripts' `portrule` never matched. On anything but 80/443, enumeration starts with `-sV`.
+
+**But a caveat you'll hit in A2:** `-sV` *probes* the port, yet nmap can't always *name* a modern app — you may see **`3000/tcp open ppp?`** (the `?` = "probed but unrecognised"). When nmap can't identify a service, its `http-*` scripts **still skip**, so you pivot to HTTP-native tools (`whatweb`, `curl`, `nikto`) that don't need nmap's label. The real habit: **`-sV` first, but never depend on nmap naming everything.**
 
 ## Networking analogy
 This is **inventory before change** — exactly your discipline on a managed network. You never push a NETCONF edit without first doing a `<get>` of the device's capabilities, model, and running config. Enumeration is that `<get>`: build the accurate inventory of what the target *is and supports* before you act on it.

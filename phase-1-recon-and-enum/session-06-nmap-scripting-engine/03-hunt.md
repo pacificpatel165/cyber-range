@@ -37,7 +37,9 @@ nmap -sV -p 3000 --script http-server-header,http-security-headers cr-juice   # 
 
 <details><summary>Answer check</summary>
 
-- **`-sC` on 3000:** `http-title` returns the Juice Shop app title (the SPA's `<title>`); `http-server-header` is **not** Apache — it reflects the Node stack (often no version, or a framework header), which is already a hardening difference from DVWA.
+> ⚠️ **Reality check (see S7):** on some Juice Shop builds, `-sV` probes port 3000 but nmap **can't match a signature**, so it shows `3000/tcp open ppp?` and the `http-*` NSE scripts **still skip** (their `portrule` never sees an `http` label). If that happens to you, the NSE answers below won't appear — **use `whatweb http://cr-juice:3000/` and `curl -I http://cr-juice:3000/` instead**; they speak HTTP directly and give you the same facts. nmap failing to name a service is itself a finding, not a mistake on your part.
+
+- **`-sC` on 3000 (when nmap IDs it):** `http-title` returns the Juice Shop app title (the SPA's `<title>`); `http-server-header` is **not** Apache — it reflects the Node stack (often no version, or a framework header), which is already a hardening difference from DVWA.
 - **Methods/headers:** `http-methods` typically shows `GET, POST` (a REST/SPA app), and `http-headers` may surface custom `X-` headers specific to Juice Shop (these vary by version — read what *you* get rather than trusting a fixed list).
 - **`http-security-headers`:** both are deliberately weak (they're vulnerable apps), but note *which* headers each sets vs omits — that comparison is exactly the triage a real assessment produces.
 - **`http-enum` category:** `--script-help http-enum` shows `discovery, intrusive` — not `safe`. It's fine here because `cr-juice` is yours; the paths it finds on a SPA differ from DVWA's classic folders because the app is served by JavaScript, not a directory tree.
