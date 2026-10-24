@@ -17,8 +17,8 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 | --- | --- | --- | --- | --- |
 | 05 | Nmap scan types & timing (SYN/connect/UDP, on the wire) | Done | Yes (`tshark -V` capture of SYN/SYN-ACK/RST) | 2026-10-15 |
 | 06 | Nmap Scripting Engine (NSE) | Done | Yes (NSE recon of cr-dvwa/cr-juice: `-sC`, `vuln`, `http-security-headers`, `curl -I`) | 2026-10-16 |
-| 07 | Service enumeration drill | Not started | — | — |
-| 08 | Web content discovery (ffuf/gobuster + SecLists) | _(later)_ | — | — |
+| 07 | Service enumeration drill | Done | Yes (profiled cr-dvwa + cr-juice; found open CORS + `ppp?` ID gap) | 2026-10-24 |
+| 08 | Web content discovery (ffuf/gobuster + SecLists) | Not started | — | — |
 | 09 | Passive recon / DNS / subdomains | _(later)_ | — | — |
 | 10 | Automate the recon (your automation spine) | _(later)_ | — | — |
 | 11 | Catch-up / TryHackMe room | _(later)_ | — | — |
