@@ -19,7 +19,7 @@ RUN echo "wireshark-common wireshark-common/install-setuid boolean false" | debc
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       # --- recon / enumeration ---
-      nmap ffuf gobuster whatweb dnsutils \
+      nmap ffuf gobuster whatweb dnsutils whois theharvester \
       # --- web / scanning ---
       nikto nuclei sqlmap \
       # --- auth / passwords ---
