@@ -2,6 +2,7 @@
 
 > **Scope:** passive queries read **third-party** public records — safe against any domain. Mechanics use IANA's `example.com` / `iana.org`. Where you see `$TARGET`, set it to a domain **you own or are authorised to test**:
 > ```bash
+> bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/range-up.sh    # rebuilds cr-attacker with this session's new tools (whois, theHarvester)
 > bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/attack.sh      # into cr-attacker (it has internet egress)
 > export TARGET=example.com    # ← change to YOUR authorised domain for real footprint
 > ```
@@ -27,15 +28,12 @@
 
 ## Part A — set up the recon toolbelt (~8 min)
 
-### A1. Add the passive-recon tools to your attacker box (~5 min)
-Your Kali box already has `dig`/`host` (`dnsutils`) and `curl`/`jq`. This session adds **`whois`** and **`theHarvester`** — baked into the image (not apt-installed mid-lab), so rebuild:
+### A1. Confirm the passive-recon toolbelt (~5 min)
+The `range-up.sh` you ran above rebuilt `cr-attacker` from the updated `labs/attacker/Dockerfile`, which now bakes in **`whois`** and **`theHarvester`** (your box already had `dig`/`host` via `dnsutils`, plus `curl`/`jq`). Confirm them:
 ```bash
-# on the WSL host (Claude has updated labs/attacker/Dockerfile):
-bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/range-up.sh     # runs 'up -d --build' → rebuilds cr-attacker
-bash ~/MyWorkSpace/AI_Projects/Cyber-Range/labs/attack.sh       # back into the box
-which dig whois theHarvester curl jq                            # confirm the toolbelt
+which dig whois theHarvester curl jq      # expect a path for each
 ```
-> ✅ **You should see** paths for all five. (The `crt.sh` steps in Part B work with just `curl`+`jq`, so you can start those even before the rebuild finishes.)
+> ✅ **You should see** paths for all five. **⚠️ Note the capital H:** the command is **`theHarvester`** — the lowercase `theharvester` is a *deprecated* Kali alias (it just prints a nag and does nothing useful). The apt package is named `theharvester` (lowercase, in the Dockerfile) but the binary it installs is `theHarvester`. (Part B's `crt.sh` steps need only `curl`+`jq`, so you can start those even if the rebuild is still running.)
 
 ### A2. Confirm egress (passive recon needs the internet, not the range) (~3 min)
 ```bash
