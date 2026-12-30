@@ -1,0 +1,138 @@
+"""The five Phase 1 concept diagrams, drawn with a few shared shapes. Each function returns one SVG."""
+from html import escape as E
+
+INK, MUT, PAPER, SOFT = "#1b1a17", "#5c574a", "#fffdf6", "#f4efe1"
+PURPLE, BLUE, GREEN, RED, BROWN, TEAL = "#6a35c9", "#1363d2", "#0f7a45", "#b82424", "#94552c", "#0b6f80"
+
+
+class Svg:
+    def __init__(s, w, h, title, desc):
+        s.w, s.h, s.b = w, h, []
+        s.head = f'<title id="t">{E(title)}</title><desc id="d">{E(desc)}</desc>'
+        s.text(32, 46, title, 26, INK, bold=True)
+
+    def text(s, x, y, t, size=17, fill=INK, bold=False, mid=False, mono=False):
+        fam = "ui-monospace,Consolas,'DejaVu Sans Mono',monospace" if mono else "'Segoe UI',Lexend,Helvetica,Arial,sans-serif"
+        extra = (' font-weight="700"' if bold else "") + (' text-anchor="middle"' if mid else "")
+        s.b.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-family="{fam}"{extra}>{E(t)}</text>')
+
+    def box(s, x, y, w, h, fill=SOFT, stroke="none", r=12, dash=""):
+        extra = f' stroke-dasharray="{dash}"' if dash else ""
+        s.b.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2.5"{extra}/>')
+
+    def card(s, x, y, w, h, colour, head, lines, mono=False):
+        s.box(x, y, w, h, colour)
+        s.text(x + w / 2, y + 31, head, 19, "#fff", True, True)
+        for i, t in enumerate(lines):
+            s.text(x + w / 2, y + 57 + i * 23, t, 16, "#fff", mid=True, mono=mono)
+
+    def arrow(s, x1, y1, x2, y2, colour=INK):
+        s.b.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{colour}" stroke-width="3.5" marker-end="url(#a{colour[1:]})"/>')
+
+    def out(s):
+        used = [c for c in (INK, MUT, PURPLE, BLUE, GREEN, RED, BROWN, TEAL) if f"#a{c[1:]})" in "".join(s.b)]
+        m = "".join(f'<marker id="a{c[1:]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">'
+                    f'<path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for c in used)
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" width="{s.w}" height="{s.h}" role="img" aria-labelledby="t d">'
+                f'{s.head}<defs>{m}</defs><rect width="{s.w}" height="{s.h}" rx="16" fill="{PAPER}"/>{"".join(s.b)}</svg>\n')
+
+
+def week05():
+    s = Svg(960, 624, "The reply decides the port state", "Four packet exchanges: open with a SYN scan, open with a connect scan, closed, and filtered.")
+    panels = [("open, seen by -sS", GREEN, [("r", "SYN"), ("l", "SYN, ACK"), ("r", "RST  (you hang up)")], "Half-open: never completed"),
+              ("open, seen by -sT", GREEN, [("r", "SYN"), ("l", "SYN, ACK"), ("r", "ACK, then teardown")], "Completed: the app may log it"),
+              ("closed", RED, [("r", "SYN"), ("l", "RST, ACK  (target refuses)")], "Nothing is listening"),
+              ("filtered", BROWN, [("r", "SYN"), ("x", "( silence )")], "A firewall dropped it")]
+    for i, (name, c, msgs, foot) in enumerate(panels):
+        x, y = 32 + (i % 2) * 456, 72 + (i // 2) * 276
+        s.box(x, y, 440, 258, SOFT)
+        s.box(x, y, 440, 42, c); s.text(x + 220, y + 28, name, 19, "#fff", True, True)
+        s.text(x + 44, y + 70, "You", 17, INK, True, True); s.text(x + 392, y + 70, "Target", 17, INK, True, True)
+        for lx in (x + 44, x + 392):
+            s.b.append(f'<line x1="{lx}" y1="{y+80}" x2="{lx}" y2="{y+212}" stroke="{MUT}" stroke-width="2"/>')
+        for j, (d, t) in enumerate(msgs):
+            yy = y + 110 + j * 44
+            s.text(x + 218, yy - 8, t, 17, INK, mid=True, mono=True)
+            if d == "r": s.arrow(x + 48, yy, x + 388, yy, BLUE)
+            elif d == "l": s.arrow(x + 388, yy, x + 48, yy, c)
+        s.text(x + 220, y + 240, foot, 17, INK, True, True)
+    return s.out()
+
+
+def week06():
+    s = Svg(960, 500, "A script asks the service a real question", "Nmap finds an open port, checks the script rule, sends an HTTP request through Apache and PHP, and the target logs it.")
+    s.card(32, 76, 270, 112, BLUE, "1. Port scan", ["80/tcp open", "a door, nothing more"])
+    s.card(345, 76, 270, 112, PURPLE, "2. Rule check", ["does this port look", "like HTTP to nmap?"])
+    s.card(658, 76, 270, 112, GREEN, "3. Script runs", ["full handshake,", "then GET /"])
+    s.arrow(304, 132, 341, 132); s.arrow(617, 132, 654, 132); s.text(635, 116, "yes", 16, INK, True, True)
+    s.arrow(480, 190, 480, 244, BROWN); s.text(494, 224, "no: the script skips silently", 16, BROWN, True)
+    s.arrow(793, 190, 793, 262, GREEN)
+    s.box(32, 268, 896, 118, SOFT)
+    s.text(52, 298, "The terrain inside cr-dvwa", 17, INK, True)
+    for i, (a, b) in enumerate([("Access log", "keeps the evidence"), ("DVWA page", "the <title>"), ("PHP", "X-Powered-By"), ("Apache 2.4.25", "Server: header")]):
+        x = 52 + i * 218
+        s.box(x, 312, 200, 60, "#fff", RED if i == 0 else MUT)
+        s.text(x + 100, 337, a, 17, RED if i == 0 else INK, True, True); s.text(x + 100, 360, b, 15, INK, mid=True)
+        if i: s.arrow(x - 2, 342, x - 16, 342, MUT)
+    s.box(32, 404, 896, 70, "#fbe3e0")
+    s.text(52, 433, "What the defender reads in that log", 17, RED, True)
+    s.text(52, 459, "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)", 16, INK, mono=True)
+    return s.out()
+
+
+def week07():
+    s = Svg(960, 560, "Three labels, three levels of trust", "How nmap labels a port: a guess, a probe with no match, or a confirmed match, and what to do next.")
+    rows = [(BROWN, "3000/tcp open ppp", "Guess", ["No probe was sent. The name comes from", "a table: 3000 is listed as ppp."], "Run -sV"),
+            (RED, "3000/tcp open ppp?", "Probed with -sV, no match", ["The service answered, but the reply fits no", "signature. The http-* scripts still skip."], "Use whatweb and curl"),
+            (GREEN, "80/tcp open http", "Probed with -sV, matched", ["Software and version are confirmed.", "The http-* scripts run."], "Go deeper with NSE")]
+    s.text(32, 92, "What nmap prints", 16, MUT, True); s.text(352, 92, "What it means", 16, MUT, True); s.text(730, 92, "What to do", 16, MUT, True)
+    for i, (c, lab, head, lines, do) in enumerate(rows):
+        y = 106 + i * 116
+        s.box(32, y, 896, 102, SOFT)
+        s.box(32, y, 300, 102, c); s.text(182, y + (46 if i == 2 else 58), lab, 20, "#fff", True, True, True)
+        if i == 2: s.text(182, y + 74, "Apache httpd 2.4.25", 17, "#fff", mid=True, mono=True)
+        s.text(352, y + 32, head, 19, INK, True)
+        for j, t in enumerate(lines): s.text(352, y + 58 + j * 23, t, 16)
+        s.box(724, y + 27, 190, 48, "#fff", c); s.text(819, y + 57, do, 16, INK, True, True)
+    s.box(32, 462, 896, 72, "#efe9fb")
+    s.text(52, 491, "The habit", 17, PURPLE, True)
+    s.text(52, 517, "Run -sV first, but never depend on one tool to name everything. curl shows the raw answer.", 17)
+    return s.out()
+
+
+def week08():
+    s = Svg(960, 560, "When 200 does not mean found", "DVWA answers an unknown path with 404. Juice Shop answers with 200 and its homepage, so response size is the clue.")
+    cols = [(32, BLUE, "cr-dvwa: honest server", [("/no-such-page", "404", "not there", MUT), ("/php.ini", "200", "148 bytes", GREEN), ("/.htaccess", "403", "exists, blocked", BROWN)],
+             ["Status code is enough.", "Filter with  -fc 404"]),
+            (488, PURPLE, "cr-juice: soft 404", [("/no-such-page", "200", "9984 bytes", MUT), ("/admin-old", "200", "9984 bytes", MUT), ("/ftp", "200", "11328 bytes", GREEN)],
+             ["Every answer says 200. Size differs.", "Filter with  -fs 9984"])]
+    for x, c, head, rows, foot in cols:
+        s.box(x, 76, 440, 400, SOFT); s.box(x, 76, 440, 46, c); s.text(x + 220, 106, head, 19, "#fff", True, True)
+        for i, (path, code, note, col) in enumerate(rows):
+            y = 138 + i * 80
+            s.box(x + 16, y, 408, 66, "#fff", col)
+            s.text(x + 32, y + 40, path, 18, INK, col != MUT, mono=True)
+            s.box(x + 200, y + 15, 62, 36, col, r=8); s.text(x + 231, y + 39, code, 18, "#fff", True, True)
+            s.text(x + 276, y + 40, note, 17, INK, col != MUT)
+        s.text(x + 220, 414, foot[0], 18, INK, True, True); s.text(x + 220, 446, foot[1], 18, c, True, True, True)
+    s.box(32, 490, 896, 48, "#e9f6ee"); s.text(480, 521, "Measure the homepage first:  curl -s http://cr-juice:3000/ | wc -c", 18, INK, True, True)
+    return s.out()
+
+
+def week09():
+    s = Svg(960, 560, "Did my packet reach something they control?", "Passive queries stop at third parties. Active queries cross the line and reach the target's own servers.")
+    s.card(32, 226, 170, 104, INK, "You", ["cr-attacker"])
+    s.text(395, 96, "Third parties", 19, GREEN, True, True)
+    for i, (a, b) in enumerate([("WHOIS registrar", "owner, dates, nameservers"), ("Public DNS resolver", "A, MX, NS, TXT records"), ("crt.sh", "certificate logs: subdomains")]):
+        y = 112 + i * 94
+        s.card(270, y, 270, 78, GREEN, a, [b]); s.arrow(204, 252 + i * 26, 266, y + 39, GREEN)
+    s.b.append(f'<line x1="600" y1="76" x2="600" y2="474" stroke="{RED}" stroke-width="4" stroke-dasharray="12 9"/>')
+    s.box(618, 80, 310, 390, "#fbe3e0", RED, dash="10 8"); s.text(773, 114, "What the target controls", 19, RED, True, True)
+    s.card(646, 136, 254, 92, RED, "Web servers", ["port scans, path scans"])
+    s.card(646, 360, 254, 92, RED, "Their nameserver", ["zone transfer (AXFR)"])
+    s.text(773, 272, "Anything that lands here", 17, INK, mid=True); s.text(773, 296, "can be logged.", 17, INK, mid=True); s.text(773, 324, "In scope only.", 17, RED, True, True)
+    s.b.append(f'<path d="M117 332V424H630" fill="none" stroke="{RED}" stroke-width="3.5"/>'); s.arrow(628, 424, 643, 424, RED)
+    s.text(395, 450, "dig AXFR example.com @their-nameserver", 16, RED, True, True, True)
+    s.box(32, 490, 440, 48, "#e9f6ee"); s.text(252, 520, "Passive: you never contact them", 18, GREEN, True, True)
+    s.box(488, 490, 440, 48, "#fbe3e0"); s.text(708, 520, "Active: they can see you", 18, RED, True, True)
+    return s.out()

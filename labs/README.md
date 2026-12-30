@@ -1,6 +1,6 @@
 # labs/
 
-Reusable targets, the attacker box, and helpers. Stand these up once (Phase 0, Sessions 2–3) and reuse them across every phase.
+Reusable targets, the attacker box, and helpers. Stand these up once (Phase 0, Weeks 2–3) and reuse them across every phase.
 
 | File | What it gives you |
 | --- | --- |
@@ -15,4 +15,4 @@ Targets added in later phases (crAPI, Metasploitable) get their own files here w
 ## How it fits together
 One network, `cr_range_net` (a normal bridge). The attacker and both targets sit on it, so from inside `cr-attacker` the targets resolve **by name** — `nmap cr-dvwa`, `curl http://cr-juice:3000`. The targets' web ports are also published to `127.0.0.1` on the host so you can open them in a browser.
 
-**Safety:** target web ports are published on `127.0.0.1` only — nothing on your LAN or your employer's network can reach them. That loopback binding is the Rules-of-Engagement guarantee. (The containers *can* reach the internet on this normal bridge — a minor risk for stock images; see Session 3's `05-deep-dive.md` for a true no-egress reverse-proxy variant.)
+**Safety:** target web ports are published on `127.0.0.1` only — nothing on your LAN or your employer's network can reach them. That loopback binding is the Rules-of-Engagement guarantee. (The containers *can* reach the internet on this normal bridge — a minor risk for stock images; see Week 3's `05-deep-dive.md` for a true no-egress reverse-proxy variant.)

@@ -1,9 +1,9 @@
 # How to use Cyber-Range
 
 ## The rhythm
-- A **session** is 30–45 minutes of keyboard work. It is a *unit*, not a calendar day — do it when you sit down, resume where you left off.
-- Open the session folder, read `01-brief.md` (5 min), then **work from `02-run.md`** — that's the keyboard mission. Finish with `03-hunt.md` if you have time. `04-questions.md` and `05-deep-dive.md` are optional/revisit.
-- Every session ends in a **win** you can see. Drop the proof in the session's `proof/` folder (git-ignored by default) or log it in `notes.md`.
+- A **week** is a numbered unit of 30–45 minutes of keyboard work, named like cyber-forge's weeks. It is **not** seven calendar days: do it when you sit down, resume where you left off.
+- Open the week folder, read `01-brief.md` (5 min), then **work from `02-run.md`** — that's the keyboard mission. Finish with `03-hunt.md` if you have time. `04-questions.md` and `05-deep-dive.md` are optional/revisit.
+- Every week ends in a **win** you can see. Drop the proof in the week's `proof/` folder (git-ignored by default) or log it in `notes.md`.
 - Update `PROGRESS.md` and move to the next row.
 
 ## Daily split (your plan)
@@ -36,4 +36,4 @@ Rules of the convention:
 - Two labs can share **host ports** (e.g. 8080/3000). Different project ≠ no port clash — bring one **down** before `up`-ing another that publishes the same port.
 
 ## Rules of engagement
-See `phase-0-range-setup/session-01-scope-and-rules/`. One line, always true: **only targets you own or are given permission to test.**
+See `phase-0-range-setup/week-01-scope-and-rules/`. One line, always true: **only targets you own or are given permission to test.**

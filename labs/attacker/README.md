@@ -3,7 +3,7 @@
 A disposable **Kali Linux** container that is your attacker machine for this project. Separate from your Cyber-Forge Kali box (no cross-contamination) and separate from your Ubuntu WSL host (which stays clean — it's just the Docker host).
 
 ## What's in it
-A **curated** CLI toolbelt baked into the image (see `Dockerfile`): nmap, ffuf, gobuster, whatweb, nikto, nuclei, sqlmap, hydra, john, hashcat, tshark, exiftool, metasploit-framework, seclists, plus shell essentials. No GUI tools — Burp Suite / Wireshark GUI run on the host (see the note in `../phase-0-range-setup/session-02-toolbelt-check/02-run.md`).
+A **curated** CLI toolbelt baked into the image (see `Dockerfile`): nmap, ffuf, gobuster, whatweb, nikto, nuclei, sqlmap, hydra, john, hashcat, tshark, exiftool, metasploit-framework, seclists, plus shell essentials. No GUI tools — Burp Suite / Wireshark GUI run on the host (see the note in `../phase-0-range-setup/week-02-toolbelt-check/02-run.md`).
 
 ## How you use it
 ```bash

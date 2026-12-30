@@ -1,11 +1,11 @@
 # Cyber-Range — Progress
 
-Resume from here. A **session** is a unit of work, not a calendar day — pick up wherever the status says. Update the status when you finish a session; the next session is just the next row.
+Resume from here. A **week** is a numbered unit of work (one 30–45 minute sitting is typical), not seven calendar days — pick up wherever the status says. Update the status when you finish a week; the next week is just the next row.
 
-_Status values: Not started / In progress / Done. "Win logged?" = did you drop the proof (output/screenshot) in the session's `proof/` or note the win in `notes.md`._
+_Status values: Not started / In progress / Done. "Win logged?" = did you drop the proof (output/screenshot) in the week's `proof/` or note the win in `notes.md`._
 
 ## Phase 0 — Range setup
-| Session | Topic | Status | Win logged? | Date |
+| Week | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |
 | 01 | Scope & rules of engagement | Done | Yes (roe.md reviewed + agreed) | 2026-10-13 |
 | 02 | Build attacker box (Kali) + toolbelt | Done | Yes (toolbelt-baseline.txt) | 2026-10-12 |
@@ -13,7 +13,7 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 | 04 | Methodology map (kill-chain / ATT&CK) | Done | Yes (methodology-map.md) | 2026-10-13 |
 
 ## Phase 1 — Recon & enumeration
-| Session | Topic | Status | Win logged? | Date |
+| Week | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |
 | 05 | Nmap scan types & timing (SYN/connect/UDP, on the wire) | Done | Yes (`tshark -V` capture of SYN/SYN-ACK/RST) | 2026-10-15 |
 | 06 | Nmap Scripting Engine (NSE) | Done | Yes (NSE recon of cr-dvwa/cr-juice: `-sC`, `vuln`, `http-security-headers`, `curl -I`) | 2026-10-16 |
@@ -26,14 +26,14 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 _Deliverable: `recon-toolkit/` (your automated recon script + a sample report)._
 
 ## The phase map
-Full plan: `docs/phase-map.md` (and the "Ethical Hacking — Daily Practical Track" doc in the Cyber-Security project). Ten phases, ~80 sessions, foundations → placement-ready capstone.
+Full plan: `docs/phase-map.md` (and the "Ethical Hacking — Daily Practical Track" doc in the Cyber-Security project). Ten phases, ~80 weeks, foundations → placement-ready capstone.
 
 ## Revisit later
 Anything you closed early but want a second pass on.
 
 | From | What to revisit | Why | Natural revisit point |
 | --- | --- | --- | --- |
-| Session 02 | Add a GUI path for Burp Suite / Wireshark — either **WSLg** (display the container's Burp on Windows) or **simpler** (run Burp/Wireshark natively on the host). | CLI toolbelt is in the Kali box; GUI tools were deferred to keep Phase 0 simple. | Start of Phase 3 (Burp Suite mastery) |
+| Week 02 | Add a GUI path for Burp Suite / Wireshark — either **WSLg** (display the container's Burp on Windows) or **simpler** (run Burp/Wireshark natively on the host). | CLI toolbelt is in the Kali box; GUI tools were deferred to keep Phase 0 simple. | Start of Phase 3 (Burp Suite mastery) |
 
 ## Sister repo
 Defence/architecture path: **cyber-forge** (its own `PROGRESS.md`). Suggested rhythm each sitting: 20–45 min keyboard reps here first, then the rest of the time on cyber-forge.

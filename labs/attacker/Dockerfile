@@ -7,7 +7,7 @@
 # by name: `nmap cr-dvwa`, `ffuf -u http://cr-dvwa/FUZZ`, etc.
 #
 # GUI tools (Burp Suite, Wireshark GUI) are deliberately NOT here — see the
-# "GUI tools, later" note in session-02/02-run.md. This box is the CLI toolbelt.
+# "GUI tools, later" note in week-02/02-run.md. This box is the CLI toolbelt.
 
 FROM kalilinux/kali-rolling
 

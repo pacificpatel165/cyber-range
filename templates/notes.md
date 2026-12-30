@@ -1,4 +1,4 @@
-# <Session> — Notes
+# <Week> — Notes
 
 > Your space. Claude formats drafts you send but never touches anything under **My capture**.
 

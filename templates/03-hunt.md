@@ -1,4 +1,4 @@
-# <Session> — Hunt (your turn)
+# <Week> — Hunt (your turn)
 
 Same attack, less hand-holding. No copy-paste answers up front — work it out, then check against the hints.
 

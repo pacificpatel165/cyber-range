@@ -1,4 +1,4 @@
-# <Session> — Run (the mission)
+# <Week> — Run (the mission)
 
 > **Scope:** `<target>` only — yours / permission granted. Snapshot first if it's a VM.
 > Each step is a 5–15 min block with a **✅ you should see** result. Do Part A first for the quick win, then move down.

@@ -1,4 +1,4 @@
-# <Session> — Brief
+# <Week> — Brief
 
 _5-minute read. Why this attack works and what you'll do about it. Then go to `02-run.md`._
 
@@ -9,7 +9,7 @@ _5-minute read. Why this attack works and what you'll do about it. Then go to `0
 - [The idea in one line](#the-idea-in-one-line)
 - [Why it works (the mechanism)](#why-it-works-the-mechanism)
 - [Networking analogy](#networking-analogy)
-- [What you'll do this session](#what-youll-do-this-session)
+- [What you'll do this week](#what-youll-do-this-week)
 - [Scope guard](#scope-guard)
 
 ---
@@ -23,7 +23,7 @@ _5-minute read. Why this attack works and what you'll do about it. Then go to `0
 ## Networking analogy
 <Tie it to something Prashant already knows — a protocol, a trust boundary, a control plane.>
 
-## What you'll do this session
+## What you'll do this week
 - See it: <...>
 - Run it: <...>
 - Own it: <the win>

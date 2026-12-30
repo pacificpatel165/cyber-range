@@ -1,4 +1,4 @@
-# <Session> — Deep dive (optional · revisit later)
+# <Week> — Deep dive (optional · revisit later)
 
 _Only when you want to go further. Safe to skip on a short sitting._
 
