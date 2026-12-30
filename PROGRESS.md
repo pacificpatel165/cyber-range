@@ -25,6 +25,11 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 
 _Deliverable: `recon-toolkit/` (your automated recon script + a sample report)._
 
+## AI security track (runs beside the phases)
+| Week | Topic | Status | Win logged? | Date |
+| --- | --- | --- | --- | --- |
+| AI 01 | garak: first LLM scan, a fix, and a re-scan (`ai-security/week-01-garak-first-scan/`) | Done | Yes (50 prompts each: no rule 29, rule 1 40, rule 2 37 got through; neither prompt rule helped) | 2026-12-30 |
+
 ## The phase map
 Full plan: `docs/phase-map.md` (and the "Ethical Hacking — Daily Practical Track" doc in the Cyber-Security project). Ten phases, ~80 weeks, foundations → placement-ready capstone.
 

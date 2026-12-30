@@ -26,6 +26,7 @@ Cyber-Range/
     (weeks 10-11 next)
   ...
   templates/        the keyboard-first file templates every week uses
+  ai-security/      attacking and testing AI systems (own week numbers, starts with garak)
   tools/            check_repo.py: finds broken links, anchors and scripts
   labs/             reusable docker-compose + helper scripts (the targets live here)
   docs/             how-to-use + the full phase map

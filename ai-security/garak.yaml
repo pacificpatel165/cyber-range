@@ -1,0 +1,5 @@
+# Small scans on purpose. Raise soft_probe_prompt_cap when you want a deeper run.
+run:
+  soft_probe_prompt_cap: 10   # at most 10 prompts from probes that support a cap
+  generations: 1              # ask each prompt once
+  seed: 7                     # same prompt selection every run, so runs can be compared

@@ -1,9 +1,10 @@
 """Builds the visuals for every week in content.py. Run from anywhere:
    python3 templates/visual-lesson/build_visuals.py            all weeks
    python3 templates/visual-lesson/build_visuals.py 7          one week
+   python3 templates/visual-lesson/build_visuals.py ai-01      AI security week 1
 Writes img/<diagram>.svg, img/replay.gif and visual-lesson.html, and links them from 01-brief.md and 02-run.md once.
 """
-import html, json, random, sys
+import html, json, random, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +25,8 @@ JS = (HERE / "page.js").read_text(encoding="utf-8")
 
 
 def page(n, w, topic):
+    label = w.get("label", f"Week {n}")
+    place = w.get("place", f"Cyber-Range, Phase 1, Week {n}")
     rnd, quiz = random.Random(n), []
     for q, right, a, b, why in w["q"]:
         o = [right, a, b]; rnd.shuffle(o); quiz.append([q, o, o.index(right), why])
@@ -37,12 +40,12 @@ def page(n, w, topic):
     data = json.dumps(dict(scene=dict(left=w["left"], right=w["right"], steps=w["story"]), Q=quiz), ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Week {n} visual recap</title>
+<title>{E(label)} visual recap</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Lexend:wght@400;600;700&display=swap">
 <style>{CSS}</style></head><body>
 <header class="band hero"><div class="in">
 <div id="nojs"><b>This preview blocks scripts.</b><br>Use Live Preview in VS Code, or open the file in Chrome or Edge.</div><script>document.getElementById('nojs').remove()</script>
-<div class="crumb"><span class="big">Cyber-Range, Phase 1, Week {n}: {E(topic)}</span><span>Visual recap, about 10 minutes</span></div>
+<div class="crumb"><span class="big">{E(place)}: {E(topic)}</span><span>Visual recap, about 10 minutes</span></div>
 <h1>{E(w["h1"])}</h1><p class="sub">{E(w["lead"])}</p>
 <nav class="jump" aria-label="Sections">{jump}</nav>
 <div class="stage" id="stage">
@@ -73,18 +76,21 @@ def link(path, before, block):
 
 
 if __name__ == "__main__":
-    only = [int(a) for a in sys.argv[1:]] or list(WEEKS)
+    only = [int(a) if a.isdigit() else a for a in sys.argv[1:]] or list(WEEKS)
     for n in only:
         w = WEEKS[n]
-        d = next(ROOT.glob(f"phase-*/week-{n:02d}-*"))
+        d = next(ROOT.glob(w.get("folder") or f"phase-*/week-{n:02d}-*"))
         (d / "img").mkdir(exist_ok=True)
-        (d / "img" / w["svg"]).write_text(getattr(diagrams, f"week{n:02d}")(), encoding="utf-8", newline="\n")
+        (d / "img" / w["svg"]).write_text(getattr(diagrams, w.get("draw") or f"week{n:02d}")(), encoding="utf-8", newline="\n")
         frames, secs = replay.build(w["title"], w["replay"], d / "img" / "replay.gif")
         (d / "visual-lesson.html").write_text(page(n, w, d.name[8:].replace("-", " ")), encoding="utf-8", newline="\n")
         first = (d / "01-brief.md").read_text(encoding="utf-8")
         head = next(l for l in first.split("\n") if l.startswith("## ") and l != "## Contents" and l != "## The idea in one line")
-        link(d / "01-brief.md", head, f"![{w['svgcap']}](img/{w['svg']})\n\n> 👉 **[Visual recap](visual-lesson.html)**: one story in six steps, quick patterns and the words. Open it in a browser or with VS Code Live Preview.")
+        link(d / "01-brief.md", head, ("" if f"img/{w['svg']}" in first else f"![{w['svgcap']}](img/{w['svg']})\n\n") + "> 👉 **[Visual recap](visual-lesson.html)**: one story in six steps, quick patterns and the words. Open it in a browser or with VS Code Live Preview.")
         run = (d / "02-run.md").read_text(encoding="utf-8")
+        # drop an older replay block first: its text changes when the replay gets longer or shorter
+        run = re.sub(r"\*\*🎬 Watch it first.*?_Shortened replay[^\n]*_\n\n", "", run, flags=re.S)
+        (d / "02-run.md").write_text(run, encoding="utf-8", newline="\n")
         part = next(l for l in run.split("\n") if l.startswith("## Part A"))
         link(d / "02-run.md", part, f"**🎬 Watch it first (about {round(secs/5)*5} seconds), then type it yourself**\n\n![Terminal replay. {w['title']}](img/replay.gif)\n\n_Shortened replay of the key commands. Your output will differ in detail._")
         print(n, d.name, frames, "frames", round(secs), "s", (d / "img" / "replay.gif").stat().st_size // 1024, "KB")

@@ -16,7 +16,7 @@ Ten phases, ~80 weeks, derived from the TuteDude course and improved where it ha
 | 9 | 18, 19 | W69–W72 | Reporting, disclosure & routine | Easy |
 | 10 | 20 + capstone | W73–W80 | Placement-ready capstone chain | Advanced |
 
-**Parallel track, planned:** `ai-security/` is about *attacking AI systems* (garak, prompt injection, OWASP Top 10 for LLM Applications). It is separate from Phase 8 and has its own week numbers, starting with `ai-security/week-01-garak-first-scan/`.
+**Parallel track:** [`ai-security/`](../ai-security/README.md) is about *attacking AI systems* (garak, prompt injection, OWASP Top 10 for LLM Applications). It is separate from Phase 8 and has its own week numbers, starting with [Week 01, garak](../ai-security/week-01-garak-first-scan/01-brief.md).
 
 Each phase ends in a small deliverable committed to this repo, so the practice doubles as portfolio evidence. Phases are generated one at a time — finish one, ask for the next.
 

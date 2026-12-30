@@ -11,6 +11,7 @@ Same look as cyber-forge's visual recaps. Each week gets three things:
 ```bash
 python3 templates/visual-lesson/build_visuals.py       # all weeks
 python3 templates/visual-lesson/build_visuals.py 7     # one week
+python3 templates/visual-lesson/build_visuals.py ai-01 # AI security week 1
 ```
 
 - `content.py`: the words, quiz, story and replay for each week. Edit here, not in the generated files.

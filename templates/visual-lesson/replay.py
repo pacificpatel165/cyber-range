@@ -1,5 +1,5 @@
 """Draws one terminal replay as an animated GIF. Needs Pillow and the DejaVu fonts (Ubuntu: fonts-dejavu-core).
-steps: ("cmd", text) typed at the attacker prompt   ("host", text) typed at the WSL prompt
+steps: ("cmd", text) typed at the attacker prompt   ("host", text) typed at the WSL prompt   ("venv", text) typed in the garak environment
        ("out", text) output, new lines appear one by one   ("cap", text) the sentence in the strip below   ("clear",)
 Start an output line with  +  to show it green,  !  to show it red,  ~  to dim it.
 """
@@ -14,7 +14,7 @@ COLS = int((W - 2 * PAD) / MONO.getlength("M"))
 BG, BAR, FG, DIM = "#14131a", "#26232f", "#f6f1e3", "#a29c8d"
 GREEN, RED, PROMPT, STRIP, INK = "#5fd68b", "#ff8a7a", "#c3a4ff", "#fff3c9", "#1b1a17"
 INKS = {"+": GREEN, "!": RED, "~": DIM}
-PROMPTS = {"cmd": "root@attacker:/work# ", "host": "you@wsl:~$ "}
+PROMPTS = {"cmd": "root@attacker:/work# ", "host": "you@wsl:~$ ", "venv": "(garak) $ "}
 
 
 def frame(title, rows, cap, cursor):
