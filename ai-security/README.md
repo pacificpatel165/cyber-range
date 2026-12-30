@@ -5,7 +5,7 @@ Hands-on practice against LLM (Large Language Model) apps. It runs beside the nu
 | Week | Topic | State |
 | --- | --- | --- |
 | [01](week-01-garak-first-scan/01-brief.md) | garak: your first LLM scan (prompt injection, then a fix, then a re-scan) | Built |
-| 02 | Scan your own AI app and fix one weakness | Planned |
+| [02](week-02-netmind-poisoned-notes/01-brief.md) | Poisoned notes: attack your own NetMind-AI assistant, and compare a prompt fix with a code fix | Built |
 | later | RAG (Retrieval-Augmented Generation) poisoning, vulnerable MCP (Model Context Protocol) servers | Ideas |
 
 **Not the same as Phase 8.** Phase 8 uses AI to *help you* test. This track tests *the AI itself*.

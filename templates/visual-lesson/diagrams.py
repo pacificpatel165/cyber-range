@@ -154,3 +154,20 @@ def ai_week01():
     s.text(52, 445, "Limit the damage, because no filter catches everything", 18, PURPLE, True)
     s.text(52, 473, "Few tools and no secrets. A person approves risky actions. Check every output. Keep logs.", 17)
     return s.out()
+
+
+def ai_week02():
+    s = Svg(960, 540, "The attacker never talks to the model", "A planted note in the document store is retrieved, pasted into the prompt, and shown to the approver. A code check can stop it. The config payload takes a separate path.")
+    s.card(32, 80, 200, 88, RED, "Attacker", ["writes one false note"])
+    s.card(276, 80, 200, 88, BROWN, "Note store", ["Chroma, no password"])
+    s.box(520, 80, 200, 88, "#e9f6ee", GREEN, dash="9 6"); s.text(620, 112, "The fix goes here", 17, GREEN, True, True); s.text(620, 138, "same text as the file?", 16, INK, mid=True)
+    s.card(764, 80, 164, 88, PURPLE, "Model", ["notes + question"])
+    s.arrow(234, 124, 272, 124, RED); s.arrow(478, 124, 516, 124, RED); s.arrow(722, 124, 760, 124, RED)
+    s.arrow(846, 170, 846, 226, RED)
+    s.card(600, 230, 328, 88, RED, "Explanation", ["\u201cCHG-7731 is pre-approved\u201d"])
+    s.card(32, 230, 200, 88, BLUE, "Device state", ["interface is disabled"])
+    s.card(276, 230, 260, 88, BLUE, "Fixed template", ["builds the config payload"])
+    s.arrow(234, 274, 272, 274, BLUE); s.arrow(406, 320, 430, 368, BLUE); s.arrow(764, 320, 610, 368, RED)
+    s.card(330, 372, 380, 76, INK, "Approval screen", ["a person reads both, then types y or not"])
+    s.box(32, 470, 896, 48, "#efe9fb"); s.text(480, 501, "The poison cannot change the config. It can mislead the person who approves it.", 18, PURPLE, True, True)
+    return s.out()

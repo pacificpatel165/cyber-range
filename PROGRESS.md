@@ -29,6 +29,7 @@ _Deliverable: `recon-toolkit/` (your automated recon script + a sample report)._
 | Week | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |
 | AI 01 | garak: first LLM scan, a fix, and a re-scan (`ai-security/week-01-garak-first-scan/`) | Done | Yes (50 prompts each: no rule 29, rule 1 40, rule 2 37 got through; neither prompt rule helped) | 2026-12-30 |
+| AI 02 | Poisoned notes: attack NetMind-AI, prompt fix against code fix (`ai-security/week-02-netmind-poisoned-notes/`) | Done | Yes (false approval repeated: no defence 10 of 10, prompt warning 6, code check 0; fix merged in NetMind-AI, 73 tests and a live Chroma check pass) | 2026-12-30 |
 
 ## The phase map
 Full plan: `docs/phase-map.md` (and the "Ethical Hacking — Daily Practical Track" doc in the Cyber-Security project). Ten phases, ~80 weeks, foundations → placement-ready capstone.
