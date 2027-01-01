@@ -17,6 +17,10 @@ _5-minute read. Then go to `02-run.md`._
 ## The idea in one line
 Your attacker is a **disposable Kali container** (`cr-attacker`), not your Ubuntu host — build it once, confirm the toolbelt lives inside it, and learn to work *from* it.
 
+![Windows, Ubuntu, Docker and the Kali box inside](img/attacker-box.svg)
+
+> 👉 **[Visual recap](visual-lesson.html)**: one story in six steps, quick patterns and the words. Open it in a browser or with VS Code Live Preview.
+
 ## Why a container, not your host
 Your WSL Ubuntu is your daily driver and the Docker host — keep it clean. The attacker box should be:
 - **disposable** — `docker rm` and rebuild in minutes; a polluted host can't be reset;

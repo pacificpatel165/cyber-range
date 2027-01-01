@@ -24,9 +24,10 @@ E = lambda s: html.escape(str(s), quote=True)
 JS = (HERE / "page.js").read_text(encoding="utf-8")
 
 
-def page(n, w, topic):
+def page(n, w, d):
+    topic, phase = d.name[8:].replace("-", " "), d.parent.name.split("-")[1]
     label = w.get("label", f"Week {n}")
-    place = w.get("place", f"Cyber-Range, Phase 1, Week {n}")
+    place = w.get("place", f"Cyber-Range, Phase {phase}, Week {n}")
     rnd, quiz = random.Random(n), []
     for q, right, a, b, why in w["q"]:
         o = [right, a, b]; rnd.shuffle(o); quiz.append([q, o, o.index(right), why])
@@ -36,6 +37,9 @@ def page(n, w, topic):
     layers = "".join(f'<div class="l" style="--c:{cols[i % 5]}"><b>{E(a)}</b><div class="d">{E(b)}</div></div>' for i, (a, b) in enumerate(w["layers"]))
     words = "".join(f'<div style="--c:{c}"><h3>{t}</h3>' + "".join(f"<button><b>{E(a)}</b><span>{E(b)}</span></button>" for a, b in part) + "</div>"
                     for t, c, part in [("Know these", "#6a35c9", w["words"][:4]), ("And these", "#1363d2", w["words"][4:])])
+    # early weeks have fewer files, so link only what exists
+    more = ' Longer questions are in <a href="04-questions.md">04-questions.md</a>.' if (d / "04-questions.md").exists() else ""
+    full = ", ".join(f'<a href="{f}">{t}</a>' for f, t in [("01-brief.md", "brief"), ("02-run.md", "run"), ("03-hunt.md", "hunt")] if (d / f).exists())
     jump = "".join(f'<a href="#{i}" style="background:{c}">{t}</a>' for i, t, c in NAV)
     data = json.dumps(dict(scene=dict(left=w["left"], right=w["right"], steps=w["story"]), Q=quiz), ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
@@ -57,9 +61,9 @@ def page(n, w, topic):
 </div></header><main>
 <section class="band" id="pictures"><div class="in"><h2>The pictures</h2><p class="sub">Select one to open it full size. The replay is shortened; your own output will differ in detail.</p><div class="pics">{figs}</div></div></section>
 <section class="band cmds" id="layers"><div class="in"><h2>{E(w["layh"])}</h2><div class="lay">{layers}</div></div></section>
-<section class="band ques" id="questions"><div class="in"><h2>Quick patterns</h2><p class="sub">When you see this, think that. Longer questions are in <a href="04-questions.md">04-questions.md</a>.</p><div class="q" id="quiz"></div></div></section>
+<section class="band ques" id="questions"><div class="in"><h2>Quick patterns</h2><p class="sub">When you see this, think that.{more}</p><div class="q" id="quiz"></div></div></section>
 <section class="band" id="words"><div class="in"><h2>Words to know</h2><div class="lv"><button id="hidew" aria-pressed="false">Hide meanings and test me</button></div><div class="fam" id="fam" style="grid-template-columns:repeat(2,minmax(0,1fr))">{words}</div>
-<p class="foot">Full lesson: <a href="01-brief.md">brief</a>, <a href="02-run.md">run</a>, <a href="03-hunt.md">hunt</a>. Use only on targets you own or have permission to test.</p></div></section>
+<p class="foot">Full lesson: {full}. Use only on targets you own or have permission to test.</p></div></section>
 </main>
 <script type="application/json" id="D">{data}</script>
 <script>{JS}</script></body></html>
@@ -83,7 +87,7 @@ if __name__ == "__main__":
         (d / "img").mkdir(exist_ok=True)
         (d / "img" / w["svg"]).write_text(getattr(diagrams, w.get("draw") or f"week{n:02d}")(), encoding="utf-8", newline="\n")
         frames, secs = replay.build(w["title"], w["replay"], d / "img" / "replay.gif")
-        (d / "visual-lesson.html").write_text(page(n, w, d.name[8:].replace("-", " ")), encoding="utf-8", newline="\n")
+        (d / "visual-lesson.html").write_text(page(n, w, d), encoding="utf-8", newline="\n")
         first = (d / "01-brief.md").read_text(encoding="utf-8")
         head = next(l for l in first.split("\n") if l.startswith("## ") and l != "## Contents" and l != "## The idea in one line")
         link(d / "01-brief.md", head, ("" if f"img/{w['svg']}" in first else f"![{w['svgcap']}](img/{w['svg']})\n\n") + "> 👉 **[Visual recap](visual-lesson.html)**: one story in six steps, quick patterns and the words. Open it in a browser or with VS Code Live Preview.")

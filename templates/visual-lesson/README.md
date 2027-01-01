@@ -1,4 +1,4 @@
-# Visual lesson generator (Phase 1, Week 5 onward)
+# Visual lesson generator
 
 Same look as cyber-forge's visual recaps. Each week gets three things:
 

@@ -48,7 +48,7 @@ Cyber-Range/
 | `01-brief.md` | 1 page max — *why* the attack works + a networking analogy. 5-min read. | read |
 | `02-run.md` | **The mission.** Numbered copy-paste commands, expected output after each, a ✅ checkpoint every few steps. | ~70% |
 | `03-hunt.md` | *Your turn* — same attack, less hand-holding, a variation you solve. | ~20% |
-| `visual-lesson.html` | Interactive recap: step through one story, quick patterns, words. Open in a browser (Phase 1 onward). | ~10 min |
+| `visual-lesson.html` | Interactive recap: step through one story, quick patterns, words. Open in a browser (every week). | ~10 min |
 | `04-questions.md` | Basic / Mid / Advanced, answers hidden under each level (`<details>`). | optional |
 | `05-deep-dive.md` | The mechanism underneath + the AI/ML angle. Optional, revisit later. | optional |
 | `notes.md` | **Yours** — running command/gotcha log. Claude leaves your "My capture" headings untouched. | yours |

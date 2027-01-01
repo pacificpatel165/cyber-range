@@ -18,6 +18,12 @@
 
 ---
 
+**🎬 Watch it first (about 20 seconds), then type it yourself**
+
+![Terminal replay. Week 4: one action, one name](img/replay.gif)
+
+_Shortened replay of the key commands. Your output will differ in detail._
+
 ## Part A — the quick win: name the phases (~10 min)
 
 ### A1. Fill in the mapping (~10 min)

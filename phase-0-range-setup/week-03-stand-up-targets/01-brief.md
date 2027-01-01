@@ -18,6 +18,10 @@ _5-minute read. Then go to `02-run.md`._
 ## The idea in one line
 Deploy the two web targets you'll attack for the next several phases — **DVWA** and **OWASP Juice Shop** — on an isolated network, and *prove* they're both reachable and caged.
 
+![Who can reach the practice apps, and who cannot](img/who-can-reach.svg)
+
+> 👉 **[Visual recap](visual-lesson.html)**: one story in six steps, quick patterns and the words. Open it in a browser or with VS Code Live Preview.
+
 ## Why this is the highest-value setup week
 Every web phase (3, 4, 5) attacks these two apps. Standing them up once, correctly isolated, means you never again spend keyboard time on setup — you just `range-up.sh` and go. And proving the isolation now is what lets you attack freely later without ever worrying you've leaked onto a real network.
 

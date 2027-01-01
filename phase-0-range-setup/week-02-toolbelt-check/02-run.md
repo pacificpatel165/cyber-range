@@ -17,6 +17,12 @@
 
 ---
 
+**🎬 Watch it first (about 25 seconds), then type it yourself**
+
+![Terminal replay. Week 2: into the box and back](img/replay.gif)
+
+_Shortened replay of the key commands. Your output will differ in detail._
+
 ## Part A — build and enter the attacker box (~15 min)
 
 ### A1. Build + start it (~10 min, mostly waiting)

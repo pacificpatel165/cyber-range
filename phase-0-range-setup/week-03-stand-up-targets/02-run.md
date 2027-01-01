@@ -22,6 +22,12 @@
 
 ---
 
+**🎬 Watch it first (about 20 seconds), then type it yourself**
+
+![Terminal replay. Week 3: start it, then prove it is private](img/replay.gif)
+
+_Shortened replay of the key commands. Your output will differ in detail._
+
 ## Part A — the quick win: both targets up (~10 min)
 
 ### A1. Start them (~5 min)

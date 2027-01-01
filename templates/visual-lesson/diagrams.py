@@ -1,4 +1,4 @@
-"""The five Phase 1 concept diagrams, drawn with a few shared shapes. Each function returns one SVG."""
+"""The concept diagrams, one function per week, drawn with a few shared shapes. Each function returns one SVG."""
 from html import escape as E
 
 INK, MUT, PAPER, SOFT = "#1b1a17", "#5c574a", "#fffdf6", "#f4efe1"
@@ -35,6 +35,70 @@ class Svg:
                     f'<path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for c in used)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" width="{s.w}" height="{s.h}" role="img" aria-labelledby="t d">'
                 f'{s.head}<defs>{m}</defs><rect width="{s.w}" height="{s.h}" rx="16" fill="{PAPER}"/>{"".join(s.b)}</svg>\n')
+
+
+def week01():
+    s = Svg(960, 560, "One question before every command", "Ask whether the target is on your written list. If yes, run it. If no or not sure, stop.")
+    s.card(32, 100, 220, 92, INK, "You want to scan", ["any tool, any target"])
+    s.arrow(256, 146, 330, 146)
+    s.card(336, 84, 288, 124, PURPLE, "Is it on my list?", ["roe.md", "rules of engagement"])
+    s.arrow(628, 126, 700, 110, GREEN); s.arrow(628, 170, 700, 196, RED)
+    s.text(662, 100, "yes", 17, GREEN, True, True); s.text(662, 212, "no", 17, RED, True, True)
+    s.card(706, 76, 222, 70, GREEN, "Go", ["it is yours, or allowed"]); s.card(706, 166, 222, 70, RED, "Stop", ["not sure means no"])
+    for x, c, h, rows in [(32, GREEN, "On the list", ["My own Docker lab: DVWA, Juice Shop", "My own virtual machines", "PortSwigger Academy labs", "TryHackMe and Hack The Box rooms"]),
+                          (488, RED, "Never", ["My employer's network", "My internet provider, other people's devices", "Any public address without permission", "'Just one request'"])]:
+        s.box(x, 268, 440, 44, c); s.text(x + 220, 297, h, 19, "#fff", True, True)
+        s.box(x, 316, 440, 158, SOFT)
+        for i, t in enumerate(rows): s.text(x + 20, 348 + i * 34, t, 18, INK)
+    s.box(32, 490, 896, 48, "#e9f6ee", GREEN); s.text(480, 521, "The packets look the same. Permission is the difference.", 19, INK, True, True)
+    return s.out()
+
+
+def week02():
+    s = Svg(960, 560, "Where your attacker lives", "Windows holds Ubuntu. Ubuntu runs Docker. Docker holds the Kali attacker box and the targets on one network. The repo folder is shared with the attacker.")
+    s.box(32, 76, 896, 416, SOFT, MUT); s.text(56, 108, "Windows", 19, MUT, True)
+    s.box(56, 124, 848, 346, "#fff", BLUE); s.text(80, 156, "Ubuntu in WSL: your daily machine, kept clean", 19, BLUE, True)
+    s.card(80, 210, 236, 132, BLUE, "Your repo", ["~/MyWorkSpace/", "AI_Projects/Cyber-Range", "git commits happen here"])
+    s.box(380, 176, 500, 270, "#f6f0ff", PURPLE, dash="10 8"); s.text(630, 206, "Docker network: cr_range_net", 18, PURPLE, True, True)
+    s.card(404, 224, 220, 118, PURPLE, "cr-attacker", ["Kali, all tools inside", "/work = your repo"], False)
+    s.card(664, 224, 192, 54, RED, "cr-dvwa", []); s.card(664, 292, 192, 54, RED, "cr-juice", [])
+    s.arrow(628, 256, 660, 250, RED); s.arrow(628, 310, 660, 318, RED)
+    s.arrow(320, 290, 400, 290, GREEN); s.arrow(400, 312, 320, 312, GREEN)
+    s.text(348, 276, "same", 15, GREEN, True, True); s.text(348, 338, "files", 15, GREEN, True, True)
+    s.text(630, 384, "bash labs/attack.sh   takes you in", 18, INK, True, True, True); s.text(630, 418, "exit   brings you back", 18, INK, True, True, True)
+    s.box(32, 504, 896, 42, "#e9f6ee"); s.text(480, 531, "Broken box? Rebuild it in minutes. Your repo is not inside it.", 18, INK, True, True)
+    return s.out()
+
+
+def week03():
+    s = Svg(960, 560, "Who can reach the broken apps?", "Your browser comes in through 127.0.0.1. The attacker box is already inside the lab network. Everybody else is blocked.")
+    s.card(32, 100, 270, 92, GREEN, "Your browser", ["127.0.0.1:8080", "127.0.0.1:3000"])
+    s.card(32, 268, 270, 92, RED, "Everybody else", ["home network, employer,", "internet"])
+    s.box(420, 76, 24, 360, INK, r=6); s.text(432, 462, "127.0.0.1 only", 18, INK, True, True)
+    s.box(500, 76, 428, 414, "#f6f0ff", PURPLE, dash="10 8"); s.text(714, 106, "Inside the lab network", 18, PURPLE, True, True)
+    s.card(620, 122, 284, 78, BLUE, "cr-dvwa", ["one weakness on each page"]); s.card(620, 222, 284, 78, BLUE, "cr-juice", ["modern shop, score board"])
+    s.arrow(306, 136, 616, 156, GREEN); s.arrow(306, 156, 616, 248, GREEN)
+    s.arrow(306, 314, 414, 314, RED); s.text(360, 302, "blocked", 17, RED, True, True)
+    s.card(524, 366, 380, 100, PURPLE, "cr-attacker (Kali)", ["uses names: cr-dvwa port 80,", "cr-juice port 3000"])
+    s.arrow(762, 362, 762, 304, PURPLE); s.b.append(f'<path d="M560 364V170" fill="none" stroke="{PURPLE}" stroke-width="3.5"/>'); s.arrow(560, 170, 616, 170, PURPLE)
+    s.text(167, 410, "Weak on purpose.", 18, INK, True, True); s.text(167, 436, "So the door stays closed.", 18, INK, mid=True)
+    s.box(32, 504, 896, 42, "#e9f6ee"); s.text(480, 531, "Prove it every time:  bash labs/range-check.sh", 18, INK, True, True, True)
+    return s.out()
+
+
+def week04():
+    s = Svg(960, 560, "Give every action a name", "Three actions from the first walk, each with its ATT&CK tactic, the goal, and technique, the method.")
+    s.text(177, 96, "What you did", 19, INK, True, True); s.text(497, 96, "Why: the tactic", 19, INK, True, True); s.text(795, 96, "How: the technique", 19, INK, True, True)
+    rows = [("read the headers", "curl -sI", "Reconnaissance", "learn about the target", "T1595", "Active Scanning", BLUE), ("found the service", "nmap -sV cr-dvwa", "Discovery", "see what is there", "T1046", "Service Discovery", TEAL), ("used the default login", "admin / password", "Credential Access", "get a way in", "T1078", "Valid Accounts", BROWN)]
+    for i, (a, b, c, d, e, g, col) in enumerate(rows):
+        y = 112 + i * 104
+        s.box(32, y, 290, 84, SOFT, MUT); s.text(177, y + 36, a, 18, INK, True, True); s.text(177, y + 64, b, 16, MUT, mid=True, mono=True)
+        s.arrow(326, y + 42, 362, y + 42)
+        s.card(366, y, 262, 84, col, c, [d]); s.arrow(632, y + 42, 660, y + 42)
+        s.box(664, y, 264, 84, "#fff", col); s.text(796, y + 36, e, 20, col, True, True, True); s.text(796, y + 64, g, 17, INK, mid=True)
+    s.box(32, 436, 896, 102, "#e9f6ee", GREEN); s.text(480, 470, "Why bother?", 19, INK, True, True)
+    s.text(480, 498, "Attackers, defenders and reports use the same names.", 18, INK, mid=True); s.text(480, 524, "A number such as T1046 also leads you to how it is detected.", 18, INK, mid=True)
+    return s.out()
 
 
 def week05():

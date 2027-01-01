@@ -18,6 +18,12 @@
 
 ---
 
+**🎬 Watch it first (about 20 seconds), then type it yourself**
+
+![Terminal replay. Week 1: write the rules, save them](img/replay.gif)
+
+_Shortened replay of the key commands. Your output will differ in detail._
+
 ## Part A — make the repo real (~15 min)
 
 You create the GitHub repo and do the check-ins (Claude only writes content into the staging folder). Do it now so Phase 0 has a home.

@@ -17,6 +17,10 @@ _5-minute read. Then go to `02-run.md`._
 ## The idea in one line
 Learn the **map every attacker follows** — recon → weaponise → deliver → exploit → install → command-and-control → actions — so every later week has a place to hang itself, and you always know *which phase you're in*.
 
+![Three actions from the first walk, each with its tactic and technique](img/name-the-action.svg)
+
+> 👉 **[Visual recap](visual-lesson.html)**: one story in six steps, quick patterns and the words. Open it in a browser or with VS Code Live Preview.
+
 ## Why a map matters
 Random tool use is how beginners stay beginners. Professionals work to a methodology: a known sequence of phases, each with a goal. Two standard maps:
 - **The Cyber Kill Chain** (Lockheed Martin) — 7 linear stages of an intrusion. Good for the big-picture story.
