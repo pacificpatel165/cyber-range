@@ -36,6 +36,13 @@ _Deliverable: `recon-toolkit/`, with your own report in `sample-report/my-cr-dvw
 
 _Deliverable: `osint-defense/` (built and tested). Still yours to add: `osint-defense/my-policy.md`, from Week 16 Part E. Your own results stay in `osint-defense/private/`, which Git ignores._
 
+## Phase 3 — Web applications & Burp Suite (at PortSwigger)
+| Week | Topic | Status | Win logged? | Date |
+| --- | --- | --- | --- | --- |
+| 17–24 | Learn at PortSwigger Web Security Academy, keep your own notes here (`phase-3-web-and-burp/`) | Placeholder, not started | — | — |
+
+_No lessons in this repo for Phase 3. Start with `phase-3-web-and-burp/README.md`. Deliverable: a short report on your three best labs._
+
 ## AI security track (runs beside the phases)
 | Week | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |

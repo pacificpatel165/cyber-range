@@ -7,7 +7,7 @@ Ten phases, ~80 weeks, derived from the TuteDude course and improved where it ha
 | 0 | 1, 2, 3, 4, 5 | W1–W4 | Range setup: scope, toolbelt, targets, methodology | Easy |
 | 1 | 6, 9 | W5–W11 | Scanning, enumeration, recon | Easy→Medium |
 | 2 | 8 | W12–W16 | OSINT & social engineering (awareness/defensive) | Easy→Medium |
-| 3 | 7, 11 | W17–W24 | Web architecture + Burp Suite mastery | Medium |
+| 3 | 7, 11 | W17–W24 | Web architecture + Burp Suite mastery. [Placeholder: learn it at PortSwigger](../phase-3-web-and-burp/README.md) | Medium |
 | 4 | 10 | W25–W29 | Automation & vulnerability fuzzing | Medium |
 | 5 | 13, 14, 15 | W30–W48 | Core web vulnerabilities (the heart) | Medium→Advanced |
 | 6 | 12 | W49–W60 | Network & infrastructure hacking | Medium→Advanced |

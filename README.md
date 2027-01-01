@@ -33,6 +33,7 @@ Cyber-Range/
     week-14-mail-domain-defence/
     week-15-phishing-triage/
     week-16-paper-trail/
+  phase-3-web-and-burp/   placeholder: learn at PortSwigger, keep your notes here
   ...
   templates/        the keyboard-first file templates every week uses
   ai-security/      attacking and testing AI systems (own week numbers, starts with garak)
