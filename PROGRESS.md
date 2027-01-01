@@ -20,10 +20,10 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 | 07 | Service enumeration drill | Done | Yes (profiled cr-dvwa + cr-juice; found open CORS + `ppp?` ID gap) | 2026-10-24 |
 | 08 | Web content discovery (ffuf/gobuster + SecLists) | Done | Yes (`/ftp` open dir + `/rest` API on juice; `php.ini` on dvwa; ffuf JSON loot) | 2026-10-26 |
 | 09 | Passive recon / DNS / subdomains | Not started | — | — |
-| 10 | Recon toolkit: automate Weeks 5 to 8, then prove a fix with a diff | Not started | — | — |
+| 10 | Recon toolkit: automate Weeks 5 to 8, then prove a fix with a diff | Done | Yes (real cr-dvwa: 5 findings, directory listing switched off, 4 findings; the diff shows only that fix) | 2027-01-01 |
 | 11 | Mystery box: the Phase 1 exam, five flags and a retest | Not started | — | — |
 
-_Deliverable: `recon-toolkit/` (built and tested). Still yours to add: `sample-report/my-cr-dvwa.md`, from Week 10 Part E._
+_Deliverable: `recon-toolkit/`, with your own report in `sample-report/my-cr-dvwa.md`._
 
 ## Phase 2 — OSINT & social engineering (the defender's side)
 | Week | Topic | Status | Win logged? | Date |
