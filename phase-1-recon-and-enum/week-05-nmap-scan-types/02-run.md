@@ -7,6 +7,14 @@
 > ```
 > Every step runs **inside the attacker box**, where targets resolve by name.
 
+> **🔄 Start clean (only if the lab behaves oddly).** In the **Ubuntu** window, in the repo folder:
+> ```bash
+> bash labs/lab-reset.sh          # shows what it would remove
+> bash labs/lab-reset.sh --yes    # removes it
+> bash labs/range-up.sh
+> ```
+> Then open DVWA in your browser and choose **Create / Reset Database**. Your files and saved scans stay.
+
 ---
 
 ## Contents

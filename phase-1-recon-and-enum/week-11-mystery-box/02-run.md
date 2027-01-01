@@ -6,6 +6,14 @@
 > - **Kali** = inside `cr-attacker`, after `attack.sh`.
 > - **WSL** = a second Ubuntu tab, in the repo folder.
 
+> **🔄 Start clean (only if the lab behaves oddly).** In the **Ubuntu** window, in the repo folder:
+> ```bash
+> bash labs/lab-reset.sh          # shows what it would remove
+> bash labs/lab-reset.sh --yes    # removes it
+> bash labs/range-up.sh
+> ```
+> Then open DVWA in your browser and choose **Create / Reset Database**. Your files and saved scans stay. It removes `cr-mystery` too: start it again as this week describes.
+
 ---
 
 ## Contents

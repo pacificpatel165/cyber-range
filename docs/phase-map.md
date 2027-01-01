@@ -8,17 +8,17 @@ Ten phases, ~80 weeks, derived from the TuteDude course and improved where it ha
 | 1 | 6, 9 | W5–W11 | Scanning, enumeration, recon | Easy→Medium |
 | 2 | 8 | W12–W16 | OSINT & social engineering (awareness/defensive) | Easy→Medium |
 | 3 | 7, 11 | W17–W24 | Web architecture + Burp Suite mastery. [Placeholder: learn it at PortSwigger](../phase-3-web-and-burp/README.md) | Medium |
-| 4 | 10 | W25–W29 | Automation & vulnerability fuzzing | Medium |
-| 5 | 13, 14, 15 | W30–W48 | Core web vulnerabilities (the heart) | Medium→Advanced |
-| 6 | 12 | W49–W60 | Network & infrastructure hacking | Medium→Advanced |
-| 7 | 16 | W61–W64 | Password cracking | Medium |
-| 8 | 17 | W65–W68 | AI-assisted offence (using AI to help you test) | Medium |
-| 9 | 18, 19 | W69–W72 | Reporting, disclosure & routine | Easy |
-| 10 | 20 + capstone | W73–W80 | Placement-ready capstone chain | Advanced |
+| 4 | 10 | W25–W29 | Automation & vulnerability fuzzing. [Placeholder](../phase-4-automation-and-scanning/README.md) | Medium |
+| 5 | 13, 14, 15 | W30–W48 | Core web vulnerabilities (the heart). [Placeholder](../phase-5-core-web-vulnerabilities/README.md) | Medium→Advanced |
+| 6 | 12 | W49–W60 | Network & infrastructure hacking. [Placeholder](../phase-6-network-and-infrastructure/README.md) | Medium→Advanced |
+| 7 | 16 | W61–W64 | Password cracking. [Placeholder](../phase-7-password-security/README.md) | Medium |
+| 8 | 17 | W65–W68 | AI-assisted offence (using AI to help you test). [Placeholder](../phase-8-ai-assisted-testing/README.md) | Medium |
+| 9 | 18, 19 | W69–W72 | Reporting, disclosure & routine. [Placeholder](../phase-9-reporting-and-disclosure/README.md) | Easy |
+| 10 | 20 + capstone | W73–W80 | Placement-ready capstone chain. [Placeholder](../phase-10-capstone/README.md) | Advanced |
 
 **Parallel track:** [`ai-security/`](../ai-security/README.md) is about *attacking AI systems* (garak, prompt injection, OWASP Top 10 for LLM Applications). It is separate from Phase 8 and has its own week numbers, starting with [Week 01, garak](../ai-security/week-01-garak-first-scan/01-brief.md).
 
-Each phase ends in a small deliverable committed to this repo, so the practice doubles as portfolio evidence. Phases are generated one at a time — finish one, ask for the next.
+Each phase ends in a small deliverable committed to this repo, so the practice doubles as portfolio evidence. Phases 0 to 2 have full lessons. Phases 3 to 10 are placeholders: topic names, places to learn, and a page for your notes.
 
 ## Practice targets (stood up once in Phase 0, reused everywhere)
 | Target | What it is | From |

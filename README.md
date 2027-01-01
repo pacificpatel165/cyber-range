@@ -34,7 +34,13 @@ Cyber-Range/
     week-15-phishing-triage/
     week-16-paper-trail/
   phase-3-web-and-burp/   placeholder: learn at PortSwigger, keep your notes here
-  ...
+  phase-4-automation-and-scanning/
+  phase-5-core-web-vulnerabilities/
+  phase-6-network-and-infrastructure/
+  phase-7-password-security/
+  phase-8-ai-assisted-testing/
+  phase-9-reporting-and-disclosure/
+  phase-10-capstone/   placeholders: topics and where to learn them
   templates/        the keyboard-first file templates every week uses
   ai-security/      attacking and testing AI systems (own week numbers, starts with garak)
   recon-toolkit/    Phase 1 deliverable: scan, report and compare your lab targets
