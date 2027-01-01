@@ -1,6 +1,6 @@
 # Phase 9: Reporting, disclosure and routine (Weeks 69 to 72)
 
-**Status: placeholder.** This page names the topics and where to learn them. It has no lessons. Keep your own notes in [notes.md](notes.md).
+**Status: theory and exercises ready.** Start with [concepts.md](concepts.md). The templates are in [reporting-kit/](../reporting-kit/README.md). Keep your own notes in [notes.md](notes.md).
 
 ---
 
@@ -53,4 +53,4 @@ Use the same routine as in Phase 3: [every sitting](../phase-3-web-and-burp/READ
 
 - [ ] Each topic has five short answers in notes.md.
 - [ ] I can explain three topics and their fixes aloud, without notes.
-- [ ] The deliverable `reporting-kit/` exists: a report template, one finished report, and a disclosure mail template.
+- [ ] The deliverable: one finished report, written with [reporting-kit/](../reporting-kit/README.md).

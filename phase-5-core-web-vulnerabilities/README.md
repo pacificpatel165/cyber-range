@@ -1,6 +1,6 @@
 # Phase 5: Core web vulnerabilities (Weeks 30 to 48)
 
-**Status: placeholder.** This page names the topics and where to learn them. It has no lessons. Keep your own notes in [notes.md](notes.md).
+**Status: theory ready, no lab.** Start with [concepts.md](concepts.md), then practise at the places below. Keep your own notes in [notes.md](notes.md).
 
 ---
 

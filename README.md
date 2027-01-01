@@ -40,11 +40,12 @@ Cyber-Range/
   phase-7-password-security/
   phase-8-ai-assisted-testing/
   phase-9-reporting-and-disclosure/
-  phase-10-capstone/   placeholders: topics and where to learn them
+  phase-10-capstone/   Phases 4 to 10: the theory, and where to practise
   templates/        the keyboard-first file templates every week uses
   ai-security/      attacking and testing AI systems (own week numbers, starts with garak)
   recon-toolkit/    Phase 1 deliverable: scan, report and compare your lab targets
   osint-defense/    Phase 2 deliverable: check what you give away, and stop it
+  reporting-kit/    Phase 9: report and mail templates, and a CVSS 3.1 calculator
   tools/            check_repo.py: broken links, anchors, scripts. run-tests.sh: all tests
   labs/             reusable docker-compose + helper scripts (the targets live here)
   docs/             how-to-use, the full phase map, the certification map

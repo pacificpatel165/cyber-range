@@ -43,18 +43,18 @@ _Deliverable: `osint-defense/` (built and tested). Still yours to add: `osint-de
 
 _No lessons in this repo for Phase 3. Start with `phase-3-web-and-burp/README.md`. Deliverable: a short report on your three best labs._
 
-## Phases 4 to 10 — topic lists (learn elsewhere, notes here)
+## Phases 4 to 10 — theory here, practice elsewhere
 | Weeks | Phase | Status | Deliverable |
 | --- | --- | --- | --- |
-| 25–29 | [Phase 4: Automation and vulnerability scanning](phase-4-automation-and-scanning/README.md) | Placeholder, not started | `vuln-pipeline/` |
-| 30–48 | [Phase 5: Core web vulnerabilities](phase-5-core-web-vulnerabilities/README.md) | Placeholder, not started | `secure-web-lab/` |
-| 49–60 | [Phase 6: Network and infrastructure](phase-6-network-and-infrastructure/README.md) | Placeholder, not started | `infra-attack-lab/` |
-| 61–64 | [Phase 7: Password security](phase-7-password-security/README.md) | Placeholder, not started | `password-security.md` |
-| 65–68 | [Phase 8: Using AI to help you test](phase-8-ai-assisted-testing/README.md) | Placeholder, not started | `ai-in-security/` |
-| 69–72 | [Phase 9: Reporting, disclosure and routine](phase-9-reporting-and-disclosure/README.md) | Placeholder, not started | `reporting-kit/` |
-| 73–80 | [Phase 10: Capstone, ready for interviews](phase-10-capstone/README.md) | Placeholder, not started | `pentest-capstone/` |
+| 25–29 | [Phase 4: Automation and vulnerability scanning](phase-4-automation-and-scanning/README.md) | Theory ready, not started | `vuln-pipeline/` |
+| 30–48 | [Phase 5: Core web vulnerabilities](phase-5-core-web-vulnerabilities/README.md) | Theory ready, not started | `secure-web-lab/` |
+| 49–60 | [Phase 6: Network and infrastructure](phase-6-network-and-infrastructure/README.md) | Theory ready, not started | `infra-attack-lab/` |
+| 61–64 | [Phase 7: Password security](phase-7-password-security/README.md) | Theory ready, not started | `password-security.md` |
+| 65–68 | [Phase 8: Using AI to help you test](phase-8-ai-assisted-testing/README.md) | Theory ready, not started | `ai-in-security/` |
+| 69–72 | [Phase 9: Reporting, disclosure and routine](phase-9-reporting-and-disclosure/README.md) | Theory and exercises ready, not started | `reporting-kit/` |
+| 73–80 | [Phase 10: Capstone, ready for interviews](phase-10-capstone/README.md) | Theory ready, not started | `pentest-capstone/` |
 
-_Each page lists the topics, where to learn them, and a tick column._
+_Read `concepts.md` in each folder first. The README beside it lists where to practise._
 
 ## AI security track (runs beside the phases)
 | Week | Topic | Status | Win logged? | Date |
