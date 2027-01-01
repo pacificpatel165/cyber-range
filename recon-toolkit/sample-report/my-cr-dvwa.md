@@ -40,3 +40,16 @@ Address 172.19.0.2 · started 2027-01-01T14:36:43+00:00 · word list common.txt 
 | /phpinfo.php | 302 | 0 |  |
 | /robots.txt | 200 | 26 |  |
 | /server-status | 403 | 295 |  |
+
+## Summary
+I tested one training web server in my own lab. I found 5 problems and fixed 1.
+The most serious one left is ..because
+
+## Proof of the fix
+Before: /config, /docs and /external listed their files.
+After switching off directory listing: they no longer do. Port 80 is still open.
+
+## Not tested
+- Pages behind the login
+- UDP ports
+- Pages that are not in the word list, such as setup.php

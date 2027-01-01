@@ -19,9 +19,11 @@ SECRETS = {
     "Google API key": re.compile(r"\bAIza[\w-]{35}"),
     "Groq API key": re.compile(r"\bgsk_[A-Za-z0-9]{40,}"),
 }
+# name:password@server inside a link, for example a database address. ${VARIABLES} and <placeholders> are fine.
+LOGIN = re.compile(r"\b[a-z][a-z0-9+.-]*://[^\s:/@'\"<>]+:([^\s@/'\"<>${}]{3,}@[\w.-]+)", re.I)
 EMAIL = re.compile(r"(?<![\w.+-])\w[\w.+-]*@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}")
 PHONE = re.compile(r"(?<![\w.])\+91[ -]?[6-9]\d{4}[ -]?\d{5}(?!\d)")
-HARMLESS = re.compile(r"(^git@[\w.-]+|@pytest\.[\w.]+|@users\.noreply\.github\.com|[@.]example(\.(com|org|net))?|\.(test|invalid|local))$", re.I)
+HARMLESS = re.compile(r"(^git@[\w.-]+|@pytest\.[\w.]+|@(?:openssh\.com|libssh\.org)|(?:^|\+)(?:no-?reply)@(?:github|anthropic)\.com|@[\w.-]+\.(?:png|jpe?g|gif|svg|webp)|@users\.noreply\.github\.com|[@.]example(\.(com|org|net))?|\.(test|invalid|local))$", re.I)
 
 
 def mask(text):
@@ -53,6 +55,8 @@ def look(author_lines, patch):
         if not line.startswith("+"):
             continue
         hits = [(kind, m[0]) for kind, rx in SECRETS.items() for m in rx.finditer(line)]
+        hits += [("login in link", m[1]) for m in LOGIN.finditer(line)]
+        line = LOGIN.sub(" ", line)                # or the password would look like an email address
         hits += [("email", m[0]) for m in EMAIL.finditer(line) if personal(m[0])]
         hits += [("phone", m[0]) for m in PHONE.finditer(line)]
         for kind, value in hits:
@@ -82,6 +86,8 @@ def main(repos):
             print(f"  {kind:<14} {mask(value):<28} first seen in {path}")
         for f in sorted(set(env)):
             print(f"  .env file      {f} was committed once. Check what was in it")
+        if any(kind == "login in link" for kind, _ in found):
+            print("  -> Open those lines. An invented example is fine. A real password must be changed now.")
         secret = bool(env) or any(kind in SECRETS for kind, _ in found)
         if secret:
             print("  -> Change these secrets now. Deleting the file is not enough: history keeps it.")

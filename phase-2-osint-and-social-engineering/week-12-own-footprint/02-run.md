@@ -57,7 +57,7 @@ done
 ```
 > ✅ **You should see** something like `commit email   so***@...   on 27 commits` for a repo. Values are masked, so you can share the output.
 
-The tool reads the **whole history**, not just today's files: every line that was ever added. It looks for email addresses, Indian phone numbers, keys and `.env` files.
+The tool reads the **whole history**, not just today's files: every line that was ever added. It looks for email addresses, Indian phone numbers, keys, `.env` files, and a `login in link`, which is a password inside an address such as `postgresql://name:password@server`. For that last one, open the line: an invented example is fine, a real password must be changed.
 
 > ⚠️ **If it finds a key or a token:** change that key **now**, at the provider. Deleting the file does not help, because the history keeps it.
 

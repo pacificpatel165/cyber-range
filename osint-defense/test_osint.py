@@ -30,6 +30,17 @@ class Repo(unittest.TestCase):
         self.assertEqual({k for k, _ in found}, {"GitHub token", "email"})
         self.assertEqual(len(found), 2)
 
+    def test_a_database_login_is_not_called_an_email(self):
+        link = "postgres" + "ql://app:" + "Sup3rS3cret@db.host" + ".zz/main"     # split, like the key above
+        _, found = repo_leaks.look("", f"+++ b/DEPLOY.md\n+DATABASE_URL={link}\n+DATABASE_URL=postgresql://app:${{PW}}@db.host.zz/main\n")
+        self.assertEqual(list(found), [("login in link", "Sup3rS3cret@db.host.zz")])
+        self.assertEqual(repo_leaks.mask("Sup3rS3cret@db.host.zz"), "Su***@db.host.zz")
+
+    def test_names_that_only_look_like_addresses(self):
+        for text in ("aes256-gcm@openssh.com", "curve25519-sha256@libssh.org", "nasa-logo@2x.png", "noreply@github.com"):
+            self.assertFalse(repo_leaks.personal(text), text)
+        self.assertTrue(repo_leaks.personal(f"reply@{R}"))
+
     def test_values_are_masked(self):
         self.assertEqual(repo_leaks.mask(f"someone@{R}"), f"so***@{R}")
         self.assertNotIn("secretpart", repo_leaks.mask("gsk_secretpart"))

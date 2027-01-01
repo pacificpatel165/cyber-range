@@ -28,7 +28,7 @@ _Deliverable: `recon-toolkit/`, with your own report in `sample-report/my-cr-dvw
 ## Phase 2 — OSINT & social engineering (the defender's side)
 | Week | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |
-| 12 | Your own footprint: what your repos and searches tell strangers, and the fix | Not started | — | — |
+| 12 | Your own footprint: what your repos and searches tell strangers, and the fix | In progress (A to C done) | Yes (all repos checked: no keys found; next commits carry the private address) | 2027-01-01 |
 | 13 | Hidden data in photos and documents: find it, clean it, check again | Not started | — | — |
 | 14 | Mail in your name: SPF, DKIM and DMARC, from weak to strong | Not started | — | — |
 | 15 | Phishing triage: six mails, and the one no tool can catch | Not started | — | — |
