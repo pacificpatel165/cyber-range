@@ -66,7 +66,7 @@ services:
     image: bkimminich/juice-shop:latest
     container_name: cr-juice
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${JUICE_PORT:-3000}:3000"   # range-up.sh picks 3300 if 3000 is taken (for example by Grafana)
     networks:
       - range_net
     restart: unless-stopped

@@ -43,6 +43,8 @@ bash labs/range-up.sh
 bash labs/attack.sh          # this window is now Kali
 ```
 
+> **`ports are not available ... 3000`?** Another program uses that port, often Grafana. `range-up.sh` now picks 3300 by itself. In Kali nothing changes: the target is still `cr-juice:3000`.
+
 ### A2. Check the tools and run the tests
 **Kali:**
 ```bash
@@ -134,6 +136,8 @@ Now compare with what you found **by hand**. This is how you test a tool.
 ## Part C: fix one finding and prove it (~10 min)
 
 ### C1. Turn off directory listing
+> ⚠️ **Wait** until the scan in Part B has printed its report line. The first scan is your "before" picture. If you fix the target while it runs, there is no clean "before", and the diff shows nothing.
+
 **WSL** (the second tab, not Kali):
 ```bash
 docker exec cr-dvwa a2dismod -f autoindex

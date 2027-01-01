@@ -4,8 +4,11 @@
 #   (2) they are bound to loopback (127.0.0.1) only — NOT exposed to your LAN.
 set -uo pipefail
 
+JUICE_PORT=$(docker port cr-juice 3000/tcp 2>/dev/null | head -1 | sed 's/.*://')
+JUICE_PORT=${JUICE_PORT:-3000}
+
 echo "== (1) Reachable from host =="
-for url in "http://127.0.0.1:8080/" "http://127.0.0.1:3000/"; do
+for url in "http://127.0.0.1:8080/" "http://127.0.0.1:$JUICE_PORT/"; do
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$url" || true)
   printf "  %-30s HTTP %s\n" "$url" "${code:-000}"
 done
@@ -29,7 +32,7 @@ done
 
 echo
 echo "== Host listeners (confirm 127.0.0.1, not 0.0.0.0) =="
-ss -tlnp 2>/dev/null | grep -E ':8080|:3000' || echo "  (ss not available — check 'docker port' output above)"
+ss -tlnp 2>/dev/null | grep -E ":8080|:$JUICE_PORT" || echo "  (ss not available — check 'docker port' output above)"
 
 echo
 if [ "$fail" -eq 0 ]; then
