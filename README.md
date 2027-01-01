@@ -57,7 +57,7 @@ Cyber-Range/
 **See it → run it → own it → fix it → detect it.** You learn the attack so you can design the defence — that half (the fix + the detection) is what makes this more than a hacking course.
 
 ## Rules of engagement — non-negotiable
-You attack **only** systems you own or platforms that grant written permission: your own WSL2 + Docker lab, the deliberately-vulnerable apps you deploy from `labs/`, and PortSwigger Web Security Academy / TryHackMe / Hack The Box / VulnHub. **Never** scan or attack your employer's network, your Internet Service Provider (ISP), or any public Internet Protocol (IP) address you don't own. Isolate lab targets on a Docker network with no route out; snapshot before each sitting. The full rules live in `phase-0-range-setup/week-01-scope-and-rules/`.
+You attack **only** systems you own or platforms that grant written permission: your own WSL2 + Docker lab, the deliberately-vulnerable apps you deploy from `labs/`, and PortSwigger Web Security Academy / TryHackMe / Hack The Box / VulnHub. **Never** scan or attack your employer's network, your Internet Service Provider (ISP), or any public Internet Protocol (IP) address you don't own. Keep lab target ports bound to `127.0.0.1`, so nobody else can reach them; snapshot before each sitting. The full rules live in `phase-0-range-setup/week-01-scope-and-rules/`.
 
 ## Environment
 Ubuntu (WSL2) + Docker as the base; Kali for tooling. You already run this for cyber-forge — `Cyber-Range` reuses it. See `docs/how-to-use.md`.

@@ -21,7 +21,8 @@ Me (Prashant), on equipment I own, for the purpose of learning offensive securit
 - Any bug-bounty target outside that program's written scope and rules.
 
 ## How I keep it safe
-- Lab targets run on an **isolated Docker network** (`internal: true`) with ports bound to `127.0.0.1` — no route out, not exposed on my LAN.
+- Lab targets run on their own Docker network, with ports bound to `127.0.0.1` only. Nobody on my LAN (Local Area Network) or the internet can reach them. I prove it with `bash labs/range-check.sh`.
+- The targets themselves **can** reach the internet, because the network is a normal bridge. I accept that risk for the stock training images. Week 3's deep dive shows a design with no way out.
 - VMs run on a **host-only** network. I **snapshot** before each sitting.
 - I don't store real credentials or real personal data in lab targets.
 - If I'm ever unsure whether something is in scope, the answer is **no** until I have it in writing.
