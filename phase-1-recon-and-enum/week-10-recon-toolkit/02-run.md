@@ -49,7 +49,7 @@ bash labs/attack.sh          # this window is now Kali
 python3 recon-toolkit/recon.py check
 python3 recon-toolkit/test_recon.py
 ```
-> ✅ **You should see** a path for `nmap` and `ffuf`, the word list, the scope `cr-dvwa, cr-juice`, and then `Ran 18 tests` and `OK`.
+> ✅ **You should see** a path for `nmap` and `ffuf`, the word list, the scope (`cr-dvwa`, `cr-juice` and `cr-mystery`, next week's target), and then `Ran 18 tests` and `OK`.
 
 The tests need no targets. They use fake answers, so they still work on a plane.
 

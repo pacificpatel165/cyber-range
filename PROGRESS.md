@@ -21,7 +21,7 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 | 08 | Web content discovery (ffuf/gobuster + SecLists) | Done | Yes (`/ftp` open dir + `/rest` API on juice; `php.ini` on dvwa; ffuf JSON loot) | 2026-10-26 |
 | 09 | Passive recon / DNS / subdomains | Not started | — | — |
 | 10 | Recon toolkit: automate Weeks 5 to 8, then prove a fix with a diff | Not started | — | — |
-| 11 | Catch-up / TryHackMe room | _(later)_ | — | — |
+| 11 | Mystery box: the Phase 1 exam, five flags and a retest | Not started | — | — |
 
 _Deliverable: `recon-toolkit/` (built and tested). Still yours to add: `sample-report/my-cr-dvwa.md`, from Week 10 Part E._
 

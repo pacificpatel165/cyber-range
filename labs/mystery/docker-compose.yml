@@ -1,0 +1,27 @@
+# Week 11 mystery target. Start it with:  bash labs/mystery-up.sh
+# No ports are published, so only containers on the lab network can reach it.
+name: cr-mystery
+
+networks:
+  range_net:
+    name: cr_range_net
+    external: true          # made by range-up.sh
+
+services:
+  mystery:
+    image: python:3.13-alpine
+    container_name: cr-mystery
+    command: ["python3", "-B", "/box.py"]
+    environment:
+      MYSTERY_FIXED: "${MYSTERY_FIXED:-0}"
+    volumes:
+      - ./box.py:/box.py:ro
+    networks: [range_net]
+    user: "65534:65534"     # nobody
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"   # lets "nobody" open port 161
+    mem_limit: 96m
+    pids_limit: 200

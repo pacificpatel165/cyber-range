@@ -157,6 +157,25 @@ def week10():
     return s.out()
 
 
+def week11():
+    s = Svg(960, 560, "Unknown target: the loop, and what to try when stuck", "A loop of four steps: find doors, ask who is there, look inside, write it down. Below it, four signs of being stuck and the next thing to try.")
+    steps = [("1. Find doors", "all TCP, top UDP", "nmap", BLUE), ("2. Ask who is there", "listen, then ask", "nc, curl, nmap -sV", BLUE), ("3. Look inside", "pages, headers, files", "curl, ffuf", PURPLE), ("4. Write it down", "evidence and fix", "my-findings.md", GREEN)]
+    for i, (h, a, b, c) in enumerate(steps):
+        x = 32 + i * 232
+        s.card(x, 80, 200, 96, c, h, [a, b])
+        if i: s.arrow(x - 30, 128, x - 3, 128)
+    s.b.append(f'<path d="M828 178V212H132" fill="none" stroke="{INK}" stroke-width="3.5"/>'); s.arrow(132, 212, 132, 180)
+    s.text(480, 204, "next door, until none is left", 17, INK, mid=True)
+    s.text(32, 262, "Stuck? Find your sign.", 20, INK, True)
+    rows = [("Only one or two ports", "Did you scan all of them? And the other protocol?"), ("nmap says unknown", "Connect by hand and listen. Then ask in HTTP."), ("Every path answers 200", "Compare sizes, not status codes."), ("The tool found nothing more", "Ask: what does this tool not check?")]
+    for i, (a, b) in enumerate(rows):
+        y = 280 + i * 66
+        s.box(32, y, 330, 54, "#fbe3e0", RED); s.text(197, y + 34, a, 18, INK, True, True)
+        s.arrow(366, y + 27, 406, y + 27)
+        s.box(410, y, 518, 54, "#e9f6ee", GREEN); s.text(669, y + 34, b, 18, INK, mid=True)
+    return s.out()
+
+
 def ai_week01():
     s = Svg(960, 520, "Orders and data share one channel", "The task and untrusted text join into one prompt. The model may do the task or obey the planted order, and garak scores the reply.")
     s.card(32, 76, 270, 88, GREEN, "Your task", ["Translate this into French"])

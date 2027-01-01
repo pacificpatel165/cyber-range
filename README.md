@@ -24,7 +24,7 @@ Cyber-Range/
     week-08-content-discovery/
     week-09-passive-recon/
     week-10-recon-toolkit/
-    (week 11 next)
+    week-11-mystery-box/
   ...
   templates/        the keyboard-first file templates every week uses
   ai-security/      attacking and testing AI systems (own week numbers, starts with garak)

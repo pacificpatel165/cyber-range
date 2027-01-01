@@ -65,4 +65,4 @@ It is the step from typing `show` commands on one router to a **network manageme
 ATT&CK techniques: [T1046 Network Service Discovery](https://attack.mitre.org/techniques/T1046/) and [T1595.003 Wordlist Scanning](https://attack.mitre.org/techniques/T1595/003/).
 
 ## Scope guard
-An automated scanner makes a wrong target easy, so the limit is in the code. A target must be **named in `scope.txt`** and must **resolve to a private address**. One bad name stops the whole command. Never remove this check to "just try something".
+This week: `cr-dvwa` and `cr-juice` only. An automated scanner makes a wrong target easy, so the limit is in the code. A target must be **named in `scope.txt`** and must **resolve to a private address**. One bad name stops the whole command. Never remove this check to "just try something".
