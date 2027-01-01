@@ -20,16 +20,17 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 | 07 | Service enumeration drill | Done | Yes (profiled cr-dvwa + cr-juice; found open CORS + `ppp?` ID gap) | 2026-10-24 |
 | 08 | Web content discovery (ffuf/gobuster + SecLists) | Done | Yes (`/ftp` open dir + `/rest` API on juice; `php.ini` on dvwa; ffuf JSON loot) | 2026-10-26 |
 | 09 | Passive recon / DNS / subdomains | Not started | — | — |
-| 10 | Automate the recon (your automation spine) | _(later)_ | — | — |
+| 10 | Recon toolkit: automate Weeks 5 to 8, then prove a fix with a diff | Not started | — | — |
 | 11 | Catch-up / TryHackMe room | _(later)_ | — | — |
 
-_Deliverable: `recon-toolkit/` (your automated recon script + a sample report)._
+_Deliverable: `recon-toolkit/` (built and tested). Still yours to add: `sample-report/my-cr-dvwa.md`, from Week 10 Part E._
 
 ## AI security track (runs beside the phases)
 | Week | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |
 | AI 01 | garak: first LLM scan, a fix, and a re-scan (`ai-security/week-01-garak-first-scan/`) | Done | Yes (50 prompts each: no rule 29, rule 1 40, rule 2 37 got through; neither prompt rule helped) | 2026-12-30 |
 | AI 02 | Poisoned notes: attack NetMind-AI, prompt fix against code fix (`ai-security/week-02-netmind-poisoned-notes/`) | Done | Yes (false approval repeated: no defence 10 of 10, prompt warning 6, code check 0; fix merged in NetMind-AI, 73 tests and a live Chroma check pass) | 2026-12-30 |
+| AI 03 | Your first garak contribution: probes that ignore the prompt cap (`ai-security/week-03-garak-contribution/`) | Not started | — | — |
 
 ## The phase map
 Full plan: `docs/phase-map.md` (and the "Ethical Hacking — Daily Practical Track" doc in the Cyber-Security project). Ten phases, ~80 weeks, foundations → placement-ready capstone.

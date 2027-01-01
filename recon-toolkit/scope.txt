@@ -1,0 +1,4 @@
+# Targets this toolkit may scan. One name per line. Anything else is refused.
+# Add a name only if you own the machine or hold written permission to test it.
+cr-dvwa
+cr-juice

@@ -138,6 +138,25 @@ def week09():
     return s.out()
 
 
+def week10():
+    s = Svg(960, 560, "One command, five steps, one honest answer", "A scope check comes first. Four scan steps feed one saved run. The report and the diff read that run. Failed steps are kept as unknown.")
+    s.card(32, 80, 896, 68, INK, "Scope guard: name in scope.txt AND a private address", ["anything else is refused before the first packet"])
+    steps = [("1. Ports", "nmap -p-", "which doors", BLUE), ("2. Services", "nmap -sV", "who is behind", BLUE), ("3. Web profile", "HTTP request", "headers, cookies", PURPLE), ("4. Content", "ffuf", "hidden paths", PURPLE)]
+    for i, (h, tool, got, c) in enumerate(steps):
+        x = 32 + i * 232
+        s.card(x, 184, 200, 96, c, h, [tool, got])
+        if i: s.arrow(x - 30, 232, x - 3, 232)
+        s.arrow(x + 100, 282, x + 100, 324, c)
+    s.arrow(132, 150, 132, 181)
+    s.box(32, 328, 896, 74, SOFT, INK)
+    s.text(480, 358, "One saved run (JSON)", 19, INK, True, True)
+    s.text(480, 386, "answers, and for every step:  ok  or  failed + reason", 17, INK, mid=True)
+    s.arrow(250, 404, 250, 436, GREEN); s.arrow(710, 404, 710, 436, GREEN)
+    s.card(32, 440, 436, 92, GREEN, "Report", ["finding, evidence, fix", "failed steps shown first"])
+    s.card(492, 440, 436, 92, GREEN, "Diff with the last run", ["+ new     - gone     ~ changed", "? unknown: a step failed"])
+    return s.out()
+
+
 def ai_week01():
     s = Svg(960, 520, "Orders and data share one channel", "The task and untrusted text join into one prompt. The model may do the task or obey the planted order, and garak scores the reply.")
     s.card(32, 76, 270, 88, GREEN, "Your task", ["Translate this into French"])

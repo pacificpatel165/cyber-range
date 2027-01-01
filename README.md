@@ -23,10 +23,12 @@ Cyber-Range/
     week-07-service-enumeration/
     week-08-content-discovery/
     week-09-passive-recon/
-    (weeks 10-11 next)
+    week-10-recon-toolkit/
+    (week 11 next)
   ...
   templates/        the keyboard-first file templates every week uses
   ai-security/      attacking and testing AI systems (own week numbers, starts with garak)
+  recon-toolkit/    Phase 1 deliverable: scan, report and compare your lab targets
   tools/            check_repo.py: finds broken links, anchors and scripts
   labs/             reusable docker-compose + helper scripts (the targets live here)
   docs/             how-to-use + the full phase map
