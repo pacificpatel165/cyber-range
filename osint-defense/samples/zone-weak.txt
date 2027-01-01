@@ -1,0 +1,4 @@
+# Invented records for a company that is easy to fake
+northgate.example         MX   10 mail.northgate.example.
+northgate.example         TXT  "v=spf1 include:_spf.mailhost.example include:_spf.newsletter.example ~all"
+_dmarc.northgate.example  TXT  "v=DMARC1; p=none; pct=100"

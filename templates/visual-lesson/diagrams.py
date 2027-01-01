@@ -176,6 +176,92 @@ def week11():
     return s.out()
 
 
+def week12():
+    s = Svg(960, 560, "How you become public, and what you can still change", "Four sources of personal details, what each gives away, and how well it can be removed.")
+    rows = [("Git history", "name, email, working hours", "Hard: copies exist", RED), ("Other people's pages", "events, forums, data leaks", "Sometimes: ask them", BROWN), ("Documents you sent", "phone, address, old employers", "Partly: replace it", BROWN), ("Profiles and posts", "photo, places, friends, dates", "Yes: today", GREEN)]
+    s.text(157, 92, "Where", 19, INK, True, True); s.text(473, 92, "What a stranger learns", 19, INK, True, True); s.text(795, 92, "Can you take it back?", 19, INK, True, True)
+    for i, (a, b, c, col) in enumerate(rows):
+        y = 108 + i * 88
+        s.box(32, y, 250, 70, INK); s.text(157, y + 42, a, 19, "#fff", True, True)
+        s.arrow(286, y + 35, 318, y + 35)
+        s.box(322, y, 302, 70, SOFT, MUT); s.text(473, y + 42, b, 18, INK, mid=True)
+        s.arrow(628, y + 35, 660, y + 35)
+        s.box(664, y, 264, 70, "#fff", col); s.text(796, y + 42, c, 18, col, True, True)
+    s.box(32, 472, 896, 62, "#e9f6ee", GREEN); s.text(480, 498, "The goal is not to vanish. The goal is that YOU decide.", 19, INK, True, True)
+    s.text(480, 522, "Keep: name, skills, projects, city.   Never: home address, date of birth, ID numbers.", 16, INK, mid=True)
+    return s.out()
+
+
+def week13():
+    s = Svg(960, 560, "One file tells two stories", "A photo and a document. The visible part is harmless. The hidden part shows a place, people and a server name.")
+    cols = [(32, BLUE, "new-warehouse.jpg", "a picture of a building", [("Place", "28.6129, 77.2295"), ("Person", "Vikram Shah"), ("Device", "TRAIN-0042")], "The gate can clean a copy"),
+            (488, PURPLE, "price-list.docx", "a list of prices", [("Author", "asha.rao"), ("Editor", "vikram.shah"), ("Template", "FS-DEL-02 (a server)")], "Clean it in its own program")]
+    for x, c, name, see, rows, foot in cols:
+        s.box(x, 76, 440, 46, c); s.text(x + 220, 106, name, 19, "#fff", True, True)
+        s.box(x, 126, 440, 74, "#fff", c); s.text(x + 220, 154, "What you see", 16, MUT, mid=True); s.text(x + 220, 182, see, 19, INK, True, True)
+        s.box(x, 212, 440, 232, "#fbe3e0", RED, dash="10 8"); s.text(x + 220, 242, "What travels with it", 17, RED, True, True)
+        for i, (a, b) in enumerate(rows):
+            y = 258 + i * 60
+            s.box(x + 16, y, 408, 50, "#fff"); s.text(x + 32, y + 32, a, 17, MUT); s.text(x + 150, y + 32, b, 18, INK, True, mono=True)
+        s.box(x, 458, 440, 44, "#e9f6ee", GREEN); s.text(x + 220, 486, foot, 18, GREEN, True, True)
+    s.text(480, 536, "Your eyes check the rest: a badge, a screen, a street sign.", 18, INK, True, True)
+    return s.out()
+
+
+def week14():
+    s = Svg(960, 560, "From: the boss.  Is it true?", "A mail arrives. The receiver asks SPF and DKIM, then DMARC compares both with the visible From line and applies the owner's policy.")
+    s.card(32, 92, 210, 104, INK, "A mail arrives", ["From: boss@", "northgate.example"])
+    s.card(312, 76, 270, 70, BLUE, "SPF", ["may this server send?"]); s.card(312, 158, 270, 70, BLUE, "DKIM", ["is the signature good?"])
+    s.arrow(244, 130, 308, 116, BLUE); s.arrow(244, 160, 308, 193, BLUE)
+    s.card(654, 92, 274, 130, PURPLE, "DMARC", ["does one of them match", "the From line you SEE?"])
+    s.arrow(584, 116, 650, 138, PURPLE); s.arrow(584, 193, 650, 174, PURPLE)
+    s.arrow(791, 226, 791, 268)
+    s.text(420, 260, "No match? The owner's record decides:", 18, INK, True)
+    for i, (a, b, c, col) in enumerate([("p=none", "delivered", "only watched", RED), ("p=quarantine", "spam folder", "half way", BROWN), ("p=reject", "refused", "protected", GREEN)]):
+        x = 32 + i * 304
+        s.box(x, 276, 288, 104, "#fff", col); s.text(x + 144, 310, a, 20, col, True, True, True); s.text(x + 144, 338, b, 18, INK, True, True); s.text(x + 144, 362, c, 16, MUT, mid=True)
+    s.box(32, 402, 896, 130, "#fbe3e0", RED); s.text(480, 434, "What these records do NOT stop", 19, RED, True, True)
+    s.text(256, 468, "A look-alike name", 18, INK, True, True); s.text(256, 496, "northqate.example", 18, INK, mid=True, mono=True)
+    s.text(704, 468, "A stolen, real account", 18, INK, True, True); s.text(704, 496, "every check passes", 18, INK, mid=True)
+    return s.out()
+
+
+def week15():
+    s = Svg(960, 560, "Three questions for a strange mail", "First ask if the identity is real, then if it asks for money, an account, a password or a code. If so, call back on a known number.")
+    s.card(32, 84, 270, 92, INK, "1. Who really sent it?", ["read after the @, letter by letter", "only your own server's result"])
+    s.card(345, 84, 270, 92, INK, "2. Where does it lead?", ["link text against real target", "attachment type"])
+    s.card(658, 84, 270, 92, INK, "3. What does it want?", ["money, new account,", "password or code?"])
+    s.arrow(304, 130, 341, 130); s.arrow(617, 130, 654, 130)
+    s.arrow(167, 178, 167, 228, RED); s.arrow(480, 178, 480, 228, RED); s.arrow(793, 178, 793, 228, BROWN)
+    s.text(182, 208, "wrong", 16, RED, True); s.text(495, 208, "wrong", 16, RED, True); s.text(808, 208, "yes", 16, BROWN, True)
+    s.card(32, 232, 583, 84, RED, "Report it. Do not click, do not answer.", ["then tell your colleagues: others got it too"])
+    s.card(658, 232, 270, 84, BROWN, "Call back", ["the number you already have"])
+    s.box(32, 342, 896, 190, SOFT)
+    s.text(480, 374, "Why question 3 is needed even when 1 and 2 look perfect", 19, INK, True, True)
+    for x, c, a, rows in [(56, GREEN, "Fake identity", ["wrong name, failed checks", "tools and eyes find it"]), (492, RED, "Stolen real account", ["right name, all checks pass", "ONLY the call back finds it"])]:
+        s.box(x, 392, 412, 120, "#fff", c); s.text(x + 206, 424, a, 19, c, True, True)
+        for i, t in enumerate(rows): s.text(x + 206, 454 + i * 30, t, 18, INK, i == 1, True)
+    return s.out()
+
+
+def week16():
+    s = Svg(960, 560, "Small facts, one story, one cheap break", "Public facts from four sources join into a believable request. A call-back rule breaks the chain even if every fact stays public.")
+    facts = [("Team page", "who decides"), ("A post", "who is away, and when"), ("A document", "how names are built"), ("DNS record", "fakes are delivered")]
+    for i, (a, b) in enumerate(facts):
+        y = 84 + i * 84
+        s.card(32, y, 264, 68, BLUE, a, [b]); s.arrow(300, y + 34, 372, 208 + i * 14, BLUE)
+    s.card(378, 168, 220, 120, BROWN, "One story", ["right person, right day,", "right name, no one", "to ask"])
+    s.arrow(602, 228, 690, 228, RED)
+    s.card(696, 180, 232, 96, RED, "Money leaves", ["and it looked normal"])
+    s.box(630, 120, 26, 216, GREEN, r=6); s.text(643, 106, "THE RULE", 18, GREEN, True, True)
+    s.text(643, 362, "call back + two people", 18, GREEN, True, True)
+    s.text(480, 448, "Three answers to a public fact", 19, INK, True, True)
+    for i, (a, b) in enumerate([("Remove it", "if nobody copied it yet"), ("Change the thing", "if the record stays for good"), ("Make a rule", "works against unknown leaks too")]):
+        x = 32 + i * 304
+        s.box(x, 464, 288, 72, "#e9f6ee", GREEN); s.text(x + 144, 494, a, 19, GREEN, True, True); s.text(x + 144, 520, b, 16, INK, mid=True)
+    return s.out()
+
+
 def ai_week01():
     s = Svg(960, 520, "Orders and data share one channel", "The task and untrusted text join into one prompt. The model may do the task or obey the planted order, and garak scores the reply.")
     s.card(32, 76, 270, 88, GREEN, "Your task", ["Translate this into French"])

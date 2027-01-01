@@ -1,0 +1,18 @@
+Return-Path: <meera@papermills.example>
+Authentication-Results: mx.northgate.example; spf=pass smtp.mailfrom=papermills.example; dkim=pass header.d=papermills.example; dmarc=pass header.from=papermills.example
+From: "Meera, Paper Mills Ltd" <meera@papermills.example>
+To: accounts@northgate.example
+Subject: Delivery note for order 2281
+Date: Mon, 04 Jan 2027 09:12:00 +0530
+Message-ID: <training-2@samples.example>
+X-Training-Sample: yes
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Your order 2281 leaves our warehouse on Thursday. The driver will call the front desk.
+
+Regards,
+Meera
+

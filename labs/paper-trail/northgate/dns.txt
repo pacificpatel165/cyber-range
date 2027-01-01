@@ -1,0 +1,4 @@
+# Public DNS records, saved with dig
+northgate.example         MX   10 mail.northgate.example.
+northgate.example         TXT  "v=spf1 include:_spf.mailhost.example ~all"
+_dmarc.northgate.example  TXT  "v=DMARC1; p=none"

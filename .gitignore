@@ -27,3 +27,6 @@ __pycache__/
 # Sync helper (Windows side) and the delivery dropbox
 sync-from-windows.sh
 Claude outputs/
+
+# Your own audit results (Phase 2). Personal: never commit
+osint-defense/private/

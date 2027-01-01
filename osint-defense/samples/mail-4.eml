@@ -1,0 +1,17 @@
+Return-Path: <it@northgate.example>
+Authentication-Results: mx.northgate.example; spf=pass smtp.mailfrom=northgate.example; dkim=pass header.d=northgate.example; dmarc=pass header.from=northgate.example
+From: "IT Service Desk" <it@northgate.example>
+To: accounts@northgate.example
+Subject: Planned maintenance on Saturday
+Date: Mon, 04 Jan 2027 09:12:00 +0530
+Message-ID: <training-4@samples.example>
+X-Training-Sample: yes
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello all,
+
+Mail will be offline on Saturday from 22:00 to 23:00. You do not need to do anything.
+
+IT Service Desk
+

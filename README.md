@@ -25,10 +25,17 @@ Cyber-Range/
     week-09-passive-recon/
     week-10-recon-toolkit/
     week-11-mystery-box/
+  phase-2-osint-and-social-engineering/
+    week-12-own-footprint/
+    week-13-hidden-data/
+    week-14-mail-domain-defence/
+    week-15-phishing-triage/
+    week-16-paper-trail/
   ...
   templates/        the keyboard-first file templates every week uses
   ai-security/      attacking and testing AI systems (own week numbers, starts with garak)
   recon-toolkit/    Phase 1 deliverable: scan, report and compare your lab targets
+  osint-defense/    Phase 2 deliverable: check what you give away, and stop it
   tools/            check_repo.py: finds broken links, anchors and scripts
   labs/             reusable docker-compose + helper scripts (the targets live here)
   docs/             how-to-use + the full phase map

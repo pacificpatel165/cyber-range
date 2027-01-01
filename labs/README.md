@@ -9,6 +9,7 @@ Reusable targets, the attacker box, and helpers. Stand these up once (Phase 0, W
 | `range-up.sh` / `range-down.sh` | Start (build) / stop the range and print how to reach everything |
 | `attack.sh` | Drop into the attacker box (`docker exec -it cr-attacker bash`) |
 | `mystery-up.sh` / `mystery-down.sh` | Start / stop `cr-mystery`, the Week 11 exam target. It publishes no ports. `mystery/box.py` is a spoiler |
+| `paper-trail/` | The Week 16 case: public material of an invented company. `case.py` is a spoiler |
 | `range-check.sh` | Prove the targets are reachable from the host **and** bound to `127.0.0.1` only (not your LAN) |
 
 Targets added in later phases (crAPI, Metasploitable) get their own files here when you reach them.

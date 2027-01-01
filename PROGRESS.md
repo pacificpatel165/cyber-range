@@ -25,6 +25,17 @@ _Status values: Not started / In progress / Done. "Win logged?" = did you drop t
 
 _Deliverable: `recon-toolkit/` (built and tested). Still yours to add: `sample-report/my-cr-dvwa.md`, from Week 10 Part E._
 
+## Phase 2 — OSINT & social engineering (the defender's side)
+| Week | Topic | Status | Win logged? | Date |
+| --- | --- | --- | --- | --- |
+| 12 | Your own footprint: what your repos and searches tell strangers, and the fix | Not started | — | — |
+| 13 | Hidden data in photos and documents: find it, clean it, check again | Not started | — | — |
+| 14 | Mail in your name: SPF, DKIM and DMARC, from weak to strong | Not started | — | — |
+| 15 | Phishing triage: six mails, and the one no tool can catch | Not started | — | — |
+| 16 | Paper trail: the Phase 2 exam, eight facts and one policy | Not started | — | — |
+
+_Deliverable: `osint-defense/` (built and tested). Still yours to add: `osint-defense/my-policy.md`, from Week 16 Part E. Your own results stay in `osint-defense/private/`, which Git ignores._
+
 ## AI security track (runs beside the phases)
 | Week | Topic | Status | Win logged? | Date |
 | --- | --- | --- | --- | --- |

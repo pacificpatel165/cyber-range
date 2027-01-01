@@ -1,0 +1,12 @@
+Return-Path: <bounce@bulk-sender.example>
+Authentication-Results: mx.northgate.example; spf=fail smtp.mailfrom=bulk-sender.example; dkim=none; dmarc=fail header.from=cloudbox-files.example
+From: "Cloudbox Files" <share@cloudbox-files.example>
+To: accounts@northgate.example
+Subject: Your files will be deleted today
+Date: Mon, 04 Jan 2027 09:12:00 +0530
+Message-ID: <training-1@samples.example>
+X-Training-Sample: yes
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Your storage is full. Verify your account within 24 hours.</p><p><a href="http://login.cloudb0x.example/keep">https://www.cloudbox.example/account</a></p>

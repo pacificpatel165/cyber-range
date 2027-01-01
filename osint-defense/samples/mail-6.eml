@@ -1,0 +1,25 @@
+Return-Path: <hr@northgate.example>
+Authentication-Results: mx.northgate.example; spf=softfail smtp.mailfrom=northgate.example; dkim=none; dmarc=fail header.from=northgate.example
+Authentication-Results: mail.sender.example; spf=pass; dkim=pass; dmarc=pass
+From: "NorthGate HR" <hr@northgate.example>
+To: accounts@northgate.example
+Reply-To: hr.northgate@freemail.example
+Subject: Updated leave policy
+Date: Mon, 04 Jan 2027 09:12:00 +0530
+Message-ID: <training-6@samples.example>
+X-Training-Sample: yes
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="XX"
+
+--XX
+Content-Type: text/plain; charset=utf-8
+
+Please read the new policy and confirm your password on the page.
+
+--XX
+Content-Type: text/html; name="Leave-Policy.html"
+Content-Disposition: attachment; filename="Leave-Policy.html"
+
+<p>Training sample. There is nothing here.</p>
+
+--XX--
