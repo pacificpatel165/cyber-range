@@ -1,0 +1,27 @@
+# Runs on every push: links, scripts, tests and a search for leaked keys.
+# It starts no lab and scans nothing.
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1, pinned so it cannot change silently
+        with:
+          fetch-depth: 0                 # the key search reads the whole history
+          persist-credentials: false
+      - name: Links, anchors, scripts, private keys
+        run: python3 tools/check_repo.py
+      - name: Install exiftool for the metadata tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libimage-exiftool-perl
+      - name: All tests
+        run: bash tools/run-tests.sh
+      - name: Keys in the Git history
+        run: python3 osint-defense/repo_leaks.py .
+      - name: Lab files are valid
+        run: |
+          docker compose -f labs/docker-compose.range.yml config --quiet
+          docker compose -f labs/mystery/docker-compose.yml config --quiet

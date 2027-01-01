@@ -1,5 +1,7 @@
 # Cyber-Range
 
+[![check](https://github.com/pacificpatel165/cyber-range/actions/workflows/check.yml/badge.svg)](https://github.com/pacificpatel165/cyber-range/actions/workflows/check.yml)
+
 A hands-on **offensive-security practice range** — keyboard reps, not videos. You learn each attack by *running it* against a target you own or a platform that grants permission, then you fix it and detect it. The companion repo to **cyber-forge** (which is the defence/architecture path); this one builds attacker fluency fast.
 
 **Owner:** Prashant · **Started:** October 2026 · **Source course:** TuteDude "Ethical Hacking from Scratch" (used as a map, improved on where there were gaps)
@@ -36,9 +38,9 @@ Cyber-Range/
   ai-security/      attacking and testing AI systems (own week numbers, starts with garak)
   recon-toolkit/    Phase 1 deliverable: scan, report and compare your lab targets
   osint-defense/    Phase 2 deliverable: check what you give away, and stop it
-  tools/            check_repo.py: finds broken links, anchors and scripts
+  tools/            check_repo.py: broken links, anchors, scripts. run-tests.sh: all tests
   labs/             reusable docker-compose + helper scripts (the targets live here)
-  docs/             how-to-use + the full phase map
+  docs/             how-to-use, the full phase map, the certification map
   PROGRESS.md       where you track what's done (resume from here)
 ```
 
